@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21152f">
+<title>هماهنگ | HamAhang</title>
+
+<style>
+:root{
+  --bg:#171020;--panel:#281a35;--panel2:#342342;--gold:#e0bd72;
+  --cream:#fff9ef;--muted:#cfc1d8;--blue:#075bea;--ink:#241632;
+  --line:rgba(255,255,255,.13)
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);font-family:Tahoma,"Vazirmatn",sans-serif;color:var(--cream)}
+button,input{font:inherit}
+button{cursor:pointer}
+#app{min-height:100dvh}
+.intro-screen{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:
+ radial-gradient(ellipse at center,#463153 0%,#1d1428 62%,#100b17 100%)}
+.phone-stage{
+ position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);
+ aspect-ratio:9/16;overflow:hidden;background:#100b17;box-shadow:0 18px 80px #0009
+}
+.slide-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hit{
+ position:absolute;bottom:2.1%;height:8.1%;border:0;background:transparent;
+ color:transparent;border-radius:999px;z-index:2;outline-offset:-5px
+}
+.hit:focus-visible{outline:3px solid #fff; background:#ffffff18}
+.hit-next{left:5%;width:90%}
+.hit-prev{left:5%;width:43%}
+.hit-forward{right:5%;width:43%}
+#homeScreen,#categoryScreen{display:none;min-height:100dvh}
+/* قاب مرور دسته‌بندی؛ هم‌نسبت با صفحات آغازین */
+#homeScreen{display:none;place-items:center;background:radial-gradient(ellipse at 50% 10%,#164c39,#061c17 72%);min-height:100dvh;overflow:hidden}
+.browse-stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);aspect-ratio:9/16;overflow:hidden;background:#1a1124;box-shadow:0 18px 80px #0009;border:1px solid #ffffff12}
+.shell{height:100%;width:100%;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 15px 100px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#80648c transparent}
+.detail-shell{
+  position:relative;
+  width:min(100vw,56.25dvh);
+  height:min(100dvh,177.7778vw);
+  margin:0 auto;
+  overflow:hidden;
+  background:#160d20;
+}
+.detail-hero{
+  position:absolute;
+  inset:0;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-start;
+  background:#160d20;
+}
+.detail-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.detail-shade{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#10081722 0%,transparent 45%,#10081755 100%);
+}
+.detail-back{
+  position:absolute;
+  z-index:3;
+  top:calc(16px + env(safe-area-inset-top));
+  right:16px;
+  border:1px solid #ffffff55;
+  background:#1a1025b8;
+  color:#fff;
+  border-radius:99px;
+  padding:12px 17px;
+}
+.detail-heading{
+  position:absolute;
+  z-index:2;
+  top:75px;
+  right:0;
+  width:100%;
+  padding:15px 20px;
+  text-shadow:0 2px 12px #000b;
+}
+.detail-kicker{font-size:11px;color:#f0d99f}
+.detail-emoji{font-size:28px}
+.detail-heading h1{font-size:clamp(22px,5vw,30px);margin:5px 0;line-height:1.5}
+.detail-heading p{font-size:12px;line-height:1.8;color:#fff;margin:0}
+.detail-content{display:none}.detail-options{
+  position:absolute;
+  z-index:5;
+  bottom:28px;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  padding:0 12px;
+  box-sizing:border-box;
+}
+
+/* صفحه گل‌آرایی؛ کارت‌های خدمات و نوار پایین بنفش */
+.flower-services-hotspots{display:none;}
+.flower-page .detail-image{object-fit:fill;}
+.flower-page #backToHome,
+.flower-page .detail-options,
+.flower-page #detailServicesEntry{display:none !important;}
+.flower-page .flower-services-hotspots{position:absolute;inset:0;z-index:9;display:block;pointer-events:none;}
+.flower-page .flower-services-hotspots button{position:absolute;display:block;border:0;border-radius:20px;padding:0;background:transparent;opacity:0;cursor:pointer;pointer-events:auto;}
+.flower-page .flower-services-hotspots button:focus-visible,
+.flower-page .flower-bottom-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;}
+/* شش کارت خدمات در دو ردیف سه‌تایی */
+.flower-page .flower-services-hotspots button:nth-child(1){left:1.8%;top:60.5%;width:31%;height:14.2%;}
+.flower-page .flower-services-hotspots button:nth-child(2){left:34.5%;top:60.5%;width:31%;height:14.2%;}
+.flower-page .flower-services-hotspots button:nth-child(3){left:67.2%;top:60.5%;width:31%;height:14.2%;}
+.flower-page .flower-services-hotspots button:nth-child(4){left:1.8%;top:75.2%;width:31%;height:14.0%;}
+.flower-page .flower-services-hotspots button:nth-child(5){left:34.5%;top:75.2%;width:31%;height:14.0%;}
+.flower-page .flower-services-hotspots button:nth-child(6){left:67.2%;top:75.2%;width:31%;height:14.0%;}
+/* کادر رزرو آنلاین سمت راست، بالای کارت‌ها */
+.flower-page .flower-services-hotspots button:nth-child(7){left:65%;top:43.5%;width:33%;height:16%;}
+.flower-page .flower-bottom-nav{position:absolute;z-index:10;left:0;right:0;bottom:0;height:9.6%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:ltr;}
+.flower-page .flower-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
+
+/* صفحه کلاس رقص؛ شش کارت خدمات، رزرو آنلاین و نوار پایین بنفش */
+.raqs-services-hotspots{display:none;}
+.raqs-page .detail-image{object-fit:fill;}
+.raqs-page #backToHome,
+.raqs-page .detail-options,
+.raqs-page #detailServicesEntry{display:none !important;}
+.raqs-page .raqs-services-hotspots{position:absolute;inset:0;z-index:9;display:block;pointer-events:none;}
+.raqs-page .raqs-services-hotspots button{position:absolute;display:block;border:0;border-radius:20px;padding:0;background:transparent;opacity:0;cursor:pointer;pointer-events:auto;}
+.raqs-page .raqs-services-hotspots button:focus-visible,
+.raqs-page .raqs-bottom-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;}
+/* سه کارت ردیف بالا و سه کارت ردیف پایین */
+.raqs-page .raqs-services-hotspots button:nth-child(1){left:1.8%;top:60.8%;width:31%;height:13.6%;}
+.raqs-page .raqs-services-hotspots button:nth-child(2){left:34.5%;top:60.8%;width:31%;height:13.6%;}
+.raqs-page .raqs-services-hotspots button:nth-child(3){left:67.2%;top:60.8%;width:31%;height:13.6%;}
+.raqs-page .raqs-services-hotspots button:nth-child(4){left:1.8%;top:75.3%;width:31%;height:13.5%;}
+.raqs-page .raqs-services-hotspots button:nth-child(5){left:34.5%;top:75.3%;width:31%;height:13.5%;}
+.raqs-page .raqs-services-hotspots button:nth-child(6){left:67.2%;top:75.3%;width:31%;height:13.5%;}
+/* رزرو آنلاین در سمت راست، بالای کارت‌ها */
+.raqs-page .raqs-services-hotspots button:nth-child(7){left:68%;top:44.2%;width:30%;height:15.2%;}
+.raqs-page .raqs-bottom-nav{position:absolute;z-index:10;left:0;right:0;bottom:0;height:9.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:ltr;}
+.raqs-page .raqs-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
+
+/* صفحه اجاره خودرو و خدمات؛ شش کارت تصویری و رزرو */
+.car-rental-services-hotspots{display:none;}
+.car-rental-page .detail-image{object-fit:fill;}
+.car-rental-page #backToHome,
+.car-rental-page .detail-options,
+.car-rental-page #detailServicesEntry{display:none !important;}
+.car-rental-page .car-rental-services-hotspots{position:absolute;inset:0;z-index:9;display:block;pointer-events:none;}
+.car-rental-page .car-rental-services-hotspots button{position:absolute;display:block;border:0;border-radius:20px;padding:0;background:transparent;opacity:0;cursor:pointer;pointer-events:auto;}
+.car-rental-page .car-rental-services-hotspots button:focus-visible,
+.car-rental-page .car-rental-bottom-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;}
+/* کارت‌های تصویر: سه ستون در دو ردیف */
+.car-rental-page .car-rental-services-hotspots button:nth-child(1){left:1.8%;top:56.2%;width:31%;height:15.0%;}
+.car-rental-page .car-rental-services-hotspots button:nth-child(2){left:34.5%;top:56.2%;width:31%;height:15.0%;}
+.car-rental-page .car-rental-services-hotspots button:nth-child(3){left:67.2%;top:56.2%;width:31%;height:15.0%;}
+.car-rental-page .car-rental-services-hotspots button:nth-child(4){left:1.8%;top:72.0%;width:31%;height:15.0%;}
+.car-rental-page .car-rental-services-hotspots button:nth-child(5){left:34.5%;top:72.0%;width:31%;height:15.0%;}
+.car-rental-page .car-rental-services-hotspots button:nth-child(6){left:67.2%;top:72.0%;width:31%;height:15.0%;}
+/* دکمه رزرو آنلاین در سمت راست بخش میانی تصویر */
+.car-rental-page .car-rental-services-hotspots button:nth-child(7){left:67%;top:43.5%;width:31%;height:12.0%;}
+.car-rental-page .car-rental-bottom-nav{position:absolute;z-index:10;left:0;right:0;bottom:0;height:9.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:ltr;}
+.car-rental-page .car-rental-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
+
+/* صفحه تولد و دکوراسیون؛ شش کارت خدمات، رزرو آنلاین و نوار پایین بنفش */
+.tavalod-services-hotspots{display:none;}
+.tavalod-page .detail-image{object-fit:fill;}
+.tavalod-page #backToHome,
+.tavalod-page .detail-options,
+.tavalod-page #detailServicesEntry{display:none !important;}
+.tavalod-page .tavalod-services-hotspots{position:absolute;inset:0;z-index:9;display:block;pointer-events:none;}
+.tavalod-page .tavalod-services-hotspots button{position:absolute;display:block;border:0;border-radius:20px;padding:0;background:transparent;opacity:0;cursor:pointer;pointer-events:auto;}
+.tavalod-page .tavalod-services-hotspots button:focus-visible,
+.tavalod-page .tavalod-bottom-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;}
+/* سه کارت در ردیف بالا و سه کارت در ردیف پایین */
+.tavalod-page .tavalod-services-hotspots button:nth-child(1){left:1.8%;top:60.0%;width:31%;height:13.8%;}
+.tavalod-page .tavalod-services-hotspots button:nth-child(2){left:34.5%;top:60.0%;width:31%;height:13.8%;}
+.tavalod-page .tavalod-services-hotspots button:nth-child(3){left:67.2%;top:60.0%;width:31%;height:13.8%;}
+.tavalod-page .tavalod-services-hotspots button:nth-child(4){left:1.8%;top:74.8%;width:31%;height:13.8%;}
+.tavalod-page .tavalod-services-hotspots button:nth-child(5){left:34.5%;top:74.8%;width:31%;height:13.8%;}
+.tavalod-page .tavalod-services-hotspots button:nth-child(6){left:67.2%;top:74.8%;width:31%;height:13.8%;}
+/* رزرو آنلاین سمت راست، بالای کارت‌ها */
+.tavalod-page .tavalod-services-hotspots button:nth-child(7){left:67%;top:43.5%;width:31%;height:15.5%;}
+.tavalod-page .tavalod-bottom-nav{position:absolute;z-index:10;left:0;right:0;bottom:0;height:9.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:ltr;}
+.tavalod-page .tavalod-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
+
+
+
+/* نقاط لمس کارت‌های تصویری آرایش و زیبایی */
+.salon-services-hotspots{display:none;}
+.salon-page .detail-image{object-fit:fill;}
+.salon-page #backToHome,
+.salon-page .detail-options,
+.salon-page #detailServicesEntry{display:none !important;}
+.salon-page .salon-services-hotspots{
+  position:absolute;inset:0;z-index:9;display:block;pointer-events:none;
+}
+.salon-page .salon-services-hotspots button{
+  position:absolute;display:block;border:0;border-radius:20px;padding:0;
+  background:transparent;opacity:0;cursor:pointer;pointer-events:auto;
+}
+.salon-page .salon-services-hotspots button:focus-visible,
+.salon-page .salon-bottom-nav button:focus-visible{
+  opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;
+}
+/* کارت‌های خدمات: ردیف بالا از چپ به راست داماد، مو، ناخن */
+.salon-page .salon-services-hotspots button:nth-child(1){left:1.8%;top:64.5%;width:31%;height:11.8%;}
+.salon-page .salon-services-hotspots button:nth-child(2){left:34.5%;top:64.5%;width:31%;height:11.8%;}
+.salon-page .salon-services-hotspots button:nth-child(3){left:67.2%;top:64.5%;width:31%;height:11.8%;}
+/* ردیف پایین از چپ به راست پوست، میکاپ، خدمات زیبایی */
+.salon-page .salon-services-hotspots button:nth-child(4){left:1.8%;top:77.2%;width:31%;height:11.7%;}
+.salon-page .salon-services-hotspots button:nth-child(5){left:34.5%;top:77.2%;width:31%;height:11.7%;}
+.salon-page .salon-services-hotspots button:nth-child(6){left:67.2%;top:77.2%;width:31%;height:11.7%;}
+/* کادر رزرو آنلاین بزرگ در سمت راست تصویر */
+.salon-page .salon-services-hotspots button:nth-child(7){left:60%;top:47.5%;width:38%;height:16%;}
+.salon-page .salon-bottom-nav{
+  position:absolute;z-index:10;left:0;right:0;bottom:0;height:9.6%;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:ltr;
+}
+.salon-page .salon-bottom-nav button{
+  border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;
+}
+.detail-option{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid #e8c878;
+  background:rgba(35,20,48,.72);
+  color:#f5d98d;
+  font-size:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 15px #0006;
+  backdrop-filter:blur(8px);
+}
+
+/* این محدوده‌ها در همه صفحه‌ها پنهان‌اند؛ فقط در صفحه عکاسی فعال می‌شوند */
+.photo-bottom-slot,.photo-private-link,.photo-add-people{display:none;}
+
+/* جایگاه‌های نامرئی و اختصاصی صفحه عکاسی و فیلم‌برداری */
+.photography-page .detail-options{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  direction:rtl;
+  justify-items:center;
+  transform:translateY(-2cm);
+}
+.photography-page .detail-options .detail-option{
+  opacity:0;
+  color:transparent;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.photography-page .detail-options .detail-option:nth-child(2),
+.photography-page .detail-options .detail-option:nth-child(3),
+.photography-page .detail-options .detail-option:nth-child(4){
+  display:none;
+}
+.photography-page .detail-options .detail-option:first-child{grid-column:1;}
+.photography-page .detail-options .detail-option:nth-child(5){grid-column:5;}
+.photography-page .photo-bottom-slot{
+  display:block;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  opacity:0;
+  cursor:pointer;
+}
+.photography-page .photo-slot-two{grid-column:2;}
+.photography-page .photo-slot-four{grid-column:4;}
+.photography-page .photo-private-link,
+.photography-page .photo-add-people{
+  display:block;
+  position:absolute;
+  z-index:7;
+  width:3cm;
+  height:2.5cm;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:transparent;
+  opacity:0;
+  cursor:pointer;
+}
+.photography-page .photo-private-link{
+  right:calc(10% - 1.5cm + 10px);
+  bottom:calc(28px + 24px + 2cm + 5cm - 1.25cm);
+}
+.photography-page .photo-add-people{
+  right:calc(10% - 1.5cm + 10px);
+  bottom:calc(28px + 24px + 2cm + 5cm - 1.25cm + 3.5cm);
+}
+
+.detail-heading{
+  display:none !important;
+}
+.brand-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{font-size:22px;font-weight:900;color:var(--gold);letter-spacing:-.4px}
+.brand-mark{display:inline-grid;place-items:center;width:31px;height:31px;margin-left:5px;border:1px solid #e0bd72a8;border-radius:11px;background:linear-gradient(145deg,#60456f,#24172f);color:#f5d992;font-size:17px;vertical-align:middle}
+.location{font-size:11px;color:var(--muted);background:#ffffff0c;padding:8px 11px;border:1px solid var(--line);border-radius:99px}
+.welcome{position:relative;overflow:hidden;padding:18px 17px;border:1px solid #c7a46a55;border-radius:21px;background:linear-gradient(135deg,#60466f,#382747 58%,#21162e);box-shadow:0 12px 30px #0004;margin-bottom:15px}
+.welcome:after{content:"✧";position:absolute;left:15px;top:8px;color:#f1d79d88;font-size:55px}
+.welcome .eyebrow{font-size:10px;color:#ead7ad;margin-bottom:5px;letter-spacing:.3px}
+.welcome h1{font-size:19px;line-height:1.65;margin:0 0 4px;max-width:90%}
+.welcome p{font-size:11px;line-height:1.9;color:#eadfed;margin:0;max-width:92%}
+.search-wrap{display:flex;gap:9px;margin:13px 0}
+.search-wrap input{width:100%;min-width:0;border:1px solid #ffffff22;border-radius:14px;background:#ffffff0d;color:white;padding:12px 14px;outline:none;font-size:12px}
+.search-wrap input:focus{border-color:#d9b66d;box-shadow:0 0 0 3px #d9b66d20}
+.search-wrap input::placeholder{color:#cbbdd2}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:17px 2px 11px}
+.section-head h2{font-size:16px;margin:0}.section-head span{font-size:10px;color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.category-card{position:relative;overflow:hidden;padding:0;text-align:right;color:#fff;border:1px solid #ffffff25;border-radius:17px;background:#2c2038;box-shadow:0 8px 22px #0004;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}
+.category-card:active{transform:scale(.975);border-color:#e0bd72}
+.category-art{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:9/16;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--c1),var(--c2) 78%)}
+.category-art:before,.category-art:after{content:"";position:absolute;border:1px solid #ffffff26;border-radius:50%;pointer-events:none}
+.category-art:before{width:78%;aspect-ratio:1;top:12%;left:-24%}.category-art:after{width:58%;aspect-ratio:1;bottom:9%;right:-18%;border-color:#e6c77b55}
+.category-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.category-art .art-shade{position:absolute;inset:0;background:linear-gradient(180deg,#10081708 20%,#10081722 52%,#100817bb 100%)}
+.category-symbol{position:relative;z-index:1;display:grid;place-items:center;width:66px;height:66px;border-radius:23px;border:1px solid #f5dfad88;background:linear-gradient(145deg,#fff2,#fff1);box-shadow:0 12px 30px #0003;backdrop-filter:blur(8px);color:#ffe8b0}
+.category-symbol svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.category-info{position:absolute;z-index:2;bottom:0;right:0;left:0;padding:13px 11px 12px;background:linear-gradient(180deg,transparent,#140d1ee8 30%)}
+.category-card strong{display:block;font-size:12px;line-height:1.75;color:#fff}
+.category-card small{display:block;font-size:9px;color:#e8d9c5;margin-top:4px;line-height:1.7}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px 8px}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;background:#1c1327ed;backdrop-filter:blur(18px);border-top:1px solid #e0bd7233;padding:9px 7px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 25px #0003}
+.bottom-inner{width:100%;display:flex;justify-content:space-around;align-items:center}
+.nav-item{border:0;background:transparent;color:#cbbdd2;display:grid;gap:4px;justify-items:center;font-size:9px;min-width:58px;padding:3px 6px}
+.nav-item .ico{display:grid;place-items:center;width:29px;height:27px}
+.nav-item .ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--gold)}
+.nav-item.active .ico{background:#e0bd7218;border:1px solid #e0bd7248;border-radius:10px}
+
+.detail-card{
+ margin-top:18px;padding:24px;border:1px solid var(--line);border-radius:24px;
+ background:linear-gradient(145deg,#483255,#261a33)
+}
+.detail-card h1{margin:0 0 10px;font-size:24px}
+.detail-card p{color:#e0d4e5;line-height:2;font-size:14px}
+.back-button{border:1px solid #ffffff35;background:#ffffff10;color:#fff;border-radius:14px;padding:12px 18px}
+@media(max-width:360px){.shell{padding-left:11px;padding-right:11px}.category-grid{gap:9px}.category-info{padding:10px 9px}.category-card strong{font-size:11px}}
+@media(min-width:700px){#homeScreen{padding:0}.browse-stage{border-radius:24px}.bottom-nav{border-radius:0 0 24px 24px}}
+
+/* صفحه اصلی تصویری ۹:۱۶ */
+#homeArtworkScreen{display:none;min-height:100dvh;background:#160d20;place-items:center;overflow:hidden}
+.home-art-stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);aspect-ratio:9/16;overflow:hidden;background:#160d20;box-shadow:0 18px 80px #0009}
+.home-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.home-hotspot{position:absolute;z-index:2;bottom:8.1%;height:9.4%;width:18.2%;border:0;border-radius:22%;background:transparent;padding:0;cursor:pointer}
+.home-hotspot:focus-visible{outline:3px solid #fff;outline-offset:-5px;background:#ffffff20}
+.hotspot-categories{left:3.8%}
+.hotspot-scan{left:22.8%}
+.hotspot-home{left:41.8%}
+.hotspot-search{left:60.8%}
+.hotspot-barcode{left:79.8%}
+@media(min-aspect-ratio:9/16){#homeArtworkScreen{padding:0}}
+
+
+/* صفحه دسته‌بندی تصویری؛ تصویر مرجع دقیقاً با نسبت ۹:۱۶ و نقاط لمس واقعی */
+#homeScreen{display:none;place-items:center;background:radial-gradient(ellipse at 50% 10%,#164c39,#061c17 72%);min-height:100dvh;overflow:hidden}
+.category-image-stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);aspect-ratio:9/16;overflow:hidden;background:#06271d;box-shadow:0 18px 80px #0009}
+.category-page-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.category-hotspot,.category-nav-hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:0;border-radius:12px;background:transparent;padding:0;cursor:pointer;z-index:3}
+.category-hotspot:focus-visible,.category-nav-hotspot:focus-visible{outline:3px solid #f6d77b;background:#ffffff20;outline-offset:-3px}
+@media(min-width:700px){.category-image-stage{border-radius:24px}}
+
+
+/* دکمه بازگشت فقط در صفحه عکاسی پنهان می‌شود */
+.photography-page #backToHome{display:none !important;}
+
+/* محدوده‌های لمس مستقل و دقیق؛ هر دکمه فقط روی کارت متناظر خودش قرار می‌گیرد */
+.photo-services-hotspots{display:none;}
+.photography-page .photo-services-hotspots{
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:block;
+  pointer-events:none;
+}
+.photography-page .photo-services-hotspots button{
+  position:absolute;
+  display:block;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:14px;
+  background:transparent;
+  opacity:0;
+  cursor:pointer;
+  pointer-events:auto;
+  transform:none;
+}
+/* ردیف اول: عروس و داماد (چپ) و فیلم‌برداری حرفه‌ای (راست) */
+.photography-page .photo-services-hotspots button:nth-child(1){left:50.8%;top:41.8%;width:46.8%;height:14.2%;}
+.photography-page .photo-services-hotspots button:nth-child(2){left:2.4%;top:41.8%;width:46.8%;height:14.2%;}
+/* ردیف دوم: پرتره و خانوادگی (چپ) و مجالس و جشن‌ها (راست) */
+.photography-page .photo-services-hotspots button:nth-child(3){left:50.8%;top:56.8%;width:46.8%;height:14.2%;}
+.photography-page .photo-services-hotspots button:nth-child(4){left:2.4%;top:56.8%;width:46.8%;height:14.2%;}
+/* ردیف سوم: عکاسی هوایی (چپ) و تدوین حرفه‌ای (راست) */
+.photography-page .photo-services-hotspots button:nth-child(5){left:50.8%;top:71.8%;width:46.8%;height:13.0%;}
+.photography-page .photo-services-hotspots button:nth-child(6){left:2.4%;top:71.8%;width:46.8%;height:13.0%;}
+.photography-page .photo-services-hotspots button:focus-visible{
+  opacity:1;
+  outline:2px solid #ffe4a0;
+  background:#ffffff20;
+}
+/* نقاط لمس منوی پایین تصویر عکاسی؛ ترتیب از راست به چپ */
+.photography-page .photo-bottom-nav{
+  position:absolute;
+  z-index:10;
+  left:2%;
+  right:2%;
+  bottom:0;
+  height:9.2%;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  direction:rtl;
+}
+.photography-page .photo-bottom-nav button{
+  border:0;
+  padding:0;
+  margin:0;
+  background:transparent;
+  opacity:0;
+  cursor:pointer;
+}
+.photography-page .photo-bottom-nav button:focus-visible{
+  opacity:1;
+  outline:2px solid #ffe4a0;
+  background:#ffffff20;
+}
+
+/* صفحه مزون؛ پنج محدوده لمس دقیقاً روی کارت‌های تصویر mezon.webp */
+.mezon-services-hotspots{display:none;}
+.mezon-page .detail-image{object-fit:fill;}
+.mezon-page .mezon-services-hotspots{
+  position:absolute;z-index:8;display:block;inset:0;pointer-events:none;
+}
+.mezon-page .mezon-services-hotspots button{
+  position:absolute;display:block;border:0;border-radius:22px;padding:0;
+  background:transparent;opacity:0;cursor:pointer;pointer-events:auto;
+}
+/* ردیف بالا: کت‌وشلوار، لباس عروس، اکسسوری */
+.mezon-page .mezon-services-hotspots button:nth-child(1){left:66%;top:51.2%;width:31.5%;height:18.2%;}
+.mezon-page .mezon-services-hotspots button:nth-child(2){left:34.2%;top:51.2%;width:31.5%;height:18.2%;}
+.mezon-page .mezon-services-hotspots button:nth-child(3){left:2.2%;top:51.2%;width:31.5%;height:18.2%;}
+/* ردیف پایین: کیف و لوازم، نیم‌تاج و زیورآلات */
+.mezon-page .mezon-services-hotspots button:nth-child(4){left:52.4%;top:69.7%;width:33.5%;height:18.4%;}
+.mezon-page .mezon-services-hotspots button:nth-child(5){left:13.6%;top:69.7%;width:33.5%;height:18.4%;}
+.mezon-page .mezon-services-hotspots button:focus-visible,
+.mezon-page .mezon-bottom-nav button:focus-visible{
+  opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;
+}
+.mezon-page .mezon-bottom-nav{
+  position:absolute;z-index:10;left:1.5%;right:1.5%;bottom:0;height:10.8%;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;
+}
+.mezon-page .mezon-bottom-nav button{
+  border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;
+}
+
+/* صفحه اجاره باغ و تالار: منوی پایین حفظ، دکمه بازگشت و جایگاه‌های قدیمی پنهان */
+.hall-page #backToHome,
+.hall-page .detail-options{display:none !important;}
+.hall-page .hall-bottom-nav{
+  position:absolute;z-index:10;left:1.5%;right:1.5%;bottom:0;height:10.8%;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;
+}
+.hall-page .hall-bottom-nav button{
+  border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;
+}
+.hall-page .hall-bottom-nav button:focus-visible{
+  opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;
+}
+ .hall-page .hall-services-hotspots{
+  position:absolute;z-index:9;inset:0;display:block;pointer-events:none;
+}
+.hall-page .hall-services-hotspots button{
+  position:absolute;border:0;border-radius:22px;padding:0;background:transparent;
+  opacity:0;cursor:pointer;pointer-events:auto;
+}
+/* محدوده‌های لمس روی پنج کارت خدمات تصویر تالار و باغ */
+.hall-page .hall-services-hotspots button:nth-child(1){left:2.5%;top:47.5%;width:31%;height:18.5%;}
+.hall-page .hall-services-hotspots button:nth-child(2){left:34.5%;top:47.5%;width:31%;height:18.5%;}
+.hall-page .hall-services-hotspots button:nth-child(3){left:66.5%;top:47.5%;width:31%;height:18.5%;}
+.hall-page .hall-services-hotspots button:nth-child(4){left:13%;top:64.5%;width:35%;height:19%;}
+.hall-page .hall-services-hotspots button:nth-child(5){left:52%;top:64.5%;width:35%;height:19%;}
+.hall-page .hall-services-hotspots button:focus-visible{
+  opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;
+}
+
+
+/* صفحه موسیقی و دی‌جی: پنج خدمت و منوی پایین */
+.dj-page #backToHome,
+.dj-page .detail-options{display:none !important;}
+.dj-page .dj-services-hotspots{position:absolute;z-index:9;inset:0;display:block;pointer-events:none;}
+.dj-page .dj-services-hotspots button{position:absolute;border:0;border-radius:22px;padding:0;background:transparent;opacity:0;cursor:pointer;pointer-events:auto;}
+.dj-page .dj-services-hotspots button:nth-child(1){left:2.5%;top:48.5%;width:31%;height:19%;}
+.dj-page .dj-services-hotspots button:nth-child(2){left:34.5%;top:48.5%;width:31%;height:19%;}
+.dj-page .dj-services-hotspots button:nth-child(3){left:66.5%;top:48.5%;width:31%;height:19%;}
+.dj-page .dj-services-hotspots button:nth-child(4){left:9%;top:68.5%;width:40%;height:19%;}
+.dj-page .dj-services-hotspots button:nth-child(5){left:51%;top:68.5%;width:40%;height:19%;}
+.dj-page .dj-bottom-nav{position:absolute;z-index:10;left:1.5%;right:1.5%;bottom:0;height:10.8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;}
+.dj-page .dj-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
+.dj-page .dj-services-hotspots button:focus-visible,.dj-page .dj-bottom-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;}
+
+#partnerScreen{
+  display:none;
+  min-height:100dvh;
+  background:radial-gradient(ellipse at 50% 0%,#3b294a,#160f20 72%);
+  place-items:center;
+}
+.partner-stage{
+  position:relative;
+  width:min(100vw,56.25dvh);
+  height:min(100dvh,177.7778vw);
+  aspect-ratio:9/16;
+  overflow:hidden;
+  background:#1b1225;
+  padding:calc(18px + env(safe-area-inset-top)) 16px 24px;
+  display:flex;
+  flex-direction:column;
+}
+.partner-topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.partner-back{
+  border:1px solid #e0bd7255;background:#ffffff0c;color:#fff;
+  border-radius:12px;padding:10px 13px;
+}
+.partner-title{font-size:20px;line-height:1.6;margin:0;color:#f5d992}
+.partner-subtitle{font-size:11px;line-height:1.8;color:#d4c5dc;margin:3px 0 15px}
+.partner-count{font-size:11px;color:#e0bd72;margin-bottom:10px}
+.partner-list{overflow-y:auto;display:grid;gap:10px;padding-bottom:15px}
+.partner-card{
+  border:1px solid #ffffff20;border-radius:16px;padding:14px;
+  background:linear-gradient(145deg,#382746,#24182f);
+}
+.partner-card h3{margin:0 0 6px;font-size:14px;color:#fff}
+.partner-card p{margin:0;color:#d6c9dc;font-size:11px;line-height:1.8}
+.partner-empty{
+  margin:auto 0;text-align:center;padding:25px 18px;
+  border:1px dashed #e0bd7255;border-radius:18px;color:#e9ddeb;
+  background:#ffffff08;line-height:2;font-size:13px;
+}
+.partner-empty strong{display:block;color:#f1d99d;font-size:16px;margin-bottom:8px}
+.partner-cta{
+  border:1px solid #e0bd72;background:#e0bd72;color:#241632;
+  border-radius:13px;padding:12px 16px;font-weight:bold;margin-top:15px;
+}
+@media(min-width:700px){.partner-stage{border-radius:24px}}
+
+
+/* صفحه مزون: حذف دکمه بازگشت و پنج جایگاه نمادین قدیمی؛ منوی پایین تصویر حفظ می‌شود */
+.mezon-page #backToHome,
+.mezon-page .detail-options{
+  display:none !important;
+}
+
+/* امکانات کاربردی هماهنگ؛ پنل‌های خدمات، رزرو، حساب و اسکن */
+.feature-overlay{position:fixed;inset:0;z-index:50;background:#090610d9;display:grid;place-items:center;padding:14px;backdrop-filter:blur(8px)}
+.feature-overlay[hidden]{display:none}
+.feature-card{width:min(100%,560px);max-height:min(90dvh,850px);overflow:auto;border:1px solid #d9b66d66;border-radius:22px;background:linear-gradient(145deg,#30203d,#171020);box-shadow:0 24px 80px #000b;padding:18px;color:var(--cream)}
+.feature-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff20;padding-bottom:12px;margin-bottom:14px}
+.feature-head small{color:#e0bd72;font-size:10px}.feature-head h2{margin:3px 0 0;font-size:18px}.feature-close{width:38px;height:38px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;font-size:25px}
+.feature-body{font-size:13px;line-height:1.9}.feature-body p{color:#d7cadd;margin:6px 0 14px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-choice,.feature-action{border:1px solid #d8b46b55;background:linear-gradient(145deg,#493353,#2b1d38);color:#fff;border-radius:14px;padding:13px 10px;text-align:right;line-height:1.7;min-height:48px}.feature-choice:active,.feature-action:active{transform:scale(.98)}.feature-choice small{display:block;color:#d9c8df;font-size:10px}.feature-form{display:grid;gap:10px}.feature-form label{display:grid;gap:5px;color:#eadfcf;font-size:11px}.feature-form input,.feature-form textarea,.feature-form select{width:100%;border:1px solid #ffffff28;border-radius:12px;background:#ffffff0d;color:#fff;padding:11px;outline:none}.feature-form select option{color:#241632}.feature-form textarea{min-height:78px;resize:vertical}.feature-primary{border:0;border-radius:13px;background:linear-gradient(135deg,#f0d99e,#c59a52);color:#25182e;padding:13px;font-weight:800}.feature-secondary{border:1px solid #d8b46b66;border-radius:13px;background:#ffffff0b;color:#f6dfa7;padding:11px}.feature-list{display:grid;gap:8px}.feature-row{padding:11px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08}.feature-row strong{display:block;color:#f0d99e}.feature-muted{font-size:11px;color:#cbbbd2}.feature-empty{padding:18px;text-align:center;border:1px dashed #d8b46b66;border-radius:14px;color:#d9c9df}.feature-inline{display:flex;gap:8px;flex-wrap:wrap}.feature-inline>*{flex:1;min-width:120px}.search-results{display:grid;gap:7px}.search-result{width:100%;border:1px solid #d8b46b44;border-radius:12px;background:linear-gradient(145deg,#392746,#24172f);color:#fff;padding:12px;text-align:right}.search-result small{color:#d8bd83}
+.category-image-stage:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:13%;pointer-events:none;background:linear-gradient(180deg,transparent 0%,#1b102be8 78%,#160d20f5 100%)}
+.category-search-button{position:absolute;z-index:6;left:60.5%;top:89%;width:14%;height:9%;border:1px solid #f0d99b88;border-radius:16px;background:linear-gradient(145deg,#3b294ddd,#1b1229f2);color:#f5dfa8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 18px #0007,inset 0 1px #ffffff25;backdrop-filter:blur(8px);cursor:pointer}
+.category-search-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.category-search-button span{font-size:9px;font-weight:700}
+.category-search-button:active{transform:scale(.96)}
+.category-search-button:focus-visible{outline:2px solid #fff;outline-offset:2px}.detail-services-entry{position:absolute;z-index:12;left:5%;right:5%;bottom:11%;border:1px solid #e0bd72;background:#2a1c36eF;color:#f4dda4;border-radius:15px;padding:12px;font-weight:700;box-shadow:0 8px 24px #0007}.detail-services-entry:active{transform:scale(.98)}.detail-services-entry[hidden]{display:none}
+@media(max-width:380px){.feature-card{padding:14px}.feature-grid{gap:7px}.feature-choice{padding:10px 8px;font-size:11px}}
+
+
+/* اصلاحات نمایش تمام‌صفحه و خوانایی نسخه ۲ */
+.intro-screen{display:block!important;background:#100b17}
+.phone-stage,.browse-stage,.category-image-stage,.home-art-stage,.detail-shell{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#homeArtworkScreen,#homeScreen,#categoryScreen{width:100vw;min-height:100dvh;padding:0!important;margin:0!important}
+#homeScreen{display:none;place-items:stretch!important}
+.slide-image,.home-art-image,.category-page-image{width:100%;height:100%;object-fit:fill!important}
+.detail-image{width:100%!important;height:100%!important;object-fit:cover!important}
+.category-art{aspect-ratio:4/5!important;min-height:240px}
+.category-art img{object-fit:cover!important;transform:scale(1.06)}
+.category-card strong{font-size:15px!important;font-weight:900!important;text-shadow:0 2px 6px #000!important}
+.category-card small{font-size:12px!important;font-weight:800!important;color:#fff!important}
+.nav-item{font-size:12px!important;font-weight:900!important;min-width:64px!important;color:#f5eafa!important}
+.nav-item .ico{width:34px!important;height:32px!important}
+.nav-item .ico svg{width:27px!important;height:27px!important}
+#backToHome{display:flex!important;align-items:center;justify-content:center}
+.detail-back{top:calc(12px + env(safe-area-inset-top));right:12px;padding:12px 15px;font-size:14px;font-weight:900;background:#21152fe8;border:1px solid #f1d18b;box-shadow:0 3px 14px #0008}
+.detail-heading{top:calc(58px + env(safe-area-inset-top))}
+@media(min-width:700px){.browse-stage,.category-image-stage,.home-art-stage,.detail-shell,.phone-stage{border-radius:0!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- چهار اسلاید معرفی؛ فایل‌های تصویری همگی دقیقاً ۹:۱۶ هستند -->
+  <section class="intro-screen" id="introScreen" aria-label="معرفی هماهنگ">
+    <div class="phone-stage" id="phoneStage">
+      <img class="slide-image" id="slideImage" src="assets/onboarding-01.jpg" alt="صفحه اول معرفی هماهنگ">
+      <button class="hit hit-next" id="nextOnly" aria-label="بعدی"></button>
+      <button class="hit hit-prev" id="previous" aria-label="قبلی" hidden></button>
+      <button class="hit hit-forward" id="forward" aria-label="بعدی" hidden></button>
+    </div>
+  </section>
+
+  <!-- صفحه اصلی تصویری هماهنگ؛ پس از زدن «شروع» نمایش داده می‌شود -->
+  <main id="homeArtworkScreen" aria-label="صفحه اصلی هماهنگ">
+    <div class="home-art-stage">
+      <img src="assets/home-main.jpg" alt="صفحه اصلی هماهنگ؛ همراه شما برای ساختن خاطره‌های ماندگار" class="home-art-image">
+      <button class="home-hotspot hotspot-categories" data-home-action="categories" aria-label="دسته‌بندی"></button>
+      <button class="home-hotspot hotspot-scan" data-home-action="scan" aria-label="اسکن"></button>
+      <button class="home-hotspot hotspot-home" data-home-action="home" aria-label="خانه"></button>
+      <button class="home-hotspot hotspot-search" data-home-action="search" aria-label="جستجو"></button>
+      <button class="home-hotspot hotspot-barcode" data-home-action="barcode" aria-label="اسکن بارکد"></button>
+    </div>
+  </main>
+
+  <main id="homeScreen" aria-label="دسته‌بندی خدمات هماهنگ">
+    <div class="browse-stage category-image-stage">
+      <img class="category-page-image" src="assets/category-page.webp" alt="صفحه دسته‌بندی هماهنگ؛ خدمات نیشابور با پس‌زمینه سبز و بناهای تاریخی و طبیعی شهر">
+      <!-- کارت‌های خدمات در تصویر جدید: دو ستون و سه ردیف -->
+      <button class="category-hotspot" style="--x:2%;--y:38.2%;--w:47%;--h:16.7%" data-category="تالار و باغ" aria-label="تالار و باغ نیشابور"></button>
+      <button class="category-hotspot" style="--x:51%;--y:38.2%;--w:47%;--h:16.7%" data-category="عکاسی و فیلم‌برداری" aria-label="عکاسی و فیلم‌برداری"></button>
+      <!-- کارت مشترک آرایش و مزون؛ نیمه راست مزون و نیمه چپ آرایش -->
+      <button class="category-hotspot" style="--x:2%;--y:56%;--w:23.4%;--h:17%" data-category="آرایش و زیبایی" aria-label="آرایش و زیبایی"></button>
+      <button class="category-hotspot" style="--x:25.6%;--y:56%;--w:23.4%;--h:17%" data-category="مزون و لباس عروس و داماد" aria-label="مزون و لباس عروس و داماد"></button>
+      <button class="category-hotspot" style="--x:51%;--y:56%;--w:47%;--h:17%" data-category="اجاره خودرو و خدمات جانبی" aria-label="اجاره خودرو و خدمات جانبی"></button>
+      <button class="category-hotspot" style="--x:2%;--y:74%;--w:47%;--h:16%" data-category="گل‌آرایی و ماشین عروس" aria-label="گل‌آرایی و ماشین عروس"></button>
+      <button class="category-hotspot" style="--x:51%;--y:74%;--w:47%;--h:16%" data-category="کلاس رقص" aria-label="کلاس رقص"></button>
+      <!-- نوار پنج‌گزینه‌ای پایین، مطابق تصویر جدید -->
+      <button class="category-nav-hotspot" style="--x:0%;--y:90.5%;--w:20%;--h:9.5%" data-nav="home" aria-label="خانه"></button>
+      <button class="category-nav-hotspot" style="--x:20%;--y:90.5%;--w:20%;--h:9.5%" data-nav="search" aria-label="جست‌وجو"></button>
+      <button class="category-nav-hotspot" style="--x:40%;--y:90.5%;--w:20%;--h:9.5%" data-nav="categories" aria-label="دسته‌بندی"></button>
+      <button class="category-nav-hotspot" style="--x:60%;--y:90.5%;--w:20%;--h:9.5%" data-nav="profile" aria-label="حساب من"></button>
+      <button class="category-nav-hotspot" style="--x:80%;--y:90.5%;--w:20%;--h:9.5%" data-nav="more" aria-label="سایر امکانات"></button>
+    </div>
+  </main>
+
+  <main id="categoryScreen" aria-label="صفحه اختصاصی خدمات">
+    <div class="detail-shell">
+      <div class="detail-hero" id="detailHero">
+        <img id="detailImage" class="detail-image" alt="تصویر اختصاصی خدمات هماهنگ" hidden>
+        <div class="detail-shade"></div>
+        <button type="button" id="detailServicesEntry" class="detail-services-entry">مشاهده خدمات این بخش</button>
+        <button class="detail-back" id="backToHome">→ بازگشت به دسته‌بندی‌ها</button>
+        <div class="detail-heading">
+          <div class="detail-kicker">هماهنگ | انتخابی مطمئن در نیشابور</div>
+          <div class="detail-emoji" id="detailEmoji">💐</div>
+          <h1 id="detailTitle">عنوان صنف</h1>
+          <p id="detailDescription">صفحه اختصاصی این صنف</p>
+        </div>
+        <div class="photo-services-hotspots" aria-label="انتخاب خدمات عکاسی و فیلم‌برداری">
+          <button type="button" data-photo-service="فیلم‌برداری حرفه‌ای" aria-label="فیلم‌برداری حرفه‌ای"></button>
+          <button type="button" data-photo-service="عکاسی عروس و داماد" aria-label="عکاسی عروس و داماد"></button>
+          <button type="button" data-photo-service="عکاسی مجالس و جشن‌ها" aria-label="عکاسی مجالس و جشن‌ها"></button>
+          <button type="button" data-photo-service="عکاسی پرتره و خانوادگی" aria-label="عکاسی پرتره و خانوادگی"></button>
+          <button type="button" data-photo-service="تدوین و ویرایش حرفه‌ای" aria-label="تدوین و ویرایش حرفه‌ای"></button>
+          <button type="button" data-photo-service="عکاسی هوایی" aria-label="عکاسی هوایی"></button>
+        </div>
+        <div class="photo-bottom-nav" aria-label="منوی پایین صفحه عکاسی">
+          <button type="button" data-photo-nav="neyshabur" aria-label="نیشابور"></button>
+          <button type="button" data-photo-nav="categories" aria-label="دسته‌بندی"></button>
+          <button type="button" data-photo-nav="home" aria-label="خانه"></button>
+          <button type="button" data-photo-nav="scan" aria-label="اسکن بارکد"></button>
+          <button type="button" data-photo-nav="profile" aria-label="حساب من"></button>
+        </div>
+        <div class="mezon-services-hotspots" aria-label="انتخاب خدمات مزون و لباس عروس و داماد">
+          <button type="button" data-mezon-service="کت‌وشلوار داماد" aria-label="کت‌وشلوار داماد"></button>
+          <button type="button" data-mezon-service="لباس عروس و مزون" aria-label="لباس عروس و مزون"></button>
+          <button type="button" data-mezon-service="اکسسوری و تکمیل پوشش عروس و داماد" aria-label="اکسسوری و تکمیل پوشش عروس و داماد"></button>
+          <button type="button" data-mezon-service="کیف، پاپیون، کروات و سایر لوازم" aria-label="کیف، پاپیون، کروات و سایر لوازم"></button>
+          <button type="button" data-mezon-service="نیم‌تاج و زیورآلات" aria-label="نیم‌تاج و زیورآلات"></button>
+        </div>
+        <div class="mezon-bottom-nav" aria-label="منوی پایین صفحه مزون">
+          <button type="button" data-mezon-nav="neyshabur" aria-label="نیشابور"></button>
+          <button type="button" data-mezon-nav="categories" aria-label="دسته‌بندی"></button>
+          <button type="button" data-mezon-nav="home" aria-label="خانه"></button>
+          <button type="button" data-mezon-nav="scan" aria-label="اسکن بارکد"></button>
+          <button type="button" data-mezon-nav="profile" aria-label="حساب من"></button>
+        </div>
+        <div class="hall-services-hotspots" aria-label="انتخاب خدمات باغ و تالار">
+          <button type="button" data-hall-service="اجاره باغ و تالار" aria-label="اجاره باغ و تالار"></button>
+          <button type="button" data-hall-service="رزرو و هماهنگی مراسم" aria-label="رزرو و هماهنگی مراسم"></button>
+          <button type="button" data-hall-service="چیدمان سفره عقد" aria-label="چیدمان سفره عقد"></button>
+          <button type="button" data-hall-service="گل‌آرایی و بادکنک‌آرایی" aria-label="گل‌آرایی و بادکنک‌آرایی"></button>
+          <button type="button" data-hall-service="میز و صندلی و تشریفات" aria-label="میز و صندلی و تشریفات"></button>
+        </div>
+        <div class="hall-bottom-nav" aria-label="منوی پایین صفحه تالار و باغ">
+          <button type="button" data-hall-nav="neyshabur" aria-label="نیشابور"></button>
+          <button type="button" data-hall-nav="categories" aria-label="دسته‌بندی"></button>
+          <button type="button" data-hall-nav="home" aria-label="خانه"></button>
+          <button type="button" data-hall-nav="scan" aria-label="اسکن بارکد"></button>
+          <button type="button" data-hall-nav="profile" aria-label="حساب من"></button>
+        </div>
+        <div class="dj-services-hotspots" aria-label="انتخاب خدمات موسیقی و دی‌جی">
+          <button type="button" data-dj-service="خواننده و گروه موسیقی" aria-label="خواننده و گروه موسیقی"></button>
+          <button type="button" data-dj-service="دی‌جی و اجرای زنده" aria-label="دی‌جی و اجرای زنده"></button>
+          <button type="button" data-dj-service="سیستم صوتی و نورپردازی" aria-label="سیستم صوتی و نورپردازی"></button>
+          <button type="button" data-dj-service="موسیقی سنتی، پاپ، رپ و راک" aria-label="موسیقی سنتی، پاپ، رپ و راک"></button>
+          <button type="button" data-dj-service="آهنگ ورود و پلی‌لیست اختصاصی" aria-label="آهنگ ورود و پلی‌لیست اختصاصی"></button>
+        </div>
+        <div class="dj-bottom-nav" aria-label="منوی پایین صفحه موسیقی">
+          <button type="button" data-dj-nav="neyshabur" aria-label="نیشابور"></button>
+          <button type="button" data-dj-nav="categories" aria-label="دسته‌بندی"></button>
+          <button type="button" data-dj-nav="home" aria-label="خانه"></button>
+          <button type="button" data-dj-nav="scan" aria-label="اسکن بارکد"></button>
+          <button type="button" data-dj-nav="profile" aria-label="حساب من"></button>
+        </div>
+<div class="salon-services-hotspots" aria-label="انتخاب خدمات آرایش و زیبایی">
+  <button type="button" data-salon-service="آرایش داماد" aria-label="رزرو آرایش داماد"></button>
+  <button type="button" data-salon-service="خدمات مو" aria-label="خدمات مو"></button>
+  <button type="button" data-salon-service="خدمات ناخن" aria-label="خدمات ناخن"></button>
+  <button type="button" data-salon-service="خدمات پوست" aria-label="خدمات پوست"></button>
+  <button type="button" data-salon-service="میکاپ و گریم" aria-label="میکاپ و گریم"></button>
+  <button type="button" data-salon-service="خدمات زیبایی" aria-label="خدمات زیبایی"></button>
+  <button type="button" data-salon-booking="1" aria-label="رزرو آنلاین آرایشگاه"></button>
+</div>
+<div class="salon-bottom-nav" aria-label="منوی پایین صفحه آرایش و زیبایی">
+  <button type="button" data-nav="home" aria-label="خانه"></button>
+  <button type="button" data-nav="search" aria-label="جست‌وجو"></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="profile" aria-label="حساب من"></button>
+  <button type="button" data-nav="more" aria-label="سایر امکانات"></button>
+</div>
+<div class="flower-services-hotspots" aria-label="انتخاب خدمات گل‌آرایی">
+  <button type="button" data-flower-service="ماشین عروس و گل‌آرایی خودرو" aria-label="ماشین عروس و گل‌آرایی خودرو"></button>
+  <button type="button" data-flower-service="گل‌آرایی تالار و باغ" aria-label="گل‌آرایی تالار و باغ"></button>
+  <button type="button" data-flower-service="دسته‌گل عروس و مجالس" aria-label="دسته‌گل عروس و مجالس"></button>
+  <button type="button" data-flower-service="دیزاین و دکوراسیون مراسم" aria-label="دیزاین و دکوراسیون مراسم"></button>
+  <button type="button" data-flower-service="باکس گل و هدیه" aria-label="باکس گل و هدیه"></button>
+  <button type="button" data-flower-service="آرایش گل و اجرای سفارش" aria-label="آرایش گل و اجرای سفارش"></button>
+  <button type="button" data-flower-booking="1" aria-label="رزرو آنلاین و ثبت سفارش"></button>
+</div>
+<div class="flower-bottom-nav" aria-label="منوی پایین صفحه گل‌آرایی">
+  <button type="button" data-nav="home" aria-label="خانه"></button>
+  <button type="button" data-nav="search" aria-label="جست‌وجو"></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="profile" aria-label="حساب من"></button>
+  <button type="button" data-nav="more" aria-label="سایر امکانات"></button>
+</div>
+<div class="raqs-services-hotspots" aria-label="انتخاب خدمات کلاس رقص">
+  <button type="button" data-raqs-service="آموزش رقص سالنی و لاتین" aria-label="آموزش رقص سالنی و لاتین"></button>
+  <button type="button" data-raqs-service="آموزش رقص عروس و مقدماتی" aria-label="آموزش رقص عروس و مقدماتی"></button>
+  <button type="button" data-raqs-service="کلاس رقص کودک و نوجوان" aria-label="کلاس رقص کودک و نوجوان"></button>
+  <button type="button" data-raqs-service="رقص و تناسب اندام" aria-label="رقص و تناسب اندام"></button>
+  <button type="button" data-raqs-service="رقص مدرن و هیپ‌هاپ" aria-label="رقص مدرن و هیپ‌هاپ"></button>
+  <button type="button" data-raqs-service="اجرای حرفه‌ای در مراسم و جشن‌ها" aria-label="اجرای حرفه‌ای در مراسم و جشن‌ها"></button>
+  <button type="button" data-raqs-booking="1" aria-label="رزرو کلاس آنلاین"></button>
+</div>
+<div class="raqs-bottom-nav" aria-label="منوی پایین صفحه کلاس رقص">
+  <button type="button" data-nav="home" aria-label="خانه"></button>
+  <button type="button" data-nav="search" aria-label="جست‌وجو"></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="profile" aria-label="حساب من"></button>
+  <button type="button" data-nav="more" aria-label="سایر امکانات"></button>
+</div>
+
+<div class="car-rental-services-hotspots" aria-label="انتخاب خدمات اجاره خودرو">
+  <button type="button" data-car-rental-service="اجاره ماشین عروس همراه با راننده" aria-label="اجاره ماشین عروس همراه با راننده"></button>
+  <button type="button" data-car-rental-service="اجاره خودرو تشریفاتی و لوکس" aria-label="اجاره خودرو تشریفاتی و لوکس"></button>
+  <button type="button" data-car-rental-service="اجاره خودرو روزانه و چندروزه" aria-label="اجاره خودرو روزانه و چندروزه"></button>
+  <button type="button" data-car-rental-service="اجاره ون و مینی‌بوس برای مهمانان" aria-label="اجاره ون و مینی‌بوس برای مهمانان"></button>
+  <button type="button" data-car-rental-service="راننده و سرویس رفت‌وآمد مراسم" aria-label="راننده و سرویس رفت‌وآمد مراسم"></button>
+  <button type="button" data-car-rental-service="تزئین و گل‌آرایی خودرو" aria-label="تزئین و گل‌آرایی خودرو"></button>
+  <button type="button" data-car-rental-booking="1" aria-label="رزرو آنلاین اجاره خودرو"></button>
+</div>
+<div class="car-rental-bottom-nav" aria-label="منوی پایین صفحه اجاره خودرو">
+  <button type="button" data-nav="home" aria-label="خانه"></button>
+  <button type="button" data-nav="search" aria-label="جست‌وجو"></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="profile" aria-label="حساب من"></button>
+  <button type="button" data-nav="more" aria-label="سایر امکانات"></button>
+</div>
+
+<div class="tavalod-services-hotspots" aria-label="انتخاب خدمات تولد و دکوراسیون">
+  <button type="button" data-tavalod-service="بادکنک‌آرایی و دکوراسیون تولد" aria-label="بادکنک‌آرایی و دکوراسیون"></button>
+  <button type="button" data-tavalod-service="برگزاری جشن تولد در تالار و باغ" aria-label="برگزاری جشن تولد در تالار و باغ"></button>
+  <button type="button" data-tavalod-service="کیک سفارشی و خاص" aria-label="کیک سفارشی و خاص"></button>
+  <button type="button" data-tavalod-service="باکس هدیه و سوغات تولد" aria-label="باکس هدیه و سوغات تولد"></button>
+  <button type="button" data-tavalod-service="جشن تولد کودک و نوجوان" aria-label="جشن تولد کودک و نوجوان"></button>
+  <button type="button" data-tavalod-service="عکاسی و فیلم‌برداری جشن تولد" aria-label="عکاسی و فیلم‌برداری جشن تولد"></button>
+  <button type="button" data-tavalod-booking="1" aria-label="رزرو آنلاین تولد و دکوراسیون"></button>
+</div>
+<div class="tavalod-bottom-nav" aria-label="منوی پایین صفحه تولد و دکوراسیون">
+  <button type="button" data-nav="home" aria-label="خانه"></button>
+  <button type="button" data-nav="search" aria-label="جست‌وجو"></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="profile" aria-label="حساب من"></button>
+  <button type="button" data-nav="more" aria-label="سایر امکانات"></button>
+</div>
+
+<div class="detail-options">
+  <button class="detail-option" aria-label="جایگاه گزینه ۱">✧</button>
+  <button class="detail-option" aria-label="جایگاه گزینه ۲">◇</button>
+  <button class="detail-option" aria-label="جایگاه گزینه ۳">◎</button>
+  <button class="detail-option" aria-label="جایگاه گزینه ۴">✦</button>
+  <button class="detail-option" aria-label="جایگاه گزینه ۵">○</button>
+  <button type="button" class="photo-bottom-slot photo-slot-two" aria-label="محدوده نامرئی دوم"></button>
+  <button type="button" class="photo-bottom-slot photo-slot-four" aria-label="محدوده نامرئی چهارم"></button>
+</div>
+<button type="button" class="photo-private-link" data-photo-project="open" aria-label="لینک خصوصی پروژه"></button>
+<button type="button" class="photo-add-people" data-photo-project="open" aria-label="افزودن افراد به پروژه"></button>
+      </div>
+      <section class="detail-content">
+        <h2>از کجا شروع کنیم؟</h2>
+        <p>خدمات و همکاران این بخش را بررسی کن و با خیال آسوده برای مراسمت تصمیم بگیر.</p>
+        <div class="detail-actions">
+          <button type="button" class="detail-action" id="samplesAction">مشاهده نمونه‌کارها</button>
+          <button type="button" class="detail-action secondary" id="contactAction">درخواست مشاوره</button>
+        </div>
+        <div class="coming-note">خدمات موردنیاز را انتخاب کن و درخواستت را ثبت کن.</div>
+      </section>
+    </div>
+  </main>
+
+  <section id="featurePanel" class="feature-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="featureTitle">
+    <div class="feature-card">
+      <header class="feature-head"><div><small>هماهنگ | نیشابور</small><h2 id="featureTitle">خدمات هماهنگ</h2></div><button type="button" id="featureClose" class="feature-close" aria-label="بستن">×</button></header>
+      <div id="featureBody" class="feature-body"></div>
+    </div>
+  </section>
+</div>
+<script>
+const slides=[
+ {src:"assets/onboarding-01.jpg",alt:"با هم، بیشتر پیش برویم"},
+ {src:"assets/onboarding-02.jpg",alt:"با هم به سوی آینده‌ای روشن"},
+ {src:"assets/onboarding-03.jpg",alt:"همراه شما برای انتخاب و مدیریت مراسم در نیشابور"},
+ {src:"assets/onboarding-04.jpg",alt:"تو منی و دنیا فقط آینه است"}
+];
+const $=id=>document.getElementById(id);
+const intro=$("introScreen"),home=$("homeScreen"),artwork=$("homeArtworkScreen"),detail=$("categoryScreen");
+const STORE={profile:"hamahang_profile_v2",requests:"hamahang_requests_v2",favorites:"hamahang_favorites_v2",projects:"hamahang_photo_projects_v2",settings:"hamahang_settings_v2"};
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let slideIndex=0,currentCategory=null,currentService="",scanStream=null,scanActive=false;
+const categories=[
+ {name:"تالار و باغ",emoji:"🏛️",desc:"اجاره باغ و تالار، رزرو و چیدمان سفره عقد و تزئینات مراسم",image:"assets/hall.jpg"},
+ {name:"مزون و لباس عروس و داماد",emoji:"👰",desc:"لباس عروس، کت‌وشلوار داماد، اکسسوری و تکمیل پوشش",image:"assets/mezon.webp"},
+ {name:"آرایش و زیبایی",emoji:"💄",desc:"خدمات مو، میکاپ، پوست، ابرو، مژه و ناخن",image:"assets/salon.webp"},
+ {name:"عکاسی و فیلم‌برداری",emoji:"📸",desc:"عکاسی مجالس، عروس و داماد، پرتره، فیلم‌برداری و تدوین",image:"assets/photography.jpg"},
+ {name:"گل‌آرایی و ماشین عروس",emoji:"💐",desc:"دسته‌گل، گل‌آرایی خودرو، تزئینات و ماشین عروس",image:"assets/gol-arayi.png"},
+ {name:"سفره عقد",emoji:"💍",desc:"طراحی و چیدمان سفره عقد و تزئینات",image:null},
+ {name:"موسیقی، خواننده و دی‌جی",emoji:"🎧",desc:"دی‌جی، خواننده، نوازنده و گروه موسیقی",image:"assets/dj.jpg"},
+ {name:"تشریفات و پذیرایی",emoji:"🍽️",desc:"پذیرایی، خدمات مجالس و مدیریت مراسم",image:null},
+ {name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"},
+ {name:"آموزش موسیقی",emoji:"🎼",desc:"آموزش ساز، آواز و مهارت‌های موسیقی",image:null},
+ {name:"تولد و دکوراسیون",emoji:"🎂",desc:"تولد، تم، بادکنک‌آرایی و دکور مراسم",image:"assets/tavalod.jpg"},
+ {name:"اجاره خودرو و خدمات جانبی",emoji:"🚘",desc:"خودروهای تشریفاتی، گل‌زنی و خدمات تکمیلی",image:"assets/ejare-khodro.jpg"},
+ {name:"گردشگری نیشابور",emoji:"🏞️",desc:"جاذبه‌های تاریخی، فرهنگی و گردشگری نیشابور",image:null}
+];
+const services={
+ "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
+ "مزون و لباس عروس و داماد":["کت‌وشلوار داماد","لباس عروس و مزون","اکسسوری و تکمیل پوشش عروس و داماد","کیف، پاپیون، کروات و سایر لوازم","نیم‌تاج و زیورآلات","دوخت و اصلاح لباس","خرید و سفارش لباس"],
+ "آرایش و زیبایی":["آرایش داماد","خدمات مو","خدمات ناخن","خدمات پوست","میکاپ و گریم","خدمات زیبایی","رزرو آنلاین آرایشگاه","کوتاهی و اصلاح","رنگ و مش","گلت مو","فر کردن مو","کراتین و احیا","شینیون و براشینگ","بافت و اکستنشن","میکاپ عروس و مجلسی","ابرو","مژه"],
+ "عکاسی و فیلم‌برداری":["فیلم‌برداری حرفه‌ای","عکاسی مجالس و جشن‌ها","عکاسی عروس و داماد","عکاسی پرتره و خانوادگی","تدوین حرفه‌ای و ویرایش","عکاسی هوایی","چاپ عکس و آلبوم","کلیپ فرمالیته"],
+ "گل‌آرایی و ماشین عروس":["دسته‌گل عروس و مجالس","گل‌آرایی ماشین عروس","اجاره و تزئین ماشین عروس","گل‌آرایی تالار و باغ","گل‌آرایی جایگاه و ورودی","دیزاین و دکوراسیون مراسم","گل‌آرایی میز مهمان و میز شام","طاق گل و ورودی مراسم","باکس گل و هدیه","سفارش دسته‌گل تولد","سفارش گل سالگرد و مناسبت‌ها","گل‌آرایی هدیه و سورپرایز","گل‌آرایی مراسم و جشن‌ها","رزرو آنلاین و ثبت سفارش"],
+ "سفره عقد":["طراحی سفره عقد","اجاره سفره عقد","تزئینات و گل‌آرایی","جایگاه عروس و داماد","سفره عقد سنتی","سفره عقد مدرن"],
+ "موسیقی، خواننده و دی‌جی":["دی‌جی و اجرای زنده","خواننده و گروه موسیقی","نوازنده و موسیقی زنده","سیستم صوتی و نورپردازی","موسیقی سنتی، پاپ، رپ و راک","آهنگ ورود و پلی‌لیست اختصاصی","انتخاب آهنگ محبوب عروس و داماد"],
+ "تشریفات و پذیرایی":[" catering و پذیرایی غذا","شیرینی و میوه‌آرایی","میز شام و فینگرفود","مدیریت و اجرای مراسم","نیروی خدمات و پذیرایی","ظروف و تجهیزات پذیرایی"],
+ "کلاس رقص":["آموزش رقص سالنی و لاتین","آموزش رقص عروس و مقدماتی","کلاس رقص کودک و نوجوان","رقص و تناسب اندام","رقص مدرن و هیپ‌هاپ","اجرای حرفه‌ای در مراسم و جشن‌ها","آموزش رقص دونفره","آموزش رقص داماد","کلاس گروهی","تمرین خصوصی مراسم","رزرو کلاس آنلاین"],
+ "آموزش موسیقی":["آموزش آواز","آموزش پیانو و کیبورد","آموزش گیتار","آموزش سازهای سنتی","آموزش دف و تنبک","آموزش موسیقی کودک"],
+ "تولد و دکوراسیون":["بادکنک‌آرایی و دکوراسیون تولد","برگزاری جشن تولد در تالار و باغ","کیک سفارشی و خاص","باکس هدیه و سوغات تولد","جشن تولد کودک و نوجوان","عکاسی و فیلم‌برداری جشن تولد","طراحی تم تولد","دکور و استند","کیک و شیرینی","تولد کودک و بزرگسال","دکور مراسم و مناسبت‌ها","رزرو آنلاین تولد و دکوراسیون"],
+ "اجاره خودرو و خدمات جانبی":["اجاره ماشین عروس همراه با راننده","اجاره خودرو تشریفاتی و لوکس","اجاره خودرو روزانه و چندروزه","اجاره ون و مینی‌بوس برای مهمانان","راننده و سرویس رفت‌وآمد مراسم","تزئین و گل‌آرایی خودرو","رزرو آنلاین اجاره خودرو"],
+ "گردشگری نیشابور":["راهنمای گردشگری","تور آرامگاه خیام","بازدید از آرامگاه عطار","بازدید از خانه کمال‌الملک","مسیرهای طبیعت‌گردی","اقامت و پذیرایی گردشگران"]
+};
+// Correct a category label typo while preserving Persian wording.
+services["تشریفات و پذیرایی"][0]="پذیرایی و غذا";
+const screenHistory=[];let currentScreen=intro;
+function showScreen(which){if(currentScreen&&currentScreen!==which)screenHistory.push(currentScreen);[intro,home,artwork,detail].forEach(x=>x.style.display="none");$("partnerScreen")?.remove();which.style.display=which===home||which===artwork||which===intro?"grid":"block";currentScreen=which;window.scrollTo(0,0)}
+function handleAppBack(){if(!$("featurePanel").hidden){closePanel();return true}if(currentScreen===intro){if(slideIndex>0){previousSlide();return true}return false}if(screenHistory.length){const previous=screenHistory.pop();[intro,home,artwork,detail].forEach(x=>x.style.display="none");previous.style.display=previous===home||previous===artwork||previous===intro?"grid":"block";currentScreen=previous;window.scrollTo(0,0);return true}return false}
+window.hamahangHandleBack=handleAppBack;
+window.onNativeBarcodeResult=function(value){const out=$("scanOutput"),field=$("manualCode");if(field)field.value=value;if(out)lookupScannedCode(value)};
+function renderSlide(){const s=slides[slideIndex];$("slideImage").src=s.src;$("slideImage").alt=s.alt;$("nextOnly").hidden=slideIndex!==0;$("previous").hidden=slideIndex===0;$("forward").hidden=slideIndex===0;$("forward").setAttribute("aria-label",slideIndex===3?"شروع":"بعدی")}
+function nextSlide(){if(slideIndex<3){slideIndex++;renderSlide()}else enterHome()}
+function previousSlide(){if(slideIndex>0){slideIndex--;renderSlide()}}
+function enterHome(){screenHistory.length=0;showScreen(artwork)}
+function openBrowse(){showScreen(home);document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.nav==="categories"))}
+function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی");showScreen(detail);$("detailServicesEntry").hidden=["آرایش و زیبایی","عکاسی و فیلم‌برداری","مزون و لباس عروس و داماد","تالار و باغ","موسیقی، خواننده و دی‌جی","گل‌آرایی و ماشین عروس","کلاس رقص","تولد و دکوراسیون","اجاره خودرو و خدمات جانبی"].includes(c.name);}
+function openPanel(title,html){$("featureTitle").textContent=title;$("featureBody").innerHTML=html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=0}
+function closePanel(){stopScanner();$("featurePanel").hidden=true}
+$("featureClose").addEventListener("click",closePanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
+function servicePanel(category=currentCategory){if(!category)return;const list=services[category.name]||[],saved=read(STORE.favorites,[]);const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p><div class="feature-list">${cards}</div>`)}
+function toggleFavorite(name){const list=read(STORE.favorites,[]),i=list.indexOf(name);if(i>=0)list.splice(i,1);else list.push(name);write(STORE.favorites,list);return i<0}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(v){return escapeHtml(v)}
+function bookingForm(service,category=currentCategory){currentService=service;const profile=read(STORE.profile,{});openPanel("ثبت درخواست · "+service,`<p>این فرم درخواست شما را روی همین دستگاه ذخیره می‌کند؛ ثبت درخواست به‌معنی تأیید رزرو نیست و برای هماهنگی نهایی باید با ارائه‌دهنده خدمت ارتباط برقرار شود.</p><form id="bookingForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" required value="${escapeAttr(profile.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" value="${escapeAttr(profile.phone||"")}" placeholder="شماره تماس"></label><div class="feature-inline"><label>تاریخ مراسم<input name="date" type="date"></label><label>ساعت پیشنهادی<input name="time" type="time"></label></div><label>تعداد مهمانان (در صورت نیاز)<input name="guests" type="number" min="1" placeholder="مثلاً ۱۰۰"></label><label>بودجه تقریبی (اختیاری)<input name="budget" placeholder="مثلاً ۲۰ تا ۳۰ میلیون تومان"></label><label>توضیحات و خواسته‌ها<textarea name="note" placeholder="جزئیات موردنظرت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست روی دستگاه</button></form>`)}
+$("featureBody").addEventListener("submit",e=>{if(e.target.id!=="bookingForm")return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const requests=read(STORE.requests,[]);const id="HAM-"+Date.now().toString(36).toUpperCase();requests.unshift({id,category:currentCategory?.name||"",service:currentService,...d,createdAt:new Date().toISOString(),status:"ذخیره‌شده روی دستگاه"});write(STORE.requests,requests);const profile=read(STORE.profile,{});profile.name=d.name;profile.phone=d.phone;write(STORE.profile,profile);openPanel("درخواست ذخیره شد",`<div class="feature-empty"><strong>کد پیگیری: ${id}</strong><p>درخواست روی همین دستگاه ذخیره شد. هنوز رزرو قطعی یا ارسال اینترنتی انجام نشده است.</p><button class="feature-primary" type="button" data-open-account="requests">مشاهده درخواست‌ها</button></div>`)});
+document.addEventListener("click",e=>{const favorite=e.target.closest("[data-favorite]");if(favorite){toggleFavorite(favorite.dataset.favorite);if(currentCategory)servicePanel(currentCategory);else accountPanel("favorites");return}const removeFavorite=e.target.closest("[data-remove-favorite]");if(removeFavorite){toggleFavorite(removeFavorite.dataset.removeFavorite);accountPanel("favorites");return}const pick=e.target.closest("[data-pick-service]");if(pick){bookingForm(pick.dataset.pickService);return}const salon=e.target.closest("[data-salon-service]");if(salon){bookingForm(salon.dataset.salonService);return}const salonBooking=e.target.closest("[data-salon-booking]");if(salonBooking){servicePanel(currentCategory);return}const photo=e.target.closest("[data-photo-service]");if(photo){bookingForm(photo.dataset.photoService);return}const mez=e.target.closest("[data-mezon-service]");if(mez){bookingForm(mez.dataset.mezonService);return}const hall=e.target.closest("[data-hall-service]");if(hall){bookingForm(hall.dataset.hallService);return}const dj=e.target.closest("[data-dj-service]");if(dj){bookingForm(dj.dataset.djService);return}const flower=e.target.closest("[data-flower-service]");if(flower){bookingForm(flower.dataset.flowerService);return}const flowerBooking=e.target.closest("[data-flower-booking]");if(flowerBooking){servicePanel(currentCategory);return}const raqs=e.target.closest("[data-raqs-service]");if(raqs){bookingForm(raqs.dataset.raqsService);return}const raqsBooking=e.target.closest("[data-raqs-booking]");if(raqsBooking){bookingForm("رزرو کلاس آنلاین");return}const tavalod=e.target.closest("[data-tavalod-service]");if(tavalod){bookingForm(tavalod.dataset.tavalodService);return}const tavalodBooking=e.target.closest("[data-tavalod-booking]");if(tavalodBooking){bookingForm("رزرو آنلاین تولد و دکوراسیون");return}const carRental=e.target.closest("[data-car-rental-service]");if(carRental){bookingForm(carRental.dataset.carRentalService);return}const carRentalBooking=e.target.closest("[data-car-rental-booking]");if(carRentalBooking){bookingForm("رزرو آنلاین اجاره خودرو");return}const account=e.target.closest("[data-open-account]");if(account){accountPanel(account.dataset.openAccount);return}const project=e.target.closest("[data-photo-project]");if(project){photoProjectPanel();return}const action=e.target.closest("[data-feature-action]");if(action){const a=action.dataset.featureAction;if(a==="scan")scanPanel();if(a==="account")accountPanel();if(a==="city")cityPanel();if(a==="services")servicePanel();if(a==="backup")backupPanel();if(a==="photo-project")photoProjectPanel();}});
+$("detailServicesEntry").addEventListener("click",()=>servicePanel());
+// Search across every category and service, including categories not shown as image hotspots.
+function searchItems(q){if(!q)return categories.map(c=>({label:c.name,category:c,service:null}));const out=[];for(const c of categories){if(c.name.includes(q)||c.desc.includes(q))out.push({label:c.name,category:c,service:null});for(const s of services[c.name]||[])if(s.includes(q))out.push({label:s,category:c,service:s})}return out.slice(0,12)}
+function renderSearchResults(q){const box=$("searchPanelResults");if(!box)return;const found=q.trim()?searchItems(q.trim()):[];box.innerHTML=found.length?found.map((x,i)=>`<button class="search-result" type="button" data-search-index="${i}">${escapeHtml(x.label)} <small>· ${escapeHtml(x.category.name)}</small></button>`).join(""):q.trim()?`<div class="feature-empty">موردی با این عبارت پیدا نشد.</div>`:`<div class="feature-empty">نام صنف یا خدمت موردنظرت را بنویس.</div>`;box._items=found}
+function searchPanel(){openPanel("جست‌وجو در هماهنگ",`<p>نام صنف یا خدمت موردنظرت را وارد کن.</p><div class="feature-form"><input id="searchPanelInput" type="search" autocomplete="off" placeholder="مثلاً گردشگری، آرایش، تالار..." aria-label="جست‌وجوی صنف یا خدمت"></div><div id="searchPanelResults" class="feature-list" aria-live="polite"><div class="feature-empty">نام صنف یا خدمت موردنظرت را بنویس.</div></div>`);const input=$("searchPanelInput");input.addEventListener("input",e=>renderSearchResults(e.target.value));setTimeout(()=>input.focus(),80)}
+$("featureBody").addEventListener("click",e=>{const b=e.target.closest("[data-search-index]");if(!b)return;const box=$("searchPanelResults"),x=box?._items?.[Number(b.dataset.searchIndex)];if(!x)return;closePanel();if(x.service){currentCategory=x.category;bookingForm(x.service,x.category)}else openCategory(x.category)});
+// Navigation hotspots on the image-based pages.
+document.querySelectorAll("[data-home-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.homeAction;if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="home")enterHome();else if(a==="scan"||a==="barcode")scanPanel()}));
+document.querySelectorAll("[data-nav],[data-photo-nav],[data-mezon-nav],[data-hall-nav],[data-dj-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.nav||b.dataset.photoNav||b.dataset.mezonNav||b.dataset.hallNav||b.dataset.djNav;if(a==="home")enterHome();else if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="scan")scanPanel();else if(a==="profile")accountPanel();else if(a==="neyshabur")cityPanel();else if(a==="more")morePanel()}));
+document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{const c=categories.find(x=>x.name===b.dataset.category);if(c)openCategory(c)}));
+$("backToHome").addEventListener("click",()=>{if(!handleAppBack())openBrowse()});
+// For categories without a dedicated artwork, the same service catalogue remains available.
+function accountPanel(tab="profile"){const p=read(STORE.profile,{}),req=read(STORE.requests,[]),fav=read(STORE.favorites,[]);if(tab==="requests"){openPanel("درخواست‌های من",req.length?`<div class="feature-list">${req.map(r=>`<div class="feature-row"><strong>${escapeHtml(r.service)}</strong><span>${escapeHtml(r.category)} · ${escapeHtml(r.date||"بدون تاریخ")}</span><div class="feature-muted">کد ${escapeHtml(r.id)} · ${escapeHtml(r.status)}</div></div>`).join("")}</div>`:`<div class="feature-empty">هنوز درخواستی ذخیره نکرده‌ای.</div>`);return}if(tab==="favorites"){openPanel("علاقه‌مندی‌ها",fav.length?`<div class="feature-list">${fav.map(n=>`<div class="feature-row"><strong>${escapeHtml(n)}</strong><button class="feature-secondary" type="button" data-remove-favorite="${escapeAttr(n)}">حذف از علاقه‌مندی‌ها</button></div>`).join("")}</div>`:`<div class="feature-empty">هنوز موردی ذخیره نکرده‌ای.</div>`);return}openPanel("حساب من",`<p>یک حساب شخصی برای استفاده از امکانات هماهنگ. اطلاعات این بخش فعلاً فقط روی همین دستگاه نگهداری می‌شود.</p><form id="profileForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" value="${escapeAttr(p.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" inputmode="tel" value="${escapeAttr(p.phone||"")}" placeholder="شماره تماس"></label><label>تاریخ تولد<input name="birthday" type="date" value="${escapeAttr(p.birthday||"")}"></label><label>تاریخ مراسم یا مناسبت مهم<input name="eventDate" type="date" value="${escapeAttr(p.eventDate||"")}"></label><label>شهر<input name="city" value="${escapeAttr(p.city||"نیشابور")}"></label><button class="feature-primary" type="submit">ذخیره اطلاعات حساب</button></form><div class="feature-grid" style="margin-top:12px"><button class="feature-choice" data-open-account="requests">درخواست‌های من<small>${req.length} درخواست ذخیره‌شده</small></button><button class="feature-choice" data-open-account="favorites">علاقه‌مندی‌ها<small>${fav.length} مورد</small></button><button class="feature-choice" data-feature-action="photo-project">پروژه عکاسی من</button><button class="feature-choice" data-feature-action="backup">پشتیبان و بازیابی</button></div>`)}
+$("featureBody").addEventListener("submit",e=>{if(e.target.id!=="profileForm")return;e.preventDefault();write(STORE.profile,Object.fromEntries(new FormData(e.target).entries()));openPanel("حساب ذخیره شد",`<div class="feature-empty">اطلاعات حساب روی همین دستگاه ذخیره شد.</div>`)});
+function morePanel(){openPanel("سایر امکانات هماهنگ",`<div class="feature-grid"><button class="feature-choice" data-feature-action="services">همه خدمات<small>انتخاب و ثبت درخواست</small></button><button class="feature-choice" data-feature-action="backup">پشتیبان و بازیابی</button><button class="feature-choice" data-feature-action="photo-project">پروژه عکاسی من</button><button class="feature-choice" data-feature-action="city">نیشابور و گردشگری</button></div>`)}
+function cityPanel(){openPanel("نیشابور؛ شهر فرهنگ و اندیشه",`<p>هماهنگ علاوه بر خدمات مراسم، می‌تواند مسیر آشنایی با ظرفیت‌های فرهنگی و گردشگری نیشابور باشد.</p><div class="feature-list"><div class="feature-row"><strong>آرامگاه خیام</strong><span>معماری شاخص و فضای فرهنگی شهر</span></div><div class="feature-row"><strong>آرامگاه عطار</strong><span>یادآور میراث ادبی و عرفانی نیشابور</span></div><div class="feature-row"><strong>خانه و موزه کمال‌الملک</strong><span>پیوند هنر و تاریخ محلی</span></div><div class="feature-row"><strong>گردشگری و راهنمای محلی</strong><span>برای دیدن خدمات این حوزه، دسته گردشگری نیشابور را انتخاب کن.</span></div></div><button class="feature-primary" style="width:100%;margin-top:12px" data-pick-city-tour="1">مشاهده خدمات گردشگری</button>`)}
+$("featureBody").addEventListener("click",e=>{if(e.target.closest("[data-pick-city-tour]")){const c=categories.find(x=>x.name==="گردشگری نیشابور");closePanel();openCategory(c);servicePanel(c)}});
+// Photo/video project: manage a local participant list and create a shareable read-only link.
+function photoProjectPanel(){const projects=read(STORE.projects,[]);openPanel("پروژه عکاسی و فیلم‌برداری",`<p>برای هر مراسم یک پروژه بساز و افراد حاضر را ثبت کن. اطلاعات در این نسخه روی دستگاه ذخیره می‌شود.</p><form id="projectForm" class="feature-form"><label>عنوان پروژه<input name="title" required placeholder="مثلاً جشن عروسی"></label><label>نام افراد، هر نفر در یک خط<textarea name="people" placeholder="نام عروس و داماد و افراد موردنظر"></textarea></label><button class="feature-primary" type="submit">ایجاد پروژه</button></form>${projects.length?`<h3 style="color:#f0d99e">پروژه‌های قبلی</h3><div class="feature-list">${projects.map(x=>`<div class="feature-row"><strong>${escapeHtml(x.title)}</strong><div class="feature-muted">${x.people.length} نفر · ${new Date(x.createdAt).toLocaleDateString('fa-IR')}</div><button class="feature-secondary" data-share-project="${escapeAttr(x.id)}">ساخت لینک اشتراک</button></div>`).join("")}</div>`:`<div class="feature-empty">هنوز پروژه‌ای ایجاد نشده است.</div>`}`)}
+$("featureBody").addEventListener("submit",e=>{if(e.target.id!=="projectForm")return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries()),projects=read(STORE.projects,[]);const item={id:"PH-"+Date.now().toString(36),title:d.title,people:d.people.split(/\n+/).map(x=>x.trim()).filter(Boolean),createdAt:new Date().toISOString()};projects.unshift(item);write(STORE.projects,projects);photoProjectPanel()});
+$("featureBody").addEventListener("click",async e=>{const b=e.target.closest("[data-share-project]");if(!b)return;const p=read(STORE.projects,[]).find(x=>x.id===b.dataset.shareProject);if(!p)return;const encoded=btoa(unescape(encodeURIComponent(JSON.stringify({title:p.title,people:p.people}))));const url=location.href.split("#")[0]+"#hamahang-photo="+encoded;try{if(navigator.share)await navigator.share({title:"پروژه هماهنگ · "+p.title,text:"فهرست افراد پروژه",url});else{await navigator.clipboard.writeText(url);alert("لینک پروژه کپی شد.")}}catch(err){if(err.name!=="AbortError")alert("کپی خودکار ممکن نشد؛ لینک را از نوار نشانی مرورگر بردار.")}});
+function backupPanel(){openPanel("پشتیبان و بازیابی",`<p>از اطلاعات محلی حساب، درخواست‌ها، علاقه‌مندی‌ها و پروژه‌ها یک فایل پشتیبان رمزگذاری‌شده بساز یا آن را بازیابی کن.</p><div class="feature-form"><label>گذرواژه پشتیبان<input id="backupPass" type="password" minlength="10" placeholder="حداقل ۱۰ نویسه"></label><button class="feature-primary" id="makeBackup">ساخت پشتیبان رمزگذاری‌شده</button><label>انتخاب فایل پشتیبان<input id="restoreFile" type="file" accept=".hmbak,application/json"></label><button class="feature-secondary" id="restoreBackup">بازیابی اطلاعات</button></div>`)}
+$("featureBody").addEventListener("click",async e=>{if(e.target.id==="makeBackup"){const pass=$("backupPass").value;if(pass.length<10){alert("گذرواژه باید حداقل ۱۰ نویسه باشد.");return}if(!crypto?.subtle){alert("رمزگذاری در این مرورگر/نشانی در دسترس نیست؛ از HTTPS یا localhost استفاده کن.");return}const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt"]);const data=new TextEncoder().encode(JSON.stringify(Object.fromEntries(Object.values(STORE).map(k=>[k,read(k,null)]))));const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,data);const b64=a=>btoa(String.fromCharCode(...a));const blob=new Blob([JSON.stringify({format:"HAMAHANG_LOCAL_BACKUP_V2",salt:b64(salt),iv:b64(iv),cipher:b64(new Uint8Array(cipher))})],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hamahang-backup-"+new Date().toISOString().slice(0,10)+".hmbak";a.click();URL.revokeObjectURL(a.href);return}if(e.target.id==="restoreBackup"){const file=$("restoreFile").files[0],pass=$("backupPass").value;if(!file||!pass){alert("فایل و گذرواژه پشتیبان را انتخاب کن.");return}try{const obj=JSON.parse(await file.text());if(obj.format!=="HAMAHANG_LOCAL_BACKUP_V2")throw Error("format");const unb64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:unb64(obj.salt),iterations:250000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(obj.iv)},key,unb64(obj.cipher));const data=JSON.parse(new TextDecoder().decode(plain));for(const k of Object.values(STORE))if(k in data)write(k,data[k]);openPanel("بازیابی انجام شد",`<div class="feature-empty">اطلاعات پشتیبان روی این دستگاه بازیابی شد.</div>`)}catch{alert("بازیابی ناموفق بود؛ گذرواژه یا فایل را بررسی کن.")}}});
+function scanPanel(){openPanel("اسکن QR و بارکد",`<p>کد QR یا بارکد را با دوربین بخوان یا کد را دستی وارد کن. برای استفاده از دوربین معمولاً باید صفحه با HTTPS یا localhost باز شده باشد.</p><div class="feature-form"><video id="scanVideo" playsinline muted style="display:none;width:100%;max-height:260px;border-radius:14px;background:#000"></video><div class="feature-inline"><button class="feature-primary" id="startScan">فعال‌کردن دوربین</button><button class="feature-secondary" id="stopScan">توقف دوربین</button></div><label>ورود دستی کد<input id="manualCode" placeholder="کد QR یا بارکد"></label><button class="feature-primary" id="lookupCode">بررسی کد</button><div id="scanOutput" class="feature-empty">نتیجه اسکن اینجا نمایش داده می‌شود.</div><label>خواندن از تصویر<input id="scanImage" type="file" accept="image/*"></label></div>`)}
+async function startScanner(){if(window.AndroidScanner&&typeof window.AndroidScanner.startScan==="function"){try{window.AndroidScanner.startScan();return}catch(e){$("scanOutput").textContent="شروع اسکنر گوشی ممکن نشد: "+e.message;return}}if(!("BarcodeDetector"in window)||!navigator.mediaDevices?.getUserMedia){$("scanOutput").textContent="این مرورگر اسکن دوربین را پشتیبانی نمی‌کند؛ از ورود دستی کد استفاده کن.";return}try{const detector=new BarcodeDetector({formats:["qr_code","code_128","code_39","ean_13","ean_8","upc_a","upc_e"]});scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});const v=$("scanVideo");v.srcObject=scanStream;v.style.display="block";await v.play();scanActive=true;const tick=async()=>{if(!scanActive)return;try{const codes=await detector.detect(v);if(codes.length){scanActive=false;$("manualCode").value=codes[0].rawValue;lookupScannedCode(codes[0].rawValue);stopScanner();return}}catch{}if(scanActive)requestAnimationFrame(tick)};tick()}catch(err){$("scanOutput").textContent="دسترسی دوربین ممکن نشد: "+err.message}}
+function stopScanner(){scanActive=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const v=$("scanVideo");if(v){v.pause();v.srcObject=null;v.style.display="none"}}
+function lookupScannedCode(code){const req=read(STORE.requests,[]).find(x=>x.id.toLowerCase()===String(code).trim().toLowerCase());$("scanOutput").textContent=req?`درخواست پیدا شد: ${req.service} · ${req.id}`:`کد خوانده شد: ${code}. در اطلاعات محلی هماهنگ پرونده‌ای با این کد ثبت نشده است.`}
+$("featureBody").addEventListener("click",e=>{if(e.target.id==="startScan")startScanner();if(e.target.id==="stopScan")stopScanner();if(e.target.id==="lookupCode")lookupScannedCode($("manualCode").value)});
+$("featureBody").addEventListener("change",async e=>{if(e.target.id!=="scanImage")return;const file=e.target.files[0];if(!file)return;if(!("BarcodeDetector"in window)){ $("scanOutput").textContent="خواندن بارکد از تصویر در این مرورگر پشتیبانی نمی‌شود.";return}try{const detector=new BarcodeDetector({formats:["qr_code","code_128","code_39","ean_13","ean_8","upc_a","upc_e"]});const bitmap=await createImageBitmap(file),codes=await detector.detect(bitmap);if(codes.length){$("manualCode").value=codes[0].rawValue;lookupScannedCode(codes[0].rawValue)}else $("scanOutput").textContent="کدی در تصویر پیدا نشد."}catch(err){$("scanOutput").textContent="خواندن تصویر ناموفق بود: "+err.message}});
+// Import a read-only project payload from a generated photo-project link.
+if(location.hash.startsWith("#hamahang-photo=")){try{const payload=decodeURIComponent(escape(atob(location.hash.slice(16))));const p=JSON.parse(payload);setTimeout(()=>openPanel("پروژه اشتراکی عکاسی",`<p>${escapeHtml(p.title)}</p><div class="feature-list">${p.people.map(n=>`<div class="feature-row">${escapeHtml(n)}</div>`).join("")}</div><div class="feature-muted">این لینک فقط نمایش اطلاعات را فراهم می‌کند؛ همگام‌سازی و ویرایش مشترک بین دستگاه‌ها در این نسخه فعال نیست.</div>`),300)}catch{}}
+// Save an initial preference record and make all screen navigation work without a network.
+if(!localStorage.getItem(STORE.settings))write(STORE.settings,{offlineFirst:true,city:"نیشابور"});
+$("nextOnly").addEventListener("click",nextSlide);$("previous").addEventListener("click",previousSlide);$("forward").addEventListener("click",()=>slideIndex===3?enterHome():nextSlide());let touchStartX=0;$("phoneStage").addEventListener("touchstart",e=>touchStartX=e.changedTouches[0].clientX,{passive:true});$("phoneStage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchStartX;if(Math.abs(dx)>55){if(dx<0)nextSlide();else previousSlide()}},{passive:true});document.addEventListener("keydown",e=>{if(intro.style.display!=="none"){if(e.key==="ArrowLeft")nextSlide();if(e.key==="ArrowRight")previousSlide()}if(e.key==="Escape")handleAppBack()});
+renderSlide();
+</script>
+</body>
+</html>
