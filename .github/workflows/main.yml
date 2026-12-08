@@ -24,15 +24,33 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Check Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          test -d "$ANDROID_HOME"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Prepare Android Web Assets
+        run: |
+          set -e
+
+          WEB_DIR="Hamahang-New-main"
+          ANDROID_ASSETS="$WEB_DIR/android/app/src/main/assets"
+
+          test -s "$WEB_DIR/index.html"
+          test -d "$WEB_DIR/assets"
+
+          mkdir -p "$ANDROID_ASSETS"
+
+          cp "$WEB_DIR/index.html" "$ANDROID_ASSETS/index.html"
+
+          rm -rf "$ANDROID_ASSETS/assets"
+          cp -R "$WEB_DIR/assets" "$ANDROID_ASSETS/assets"
+
+          test -s "$ANDROID_ASSETS/index.html"
+          test -f "$ANDROID_ASSETS/assets/home-main.jpg"
+          test -f "$ANDROID_ASSETS/assets/onboarding-01.jpg"
+
+          echo "Web assets copied successfully."
 
       - name: Build test APK
         working-directory: Hamahang-New-main/android
