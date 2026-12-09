@@ -1,3 +1,4 @@
+
 package com.hamahang.app;
 
 import android.Manifest;
@@ -23,11 +24,14 @@ import android.window.OnBackInvokedDispatcher;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.webkit.WebResourceErrorCompat;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
 
 import java.io.ByteArrayInputStream;
 import java.io.OutputStream;
+import java.util.Collections;
+
 import org.json.JSONTokener;
 
 public class MainActivity extends Activity {
@@ -56,7 +60,6 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
-        // File access is enabled only during the one-time legacy localStorage migration.
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
@@ -69,14 +72,23 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClientCompat() {
             @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            public WebResourceResponse shouldInterceptRequest(
+                    WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (legacyMigrationMode && isLegacyAssetUrl(uri)) return null;
-                WebResourceResponse localResponse = assetLoader.shouldInterceptRequest(uri);
+
+                WebResourceResponse localResponse =
+                        assetLoader.shouldInterceptRequest(uri);
+
                 if (localResponse != null) return localResponse;
-                if (uri != null && ("content".equalsIgnoreCase(uri.getScheme())
+
+                if (uri != null &&
+                        ("content".equalsIgnoreCase(uri.getScheme())
                         || "data".equalsIgnoreCase(uri.getScheme())
-                        || "blob".equalsIgnoreCase(uri.getScheme()))) return null;
+                        || "blob".equalsIgnoreCase(uri.getScheme()))) {
+                    return null;
+                }
+
                 return blockedResponse();
             }
 
@@ -84,26 +96,39 @@ public class MainActivity extends Activity {
             @SuppressWarnings("deprecation")
             public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
                 Uri uri = Uri.parse(url);
+
                 if (legacyMigrationMode && isLegacyAssetUrl(uri)) return null;
-                WebResourceResponse localResponse = assetLoader.shouldInterceptRequest(uri);
+
+                WebResourceResponse localResponse =
+                        assetLoader.shouldInterceptRequest(uri);
+
                 if (localResponse != null) return localResponse;
+
                 if ("content".equalsIgnoreCase(uri.getScheme())
                         || "data".equalsIgnoreCase(uri.getScheme())
-                        || "blob".equalsIgnoreCase(uri.getScheme())) return null;
+                        || "blob".equalsIgnoreCase(uri.getScheme())) {
+                    return null;
+                }
+
                 return blockedResponse();
             }
 
             @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            public boolean shouldOverrideUrlLoading(
+                    WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
+
                 if (legacyMigrationMode && isLegacyAssetUrl(uri)) return false;
+
                 return !isLocalAssetUrl(uri);
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+
                 Uri finishedUri = Uri.parse(url);
+
                 if (legacyMigrationMode && isLegacyAssetUrl(finishedUri)
                         && "/android_asset/index.html".equals(finishedUri.getPath())) {
                     captureLegacyStorageAndSwitchOrigin();
@@ -113,9 +138,13 @@ public class MainActivity extends Activity {
             }
 
             @Override
-            public void onReceivedError(WebView view, WebResourceRequest request,
-                                       android.webkit.WebResourceError error) {
+            public void onReceivedError(
+                    WebView view,
+                    WebResourceRequest request,
+                    WebResourceErrorCompat error) {
+
                 super.onReceivedError(view, request, error);
+
                 if (legacyMigrationMode && request.isForMainFrame()) {
                     legacyMigrationMode = false;
                     webView.getSettings().setAllowFileAccess(false);
@@ -132,16 +161,23 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPermissionRequestCanceled(PermissionRequest request) {
-                if (pendingCameraRequest == request) pendingCameraRequest = null;
+                if (pendingCameraRequest == request) {
+                    pendingCameraRequest = null;
+                }
             }
 
             @Override
-            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> filePathCallback,
-                                             FileChooserParams fileChooserParams) {
+            public boolean onShowFileChooser(
+                    WebView view,
+                    ValueCallback<Uri[]> filePathCallback,
+                    FileChooserParams fileChooserParams) {
+
                 if (pendingFileChooserCallback != null) {
                     pendingFileChooserCallback.onReceiveValue(null);
                 }
+
                 pendingFileChooserCallback = filePathCallback;
+
                 try {
                     Intent chooserIntent = fileChooserParams.createIntent();
                     startActivityForResult(chooserIntent, FILE_CHOOSER_REQUEST);
@@ -149,13 +185,18 @@ public class MainActivity extends Activity {
                 } catch (ActivityNotFoundException exception) {
                     pendingFileChooserCallback = null;
                     filePathCallback.onReceiveValue(null);
-                    Toast.makeText(MainActivity.this, "برنامه‌ای برای انتخاب فایل پیدا نشد.", Toast.LENGTH_LONG).show();
+
+                    Toast.makeText(
+                            MainActivity.this,
+                            "برنامه‌ای برای انتخاب فایل پیدا نشد.",
+                            Toast.LENGTH_LONG
+                    ).show();
+
                     return false;
                 }
             }
         });
 
-        // The JavaScript bridge is only exposed to the bundled app origin.
         webView.addJavascriptInterface(new HamahangNativeBridge(), "HamahangNative");
         webView.setVisibility(View.INVISIBLE);
         setContentView(webView);
@@ -163,6 +204,7 @@ public class MainActivity extends Activity {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             backInvokedCallback = this::handleBackAction;
+
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT,
                     backInvokedCallback
@@ -171,25 +213,36 @@ public class MainActivity extends Activity {
     }
 
     private boolean isLegacyAssetUrl(@Nullable Uri uri) {
-        return uri != null && "file".equalsIgnoreCase(uri.getScheme())
-                && uri.getPath() != null && uri.getPath().startsWith("/android_asset/");
+        return uri != null
+                && "file".equalsIgnoreCase(uri.getScheme())
+                && uri.getPath() != null
+                && uri.getPath().startsWith("/android_asset/");
     }
 
     private void captureLegacyStorageAndSwitchOrigin() {
         if (webView == null || !legacyMigrationMode) return;
+
         String extractionScript = "(function(){try{"
                 + "const keys=['hamahang_profile_v2','hamahang_requests_v2','hamahang_favorites_v2','hamahang_photo_projects_v2','hamahang_settings_v2'];"
                 + "const values={};keys.forEach(k=>values[k]=localStorage.getItem(k));"
                 + "return JSON.stringify(values);"
                 + "}catch(e){return null;}})()";
+
         webView.evaluateJavascript(extractionScript, result -> {
             try {
-                Object parsed = new JSONTokener(result == null ? "null" : result).nextValue();
-                if (parsed instanceof String) legacyStorageJson = (String) parsed;
+                Object parsed = new JSONTokener(
+                        result == null ? "null" : result
+                ).nextValue();
+
+                if (parsed instanceof String) {
+                    legacyStorageJson = (String) parsed;
+                }
             } catch (Exception ignored) {
                 legacyStorageJson = null;
             }
+
             legacyMigrationMode = false;
+
             if (webView != null) {
                 webView.getSettings().setAllowFileAccess(false);
                 webView.loadUrl(LOCAL_ASSET_URL);
@@ -199,25 +252,37 @@ public class MainActivity extends Activity {
 
     private void completeLegacyStorageMigration() {
         if (webView == null) return;
+
         if (legacyStorageJson == null || legacyStorageJson.isEmpty()) {
             webView.setVisibility(View.VISIBLE);
             return;
         }
+
         String encoded = Base64.encodeToString(
-                legacyStorageJson.getBytes(java.nio.charset.StandardCharsets.UTF_8), Base64.NO_WRAP
+                legacyStorageJson.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                Base64.NO_WRAP
         );
+
         String importScript = "(function(){try{"
-                + "if(window.hamahangImportLegacyStorage){window.hamahangImportLegacyStorage(atob('" + encoded + "'));}"
+                + "if(window.hamahangImportLegacyStorage){window.hamahangImportLegacyStorage(atob('"
+                + encoded + "'));}"
                 + "}catch(e){}return true;})()";
+
         webView.evaluateJavascript(importScript, result -> {
             legacyStorageJson = null;
-            if (webView != null) webView.setVisibility(View.VISIBLE);
+            if (webView != null) {
+                webView.setVisibility(View.VISIBLE);
+            }
         });
     }
 
     private WebResourceResponse blockedResponse() {
         return new WebResourceResponse(
-                "text/plain", "UTF-8", 403, "Blocked", "",
+                "text/plain",
+                "UTF-8",
+                403,
+                "Blocked",
+                Collections.emptyMap(),
                 new ByteArrayInputStream(new byte[0])
         );
     }
@@ -234,6 +299,7 @@ public class MainActivity extends Activity {
         if (request == null) return;
 
         Uri origin = request.getOrigin();
+
         if (origin == null
                 || !"https".equalsIgnoreCase(origin.getScheme())
                 || !APP_ASSET_HOST.equalsIgnoreCase(origin.getHost())) {
@@ -242,6 +308,7 @@ public class MainActivity extends Activity {
         }
 
         boolean asksForVideo = false;
+
         for (String resource : request.getResources()) {
             if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource)) {
                 asksForVideo = true;
@@ -257,16 +324,24 @@ public class MainActivity extends Activity {
         }
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
-                || checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+                || checkSelfPermission(Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED) {
+            request.grant(new String[]{
+                    PermissionRequest.RESOURCE_VIDEO_CAPTURE
+            });
             return;
         }
 
         if (pendingCameraRequest != null && pendingCameraRequest != request) {
             pendingCameraRequest.deny();
         }
+
         pendingCameraRequest = request;
-        requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST);
+
+        requestPermissions(
+                new String[]{Manifest.permission.CAMERA},
+                CAMERA_PERMISSION_REQUEST
+        );
     }
 
     private void applyImmersiveMode() {
@@ -287,14 +362,24 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(
+            int requestCode,
+            @NonNull String[] permissions,
+            @NonNull int[] grantResults) {
+
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == CAMERA_PERMISSION_REQUEST && pendingCameraRequest != null) {
+
+        if (requestCode == CAMERA_PERMISSION_REQUEST
+                && pendingCameraRequest != null) {
+
             PermissionRequest request = pendingCameraRequest;
             pendingCameraRequest = null;
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                request.grant(new String[]{
+                        PermissionRequest.RESOURCE_VIDEO_CAPTURE
+                });
             } else {
                 request.deny();
             }
@@ -303,12 +388,18 @@ public class MainActivity extends Activity {
 
     @Override
     @SuppressWarnings("deprecation")
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+    protected void onActivityResult(
+            int requestCode,
+            int resultCode,
+            @Nullable Intent data) {
+
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == FILE_CHOOSER_REQUEST) {
             if (pendingFileChooserCallback != null) {
-                Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+                Uri[] results =
+                        WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+
                 pendingFileChooserCallback.onReceiveValue(results);
                 pendingFileChooserCallback = null;
             }
@@ -324,23 +415,47 @@ public class MainActivity extends Activity {
         String encoded = pendingBackupBase64;
         pendingBackupBase64 = null;
 
-        if (resultCode != RESULT_OK || data == null || data.getData() == null || encoded == null) {
+        if (resultCode != RESULT_OK
+                || data == null
+                || data.getData() == null
+                || encoded == null) {
+
             if (resultCode != RESULT_CANCELED) {
-                Toast.makeText(this, "ذخیره نسخه پشتیبان انجام نشد.", Toast.LENGTH_LONG).show();
+                Toast.makeText(
+                        this,
+                        "ذخیره نسخه پشتیبان انجام نشد.",
+                        Toast.LENGTH_LONG
+                ).show();
             }
             return;
         }
 
         try {
             byte[] content = Base64.decode(encoded, Base64.DEFAULT);
-            try (OutputStream output = getContentResolver().openOutputStream(data.getData())) {
-                if (output == null) throw new IllegalStateException("Output stream unavailable");
+
+            try (OutputStream output =
+                         getContentResolver().openOutputStream(data.getData())) {
+
+                if (output == null) {
+                    throw new IllegalStateException("Output stream unavailable");
+                }
+
                 output.write(content);
                 output.flush();
             }
-            Toast.makeText(this, "فایل پشتیبان ذخیره شد.", Toast.LENGTH_LONG).show();
+
+            Toast.makeText(
+                    this,
+                    "فایل پشتیبان ذخیره شد.",
+                    Toast.LENGTH_LONG
+            ).show();
+
         } catch (Exception exception) {
-            Toast.makeText(this, "ذخیره پشتیبان ناموفق بود: " + exception.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(
+                    this,
+                    "ذخیره پشتیبان ناموفق بود: " + exception.getMessage(),
+                    Toast.LENGTH_LONG
+            ).show();
         }
     }
 
@@ -349,12 +464,16 @@ public class MainActivity extends Activity {
             finish();
             return;
         }
+
         webView.evaluateJavascript(
                 "(function(){return window.hamahangHandleBack ? window.hamahangHandleBack() : false;})()",
                 value -> {
                     if (!"true".equals(value)) {
-                        if (webView != null && webView.canGoBack()) webView.goBack();
-                        else finish();
+                        if (webView != null && webView.canGoBack()) {
+                            webView.goBack();
+                        } else {
+                            finish();
+                        }
                     }
                 }
         );
@@ -363,53 +482,93 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) handleBackAction();
-        else super.onBackPressed();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            handleBackAction();
+        } else {
+            super.onBackPressed();
+        }
     }
 
     @Override
     protected void onDestroy() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backInvokedCallback != null) {
-            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backInvokedCallback);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && backInvokedCallback != null) {
+
+            getOnBackInvokedDispatcher()
+                    .unregisterOnBackInvokedCallback(backInvokedCallback);
+
             backInvokedCallback = null;
         }
+
         if (pendingCameraRequest != null) {
             pendingCameraRequest.deny();
             pendingCameraRequest = null;
         }
+
         if (pendingFileChooserCallback != null) {
             pendingFileChooserCallback.onReceiveValue(null);
             pendingFileChooserCallback = null;
         }
+
         if (webView != null) {
             webView.stopLoading();
             webView.destroy();
             webView = null;
         }
+
         super.onDestroy();
     }
 
     public final class HamahangNativeBridge {
         @android.webkit.JavascriptInterface
-        public void saveBackup(String fileName, String mimeType, String base64Content) {
+        public void saveBackup(
+                String fileName,
+                String mimeType,
+                String base64Content) {
+
             runOnUiThread(() -> {
                 if (base64Content == null || base64Content.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "محتوای پشتیبان خالی است.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(
+                            MainActivity.this,
+                            "محتوای پشتیبان خالی است.",
+                            Toast.LENGTH_LONG
+                    ).show();
                     return;
                 }
-                pendingBackupBase64 = base64Content;
-                String safeName = (fileName == null || fileName.trim().isEmpty())
-                        ? "hamahang-backup.hmbak" : fileName.replaceAll("[^A-Za-z0-9._-]", "_");
 
-                Intent createDocument = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                pendingBackupBase64 = base64Content;
+
+                String safeName =
+                        (fileName == null || fileName.trim().isEmpty())
+                                ? "hamahang-backup.hmbak"
+                                : fileName.replaceAll("[^A-Za-z0-9._-]", "_");
+
+                Intent createDocument =
+                        new Intent(Intent.ACTION_CREATE_DOCUMENT);
+
                 createDocument.addCategory(Intent.CATEGORY_OPENABLE);
-                createDocument.setType(mimeType == null || mimeType.isEmpty() ? "application/octet-stream" : mimeType);
+
+                createDocument.setType(
+                        mimeType == null || mimeType.isEmpty()
+                                ? "application/octet-stream"
+                                : mimeType
+                );
+
                 createDocument.putExtra(Intent.EXTRA_TITLE, safeName);
+
                 try {
-                    startActivityForResult(createDocument, BACKUP_CREATE_REQUEST);
+                    startActivityForResult(
+                            createDocument,
+                            BACKUP_CREATE_REQUEST
+                    );
                 } catch (ActivityNotFoundException exception) {
                     pendingBackupBase64 = null;
-                    Toast.makeText(MainActivity.this, "امکان ساخت فایل در این دستگاه پیدا نشد.", Toast.LENGTH_LONG).show();
+
+                    Toast.makeText(
+                            MainActivity.this,
+                            "امکان ساخت فایل در این دستگاه پیدا نشد.",
+                            Toast.LENGTH_LONG
+                    ).show();
                 }
             });
         }
