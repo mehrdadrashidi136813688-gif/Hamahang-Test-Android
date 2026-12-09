@@ -1,5 +1,5 @@
 
-name: Build Hamahang Test APK
+name: Build Hamahang Integrated Test APK
 
 on:
   workflow_dispatch:
@@ -24,41 +24,82 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Prepare Android Web Assets
+      - name: Validate and prepare web assets
         run: |
-          set -e
+          set -euo pipefail
 
-          WEB_DIR="Hamahang-New-main"
-          ANDROID_ASSETS="$WEB_DIR/android/app/src/main/assets"
+          test -s index.html
+          test -d assets
 
-          test -s "$WEB_DIR/index.html"
-          test -d "$WEB_DIR/assets"
-
+          ANDROID_ASSETS="android/app/src/main/assets"
           mkdir -p "$ANDROID_ASSETS"
 
-          cp "$WEB_DIR/index.html" "$ANDROID_ASSETS/index.html"
-
+          cp index.html "$ANDROID_ASSETS/index.html"
           rm -rf "$ANDROID_ASSETS/assets"
-          cp -R "$WEB_DIR/assets" "$ANDROID_ASSETS/assets"
+          cp -R assets "$ANDROID_ASSETS/assets"
 
-          test -s "$ANDROID_ASSETS/index.html"
           test -f "$ANDROID_ASSETS/assets/home-main.jpg"
           test -f "$ANDROID_ASSETS/assets/onboarding-01.jpg"
+          test -f "$ANDROID_ASSETS/assets/zxing-browser.min.js"
 
-          echo "Web assets copied successfully."
+          echo "Integrated web assets prepared."
 
-      - name: Build test APK
-        working-directory: Hamahang-New-main/android
-        run: gradle assembleDebug
+      - name: Restore and verify test signing key
+        env:
+          HAMAHANG_TEST_KEYSTORE_BASE64: ${{ secrets.HAMAHANG_TEST_KEYSTORE_BASE64 }}
+          HAMAHANG_TEST_KEYSTORE_PASSWORD: ${{ secrets.HAMAHANG_TEST_KEYSTORE_PASSWORD }}
+          HAMAHANG_TEST_KEY_ALIAS: ${{ secrets.HAMAHANG_TEST_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
 
-      - name: Upload test APK
+          test -n "$HAMAHANG_TEST_KEYSTORE_BASE64"
+          test -n "$HAMAHANG_TEST_KEYSTORE_PASSWORD"
+          test -n "$HAMAHANG_TEST_KEY_ALIAS"
+
+          mkdir -p android/app
+          printf '%s' "$HAMAHANG_TEST_KEYSTORE_BASE64" | base64 --decode > android/app/hamahang-test.jks
+
+          test -s android/app/hamahang-test.jks
+
+          ACTUAL=$(keytool -list -v \
+            -keystore android/app/hamahang-test.jks \
+            -storepass "$HAMAHANG_TEST_KEYSTORE_PASSWORD" \
+            -alias "$HAMAHANG_TEST_KEY_ALIAS" |
+            awk -F': ' '/SHA256:/{print $2; exit}' |
+            tr -d ':[:space:]' |
+            tr '[:lower:]' '[:upper:]')
+
+          EXPECTED="7CDF4FE39F3A83813CD4D60DEEA096B06E8E8EB268439C21BB423A9E76391B6D"
+
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "ERROR: Signing certificate fingerprint mismatch."
+            exit 1
+          fi
+
+          echo "Test signing certificate verified."
+
+      - name: Build signed release APK
+        working-directory: android
+        env:
+          HAMAHANG_TEST_KEYSTORE_FILE: hamahang-test.jks
+          HAMAHANG_TEST_KEYSTORE_PASSWORD: ${{ secrets.HAMAHANG_TEST_KEYSTORE_PASSWORD }}
+          HAMAHANG_TEST_KEY_ALIAS: ${{ secrets.HAMAHANG_TEST_KEY_ALIAS }}
+          HAMAHANG_TEST_KEY_PASSWORD: ${{ secrets.HAMAHANG_TEST_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          gradle clean assembleRelease
+
+      - name: Upload integrated test APK
         uses: actions/upload-artifact@v4
         with:
-          name: Hamahang-Test-APK
-          path: Hamahang-New-main/android/app/build/outputs/apk/debug/*.apk
+          name: Hamahang-Integrated-Test-APK-v1.2-code3
+          path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
