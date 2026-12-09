@@ -34,7 +34,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-
       - name: Validate and prepare web assets
         run: |
           set -euo pipefail
@@ -68,22 +67,41 @@ jobs:
           test -n "$HAMAHANG_TEST_KEY_ALIAS"
 
           mkdir -p android/app
-          printf '%s' "$HAMAHANG_TEST_KEYSTORE_BASE64" | base64 --decode > android/app/hamahang-test.jks
+
+          printf '%s' "$HAMAHANG_TEST_KEYSTORE_BASE64" \
+            | base64 --decode > android/app/hamahang-test.jks
 
           test -s android/app/hamahang-test.jks
 
-          ACTUAL=$(keytool -list -v \
+          echo "Checking keystore file..."
+          ls -l android/app/hamahang-test.jks
+
+          echo "Checking keystore password and alias..."
+
+          if ! keytool -list -v \
             -keystore android/app/hamahang-test.jks \
+            -storetype PKCS12 \
             -storepass "$HAMAHANG_TEST_KEYSTORE_PASSWORD" \
-            -alias "$HAMAHANG_TEST_KEY_ALIAS" |
-            awk -F': ' '/SHA256:/{print $2; exit}' |
-            tr -d ':[:space:]' |
-            tr '[:lower:]' '[:upper:]')
+            -alias "$HAMAHANG_TEST_KEY_ALIAS" \
+            > /tmp/keystore-info.txt; then
+            echo "ERROR: keytool could not read keystore. Check password, alias, and Base64."
+            exit 1
+          fi
+
+          ACTUAL=$(awk -F': ' '/SHA256:/{print $2; exit}' /tmp/keystore-info.txt \
+            | tr -d ':[:space:]' \
+            | tr '[:lower:]' '[:upper:]')
 
           EXPECTED="7CDF4FE39F3A83813CD4D60DEEA096B06E8E8EB268439C21BB423A9E76391B6D"
 
+          if [ -z "$ACTUAL" ]; then
+            echo "ERROR: SHA256 fingerprint not found."
+            exit 1
+          fi
+
           if [ "$ACTUAL" != "$EXPECTED" ]; then
             echo "ERROR: Signing certificate fingerprint mismatch."
+            echo "Actual fingerprint: $ACTUAL"
             exit 1
           fi
 
