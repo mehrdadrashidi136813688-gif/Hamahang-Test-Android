@@ -7,12 +7,13 @@ def testKeystorePassword = System.getenv('HAMAHANG_TEST_KEYSTORE_PASSWORD')
 def testKeyAlias = System.getenv('HAMAHANG_TEST_KEY_ALIAS')
 def testKeyPassword = System.getenv('HAMAHANG_TEST_KEY_PASSWORD') ?: testKeystorePassword
 
+def hasTestSigning = testKeystorePath && testKeystorePassword && testKeyAlias && testKeyPassword
+
 android {
     namespace 'com.hamahang.app'
     compileSdk 35
 
     defaultConfig {
-        // Separate test package: installs alongside the production app.
         applicationId 'com.hamahang.app.test'
         minSdk 23
         targetSdk 35
@@ -22,7 +23,7 @@ android {
 
     signingConfigs {
         release {
-            if (testKeystorePath && testKeystorePassword && testKeyAlias && testKeyPassword) {
+            if (hasTestSigning) {
                 storeFile file(testKeystorePath)
                 storePassword testKeystorePassword
                 keyAlias testKeyAlias
@@ -32,11 +33,14 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Android automatically signs the Debug APK.
+        }
+
         release {
-            if (!(testKeystorePath && testKeystorePassword && testKeyAlias && testKeyPassword)) {
-                throw new GradleException('Missing Hamahang test signing variables. See README_FA.md and GitHub Actions secrets.')
+            if (hasTestSigning) {
+                signingConfig signingConfigs.release
             }
-            signingConfig signingConfigs.release
             minifyEnabled false
         }
     }
