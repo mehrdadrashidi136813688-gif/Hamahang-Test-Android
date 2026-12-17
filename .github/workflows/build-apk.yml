@@ -1,0 +1,90 @@
+name: Build Hamahang Category Navigation v2 APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate web source and bundled assets
+        run: python3 scripts/validate_web.py
+
+      - name: Stage web app and offline assets into Android project
+        shell: bash
+        run: |
+          DEST="android/app/src/main/assets"
+          rm -rf "$DEST"
+          mkdir -p "$DEST/assets"
+          cp index.html "$DEST/index.html"
+          cp -R assets/. "$DEST/assets/"
+          test -s "$DEST/index.html"
+          test -s "$DEST/assets/zxing-browser.min.js"
+          echo "Staged $(find "$DEST/assets" -type f | wc -l) offline asset files."
+
+      - name: Accept Android SDK licenses and install platform
+        shell: bash
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Restore the existing test signing key
+        env:
+          TEST_KEYSTORE_BASE64: ${{ secrets.HAMAHANG_TEST_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          if [ -z "$TEST_KEYSTORE_BASE64" ]; then
+            echo "Missing repository secret: HAMAHANG_TEST_KEYSTORE_BASE64"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/hamahang-signing"
+          printf '%s' "$TEST_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/hamahang-signing/hamahang-test.jks"
+          test -s "$RUNNER_TEMP/hamahang-signing/hamahang-test.jks"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build signed integrated test APK
+        env:
+          HAMAHANG_TEST_KEYSTORE_FILE: ${{ runner.temp }}/hamahang-signing/hamahang-test.jks
+          HAMAHANG_TEST_KEYSTORE_PASSWORD: ${{ secrets.HAMAHANG_TEST_KEYSTORE_PASSWORD }}
+          HAMAHANG_TEST_KEY_ALIAS: ${{ secrets.HAMAHANG_TEST_KEY_ALIAS }}
+          HAMAHANG_TEST_KEY_PASSWORD: ${{ secrets.HAMAHANG_TEST_KEY_PASSWORD }}
+        run: |
+          gradle -p android clean assembleRelease
+
+      - name: Verify the generated APK signature
+        shell: bash
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          echo "Generated APK signature is valid."
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hamahang-Category-Navigation-v2-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 30
