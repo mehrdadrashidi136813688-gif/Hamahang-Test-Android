@@ -1,5 +1,6 @@
 package com.hamahang.app;
 
+import androidx.webkit.WebResourceErrorCompat;
 import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -114,7 +115,7 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request,
-                                       android.webkit.WebResourceError error) {
+                                       WebResourceErrorCompat error) {
                 super.onReceivedError(view, request, error);
                 if (legacyMigrationMode && request.isForMainFrame()) {
                     legacyMigrationMode = false;
@@ -149,7 +150,7 @@ public class MainActivity extends Activity {
                 } catch (ActivityNotFoundException exception) {
                     pendingFileChooserCallback = null;
                     filePathCallback.onReceiveValue(null);
-                    Toast.makeText(MainActivity.this, "برنامه‌ای برای انتخاب فایل پیدا نشد.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, "Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒØ§ÛŒ Ø¨Ø±Ø§ÛŒ Ø§Ù†ØªØ®Ø§Ø¨ ÙØ§ÛŒÙ„ Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯.", Toast.LENGTH_LONG).show();
                     return false;
                 }
             }
@@ -217,7 +218,8 @@ public class MainActivity extends Activity {
 
     private WebResourceResponse blockedResponse() {
         return new WebResourceResponse(
-                "text/plain", "UTF-8", 403, "Blocked", "",
+                "text/plain", "UTF-8", 403, "Blocked",
+                java.util.Collections.emptyMap(),
                 new ByteArrayInputStream(new byte[0])
         );
     }
@@ -326,7 +328,7 @@ public class MainActivity extends Activity {
 
         if (resultCode != RESULT_OK || data == null || data.getData() == null || encoded == null) {
             if (resultCode != RESULT_CANCELED) {
-                Toast.makeText(this, "ذخیره نسخه پشتیبان انجام نشد.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Ø°Ø®ÛŒØ±Ù‡ Ù†Ø³Ø®Ù‡ Ù¾Ø´ØªÛŒØ¨Ø§Ù† Ø§Ù†Ø¬Ø§Ù… Ù†Ø´Ø¯.", Toast.LENGTH_LONG).show();
             }
             return;
         }
@@ -338,9 +340,9 @@ public class MainActivity extends Activity {
                 output.write(content);
                 output.flush();
             }
-            Toast.makeText(this, "فایل پشتیبان ذخیره شد.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "ÙØ§ÛŒÙ„ Ù¾Ø´ØªÛŒØ¨Ø§Ù† Ø°Ø®ÛŒØ±Ù‡ Ø´Ø¯.", Toast.LENGTH_LONG).show();
         } catch (Exception exception) {
-            Toast.makeText(this, "ذخیره پشتیبان ناموفق بود: " + exception.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Ø°Ø®ÛŒØ±Ù‡ Ù¾Ø´ØªÛŒØ¨Ø§Ù† Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯: " + exception.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -394,7 +396,7 @@ public class MainActivity extends Activity {
         public void saveBackup(String fileName, String mimeType, String base64Content) {
             runOnUiThread(() -> {
                 if (base64Content == null || base64Content.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "محتوای پشتیبان خالی است.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, "Ù…Ø­ØªÙˆØ§ÛŒ Ù¾Ø´ØªÛŒØ¨Ø§Ù† Ø®Ø§Ù„ÛŒ Ø§Ø³Øª.", Toast.LENGTH_LONG).show();
                     return;
                 }
                 pendingBackupBase64 = base64Content;
@@ -409,9 +411,10 @@ public class MainActivity extends Activity {
                     startActivityForResult(createDocument, BACKUP_CREATE_REQUEST);
                 } catch (ActivityNotFoundException exception) {
                     pendingBackupBase64 = null;
-                    Toast.makeText(MainActivity.this, "امکان ساخت فایل در این دستگاه پیدا نشد.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, "Ø§Ù…Ú©Ø§Ù† Ø³Ø§Ø®Øª ÙØ§ÛŒÙ„ Ø¯Ø± Ø§ÛŒÙ† Ø¯Ø³ØªÚ¯Ø§Ù‡ Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯.", Toast.LENGTH_LONG).show();
                 }
             });
         }
     }
 }
+
