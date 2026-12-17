@@ -34,7 +34,7 @@ android {
 
     buildTypes {
         debug {
-            // Android automatically signs the Debug APK.
+            // Automatically signed with Android debug key.
         }
 
         release {
