@@ -529,6 +529,7 @@ button{cursor:pointer}
 .dj-page .dj-services-hotspots button:nth-child(3){left:66.5%;top:48.5%;width:31%;height:19%;}
 .dj-page .dj-services-hotspots button:nth-child(4){left:9%;top:68.5%;width:40%;height:19%;}
 .dj-page .dj-services-hotspots button:nth-child(5){left:51%;top:68.5%;width:40%;height:19%;}
+.dj-page .dj-services-hotspots button:nth-child(6){left:30%;top:88%;width:40%;height:8%;}
 .dj-page .dj-bottom-nav{position:absolute;z-index:10;left:1.5%;right:1.5%;bottom:0;height:10.8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;}
 .dj-page .dj-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
 .dj-page .dj-services-hotspots button:focus-visible,.dj-page .dj-bottom-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20;}
@@ -812,6 +813,7 @@ button{cursor:pointer}
           <button type="button" data-dj-service="سیستم صوتی و نورپردازی" aria-label="سیستم صوتی و نورپردازی"></button>
           <button type="button" data-dj-service="موسیقی سنتی، پاپ، رپ و راک" aria-label="موسیقی سنتی، پاپ، رپ و راک"></button>
           <button type="button" data-dj-service="آهنگ ورود و پلی‌لیست اختصاصی" aria-label="آهنگ ورود و پلی‌لیست اختصاصی"></button>
+          <button type="button" data-dj-service="انتخاب آهنگ محبوب و برنامه‌ریزی موسیقی" aria-label="انتخاب آهنگ محبوب و برنامه‌ریزی موسیقی"></button>
         </div>
         <div class="dj-bottom-nav" aria-label="منوی پایین صفحه موسیقی">
           <button type="button" data-dj-nav="home" aria-label="خانه"></button>
@@ -992,7 +994,7 @@ const categories=[
  {name:"آرایش و زیبایی",emoji:"💄",desc:"خدمات مو، میکاپ، پوست، ابرو، مژه و ناخن",image:"assets/salon.webp"},
  {name:"عکاسی و فیلم‌برداری",emoji:"📸",desc:"عکاسی مجالس، عروس و داماد، پرتره، فیلم‌برداری و تدوین",image:"assets/photography.jpg"},
  {name:"گل‌آرایی و ماشین عروس",emoji:"💐",desc:"دسته‌گل، گل‌آرایی خودرو، تزئینات و ماشین عروس",image:"assets/gol-arayi.png"},
- {name:"سفره عقد",emoji:"💍",desc:"طراحی و چیدمان سفره عقد و تزئینات",image:null},
+
  {name:"موسیقی، خواننده و دی‌جی",emoji:"🎧",desc:"دی‌جی، خواننده، نوازنده و گروه موسیقی",image:"assets/dj.jpg"},
  {name:"تشریفات و پذیرایی",emoji:"🍽️",desc:"پذیرایی، خدمات مجالس و مدیریت مراسم",image:null},
  {name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"},
@@ -1009,7 +1011,7 @@ const categories=[
  {name:"خدمات رایگان",emoji:"💝",desc:"خدمات حمایتی و امکانات رایگان هماهنگ برای خانواده‌های نیازمند",image:null}
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
-const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","سفره عقد","موسیقی، خواننده و دی‌جی"];
+const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
 carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/rap-meeting.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
 
 const services={
@@ -1052,7 +1054,7 @@ function renderCategoryPicker(query=""){
   list.innerHTML=filtered.length?filtered.map(c=>`<button type="button" class="category-picker-item" data-picker-category="${escapeAttr(c.name)}"><span class="category-picker-emoji">${c.emoji}</span><span class="category-picker-copy"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.desc)}</small></span><span class="category-picker-arrow">‹</span></button>`).join(""):`<div class="category-picker-empty">صنفی با این نام پیدا نشد.</div>`;
 }
 
-function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
+function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی"||c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
 const featurePanelHistory=[];
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
 function backPanel(){stopScanner();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
@@ -1086,10 +1088,9 @@ document.querySelectorAll("[data-home-action]").forEach(b=>b.addEventListener("c
 document.querySelectorAll("[data-nav],[data-photo-nav],[data-mezon-nav],[data-hall-nav],[data-dj-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.nav||b.dataset.photoNav||b.dataset.mezonNav||b.dataset.hallNav||b.dataset.djNav;if(a==="home")enterHome();else if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="scan")scanPanel();else if(a==="profile")accountPanel();else if(a==="favorites")accountPanel("favorites");else if(a==="requests")accountPanel("requests");else if(a==="neyshabur")cityPanel();else if(a==="more")morePanel()}));
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
  const key=b.dataset.category;
- if(key==="تولد و مناسبت‌ها"){remindersPanel();return}
  const homeTargets={
   "آرایشگاه زنانه":2,"آرایشگاه مردانه":2,
-  "کنسرت و رویدادهای هنری":6,
+  "کنسرت و رویدادهای هنری":5,
   "فیلم‌برداری و موزیک‌ویدئو":3,
   "تالار و باغ":0,"تالار و پذیرایی":0
  };
