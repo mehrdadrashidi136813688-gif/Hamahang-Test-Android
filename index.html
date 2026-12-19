@@ -1093,7 +1093,8 @@ document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("clic
   "فیلم‌برداری و موزیک‌ویدئو":3,
   "تالار و باغ":0,"تالار و پذیرایی":0
  };
- if(key==="آرایشگاه مردانه"){const male=categories.find(x=>x.name===key);if(male){closePanel();openCategory(male)}return;}\n if(Object.prototype.hasOwnProperty.call(homeTargets,key)){
+ if(key==="آرایشگاه مردانه"){const male=categories.find(x=>x.name===key);if(male){closePanel();openCategory(male)}return;}
+ if(Object.prototype.hasOwnProperty.call(homeTargets,key)){
    closePanel();carouselIndex=homeTargets[key];openBrowse();renderCategoryCarousel();return;
  }
  const c=categories.find(x=>x.name===key);if(c)openCategory(c)
