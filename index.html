@@ -215,6 +215,9 @@ button{cursor:pointer}
 .male-salon-page .male-salon-services-hotspots button:nth-child(7){left:60%;top:47.5%;width:38%;height:16%;}
 .male-salon-page .male-salon-bottom-nav{position:absolute;z-index:10;left:0;right:0;bottom:0;height:9.6%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;}
 .male-salon-page .male-salon-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
+/* نوار پایین آرایشگاه مردانه فقط ناحیه لمس است؛ نمادهای خود تصویر دیده می‌مانند. */
+.male-salon-page .male-salon-bottom-nav{pointer-events:auto;background:transparent;}
+.male-salon-page .male-salon-bottom-nav button{opacity:0!important;pointer-events:auto;}
 .salon-page .detail-image{object-fit:fill;}
 .salon-page #backToHome,
 .salon-page .detail-options,
@@ -848,11 +851,11 @@ button{cursor:pointer}
   <button type="button" data-male-salon-booking="1" aria-label="نمایش همه خدمات آرایشگاه مردانه"></button>
 </div>
 <div class="male-salon-bottom-nav" aria-label="منوی پایین صفحه آرایشگاه مردانه">
-  <button type="button" data-nav="home" aria-label="خانه"></button>
-  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="profile" aria-label="خانه"></button>
+  <button type="button" data-nav="requests" aria-label="دسته‌بندی"></button>
   <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
-  <button type="button" data-nav="requests" aria-label="رزروها"></button>
-  <button type="button" data-nav="profile" aria-label="پروفایل"></button>
+  <button type="button" data-nav="categories" aria-label="رزروها"></button>
+  <button type="button" data-nav="home" aria-label="پروفایل"></button>
 </div>
 <div class="flower-services-hotspots" aria-label="انتخاب خدمات گل‌آرایی">
   <button type="button" data-flower-service="ماشین عروس و گل‌آرایی خودرو" aria-label="ماشین عروس و گل‌آرایی خودرو"></button>
@@ -1008,7 +1011,7 @@ const categories=[
  {name:"کنسرت و رویدادهای هنری",emoji:"🎤",desc:"اجرای زنده، کنسرت، برنامه‌های فرهنگی و رویدادهای هنری",image:"assets/dj.jpg"},
  {name:"فیلم‌برداری و موزیک‌ویدئو",emoji:"🎬",desc:"ساخت موزیک‌ویدئو، کلیپ، تصویربرداری و تدوین حرفه‌ای",image:"assets/photography.jpg"},
  {name:"سایر خدمات و امکانات",emoji:"🎁",desc:"خدمات تکمیلی، امکانات ویژه و پیشنهادهای متنوع هماهنگ",image:null},
- {name:"خدمات رایگان",emoji:"💝",desc:"خدمات حمایتی و امکانات رایگان هماهنگ برای خانواده‌های نیازمند",image:null}
+ {name:"خدمات رایگان",emoji:"💝",desc:"میتینگ رپ، آموزش و خدمات رایگان موسیقی و هنر",image:"assets/rap-meeting.png"}
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
 const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
@@ -1021,7 +1024,7 @@ const services={
  "عکاسی و فیلم‌برداری":["فیلم‌برداری حرفه‌ای","عکاسی مجالس و جشن‌ها","عکاسی عروس و داماد","عکاسی پرتره و خانوادگی","تدوین حرفه‌ای و ویرایش","عکاسی هوایی","چاپ عکس و آلبوم","کلیپ فرمالیته"],
  "گل‌آرایی و ماشین عروس":["دسته‌گل عروس و مجالس","گل‌آرایی ماشین عروس","اجاره و تزئین ماشین عروس","گل‌آرایی تالار و باغ","گل‌آرایی جایگاه و ورودی","دیزاین و دکوراسیون مراسم","گل‌آرایی میز مهمان و میز شام","طاق گل و ورودی مراسم","باکس گل و هدیه","سفارش دسته‌گل تولد","سفارش گل سالگرد و مناسبت‌ها","گل‌آرایی هدیه و سورپرایز","گل‌آرایی مراسم و جشن‌ها","رزرو آنلاین و ثبت سفارش"],
  "سفره عقد":["طراحی سفره عقد","اجاره سفره عقد","تزئینات و گل‌آرایی","جایگاه عروس و داماد","سفره عقد سنتی","سفره عقد مدرن"],
- "موسیقی، خواننده و دی‌جی":["دی‌جی و اجرای زنده","خواننده و گروه موسیقی","نوازنده و موسیقی زنده","سیستم صوتی و نورپردازی","موسیقی سنتی، پاپ، رپ و راک","آهنگ ورود و پلی‌لیست اختصاصی","انتخاب آهنگ محبوب عروس و داماد"],
+ "موسیقی، خواننده و دی‌جی":["دی‌جی و اجرای زنده","خواننده و گروه موسیقی","نوازنده و موسیقی زنده","سیستم صوتی و نورپردازی","موسیقی سنتی، پاپ، رپ و راک","آهنگ ورود و پلی‌لیست اختصاصی","انتخاب آهنگ محبوب عروس و داماد","آموزش رپ و اجرای فلو","فیت دادن و اجرای مشترک (Feat)","نوشتن تکست و قافیه‌پردازی","دیس‌کردن و نوشتن دیس","ضبط در استودیو","میکس و مسترینگ"],
  "تشریفات و پذیرایی":[" catering و پذیرایی غذا","شیرینی و میوه‌آرایی","میز شام و فینگرفود","مدیریت و اجرای مراسم","نیروی خدمات و پذیرایی","ظروف و تجهیزات پذیرایی"],
  "کلاس رقص":["آموزش رقص سالنی و لاتین","آموزش رقص عروس و مقدماتی","کلاس رقص کودک و نوجوان","رقص و تناسب اندام","رقص مدرن و هیپ‌هاپ","اجرای حرفه‌ای در مراسم و جشن‌ها","آموزش رقص دونفره","آموزش رقص داماد","کلاس گروهی","تمرین خصوصی مراسم","رزرو کلاس آنلاین"],
  "آموزش موسیقی":["آموزش آواز","آموزش پیانو و کیبورد","آموزش گیتار","آموزش سازهای سنتی","آموزش دف و تنبک","آموزش موسیقی کودک"],
@@ -1036,7 +1039,7 @@ services["تولد و مناسبت‌ها"]=["ثبت یادآور تاریخ ت�
 services["کنسرت و رویدادهای هنری"]=["کنسرت و اجرای زنده","رویدادهای فرهنگی و هنری","جشنواره و نمایشگاه","رزرو و هماهنگی برنامه هنری","خواننده و گروه اجرای زنده","سیستم صوتی و نورپردازی"];
 services["فیلم‌برداری و موزیک‌ویدئو"]=["ساخت موزیک‌ویدئو","فیلم‌برداری کلیپ و مراسم","تدوین و اصلاح رنگ","کلیپ فرمالیته","عکاسی و فیلم‌برداری تبلیغاتی","فیلم‌برداری هوایی"];
 services["سایر خدمات و امکانات"]=["خدمات حمل‌ونقل و جابه‌جایی","هدیه و گل‌آرایی","خدمات چاپ و طراحی","اجاره تجهیزات مراسم","خدمات ویژه و سفارشی"];
-services["خدمات رایگان"]=["مشاوره اولیه رایگان","راهنمای انتخاب خدمات مراسم","معرفی امکانات حمایتی","ثبت درخواست کمک و حمایت"];
+services["خدمات رایگان"]=["میتینگ رپ و دورهمی هنرمندان","آموزش رپ و اجرای فلو","فیت دادن و اجرای مشترک (Feat)","نوشتن تکست و قافیه‌پردازی","دیس‌کردن و نوشتن دیس","معرفی و هماهنگی استودیو ضبط","ضبط دمو و تمرین اجرا","میکس و مسترینگ و تنظیم موسیقی","مشاوره و معرفی رایگان هنرمندان"];
 services["تشریفات و پذیرایی"][0]="پذیرایی و غذا";
 function showScreen(which){[intro,home,artwork,detail].forEach(x=>x.style.display="none");$("partnerScreen")?.remove();which.style.display=which===home||which===artwork||which===intro?"grid":"block";window.scrollTo(0,0)}
 function renderSlide(){const s=slides[slideIndex];$("slideImage").src=s.src;$("slideImage").alt=s.alt;$("nextOnly").hidden=slideIndex!==0;$("previous").hidden=slideIndex===0;$("forward").hidden=slideIndex===0;$("forward").setAttribute("aria-label",slideIndex===3?"شروع":"بعدی")}
@@ -1054,6 +1057,7 @@ function renderCategoryPicker(query=""){
   list.innerHTML=filtered.length?filtered.map(c=>`<button type="button" class="category-picker-item" data-picker-category="${escapeAttr(c.name)}"><span class="category-picker-emoji">${c.emoji}</span><span class="category-picker-copy"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.desc)}</small></span><span class="category-picker-arrow">‹</span></button>`).join(""):`<div class="category-picker-empty">صنفی با این نام پیدا نشد.</div>`;
 }
 
+$("detailImage")?.addEventListener("click",()=>{if(currentCategory?.name==="خدمات رایگان")servicePanel(currentCategory)});
 function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی"||c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
 const featurePanelHistory=[];
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
