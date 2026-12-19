@@ -57,43 +57,18 @@ jobs:
           fi
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Restore the existing test signing key
-        env:
-          TEST_KEYSTORE_BASE64: ${{ secrets.HAMAHANG_TEST_KEYSTORE_BASE64 }}
-        shell: bash
-        run: |
-          if [ -z "$TEST_KEYSTORE_BASE64" ]; then
-            echo "Missing repository secret: HAMAHANG_TEST_KEYSTORE_BASE64"
-            exit 1
-          fi
-          mkdir -p "$RUNNER_TEMP/hamahang-signing"
-          printf '%s' "$TEST_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/hamahang-signing/hamahang-test.jks"
-          test -s "$RUNNER_TEMP/hamahang-signing/hamahang-test.jks"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build signed integrated test APK
-        env:
-          HAMAHANG_TEST_KEYSTORE_FILE: ${{ runner.temp }}/hamahang-signing/hamahang-test.jks
-          HAMAHANG_TEST_KEYSTORE_PASSWORD: ${{ secrets.HAMAHANG_TEST_KEYSTORE_PASSWORD }}
-          HAMAHANG_TEST_KEY_ALIAS: ${{ secrets.HAMAHANG_TEST_KEY_ALIAS }}
-          HAMAHANG_TEST_KEY_PASSWORD: ${{ secrets.HAMAHANG_TEST_KEY_PASSWORD }}
+      - name: Build integrated test Debug APK (no custom keystore required)
         run: |
-          gradle -p android clean assembleRelease
+          gradle -p android clean assembleDebug
 
-      - name: Verify the generated APK signature
-        shell: bash
-        run: |
-          APK="android/app/build/outputs/apk/release/app-release.apk"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
-          echo "Generated APK signature is valid."
-
-      - name: Upload signed APK
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Hamahang-Category-Navigation-v2-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: Hamahang-Category-Navigation-v2-Debug-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
