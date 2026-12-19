@@ -966,7 +966,7 @@ const categories=[
  {name:"اجاره خودرو و خدمات جانبی",emoji:"🚘",desc:"خودروهای تشریفاتی، گل‌زنی و خدمات تکمیلی",image:"assets/ejare-khodro.jpg"},
  {name:"گردشگری نیشابور",emoji:"🏞️",desc:"جاذبه‌های تاریخی، فرهنگی و گردشگری نیشابور",image:null},
  {name:"آرایشگاه زنانه",emoji:"💇‍♀️",desc:"خدمات تخصصی زیبایی و آرایش بانوان",image:"assets/salon.webp"},
- {name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/salon.webp"},
+ {name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/barber-men.png"},
  {name:"تولد و مناسبت‌ها",emoji:"🎂",desc:"ثبت تاریخ تولد، سالگرد و روزهای مهم و سفارش خدمات جشن و سورپرایز",image:"assets/tavalod.jpg"},
  {name:"کنسرت و رویدادهای هنری",emoji:"🎤",desc:"اجرای زنده، کنسرت، برنامه‌های فرهنگی و رویدادهای هنری",image:"assets/dj.jpg"},
  {name:"فیلم‌برداری و موزیک‌ویدئو",emoji:"🎬",desc:"ساخت موزیک‌ویدئو، کلیپ، تصویربرداری و تدوین حرفه‌ای",image:"assets/photography.jpg"},
@@ -975,7 +975,7 @@ const categories=[
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
 const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","سفره عقد","موسیقی، خواننده و دی‌جی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/rap-meeting.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
