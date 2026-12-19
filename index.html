@@ -671,6 +671,41 @@ button{cursor:pointer}
 
 
 
+
+/* نوار پایین یکپارچه صفحات خدمات؛ چهار اسلاید آغازین و صفحه خانه خارج از این قانون‌اند. */
+#categoryScreen .detail-image,
+#categoryScreen .detail-shade{
+  clip-path:inset(0 0 calc(10.8% + env(safe-area-inset-bottom)) 0);
+}
+#categoryScreen .detail-app-nav{
+  position:absolute;z-index:80;left:0;right:0;bottom:0;
+  height:calc(10.8% + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;
+  padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;
+  background:linear-gradient(180deg,#2b1237ed,#160b22f7);
+  border-top:1px solid #e0bd7270;box-shadow:0 -5px 20px #0008;
+}
+#categoryScreen .detail-app-nav button{
+  min-width:0;border:0;margin:0;padding:0;background:transparent;color:#f5d992;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  cursor:pointer;
+}
+#categoryScreen .detail-app-nav button span{font-size:clamp(19px,5vw,25px);line-height:1}
+#categoryScreen .detail-app-nav button small{font-size:clamp(8px,2.2vw,10px);white-space:nowrap}
+#categoryScreen .detail-app-nav button:focus-visible{
+  outline:2px solid #ffe4a0;outline-offset:-3px;background:#ffffff20;
+}
+#categoryScreen .photo-bottom-nav,
+#categoryScreen .mezon-bottom-nav,
+#categoryScreen .hall-bottom-nav,
+#categoryScreen .dj-bottom-nav,
+#categoryScreen .salon-bottom-nav,
+#categoryScreen .flower-bottom-nav,
+#categoryScreen .raqs-bottom-nav,
+#categoryScreen .car-rental-bottom-nav,
+#categoryScreen .tavalod-bottom-nav,
+#categoryScreen .generic-detail-nav{display:none!important;}
+
 </style>
 </head>
 <body>
@@ -903,6 +938,13 @@ button{cursor:pointer}
 <button type="button" class="photo-private-link" data-photo-project="open" aria-label="لینک خصوصی پروژه"></button>
 <button type="button" class="photo-add-people" data-photo-project="open" aria-label="افزودن افراد به پروژه"></button>
       </div>
+      <nav class="detail-app-nav" aria-label="نوار پایین هماهنگ">
+        <button type="button" data-nav="home" aria-label="خانه"><span>⌂</span><small>خانه</small></button>
+        <button type="button" data-nav="categories" aria-label="دسته‌بندی"><span>▦</span><small>دسته‌بندی</small></button>
+        <button type="button" data-nav="scan" aria-label="اسکن بارکد"><span>⌗</span><small>اسکن</small></button>
+        <button type="button" data-nav="requests" aria-label="رزروها"><span>▣</span><small>رزروها</small></button>
+        <button type="button" data-nav="profile" aria-label="حساب من"><span>♙</span><small>حساب من</small></button>
+      </nav>
       <section class="detail-content">
         <h2>از کجا شروع کنیم؟</h2>
         <p>خدمات و همکاران این بخش را بررسی کن و با خیال آسوده برای مراسمت تصمیم بگیر.</p>
@@ -966,16 +1008,16 @@ const categories=[
  {name:"اجاره خودرو و خدمات جانبی",emoji:"🚘",desc:"خودروهای تشریفاتی، گل‌زنی و خدمات تکمیلی",image:"assets/ejare-khodro.jpg"},
  {name:"گردشگری نیشابور",emoji:"🏞️",desc:"جاذبه‌های تاریخی، فرهنگی و گردشگری نیشابور",image:null},
  {name:"آرایشگاه زنانه",emoji:"💇‍♀️",desc:"خدمات تخصصی زیبایی و آرایش بانوان",image:"assets/salon.webp"},
- {name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/salon.webp"},
+ {name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/barber-men.png"},
  {name:"تولد و مناسبت‌ها",emoji:"🎂",desc:"ثبت تاریخ تولد، سالگرد و روزهای مهم و سفارش خدمات جشن و سورپرایز",image:"assets/tavalod.jpg"},
  {name:"کنسرت و رویدادهای هنری",emoji:"🎤",desc:"اجرای زنده، کنسرت، برنامه‌های فرهنگی و رویدادهای هنری",image:"assets/dj.jpg"},
  {name:"فیلم‌برداری و موزیک‌ویدئو",emoji:"🎬",desc:"ساخت موزیک‌ویدئو، کلیپ، تصویربرداری و تدوین حرفه‌ای",image:"assets/photography.jpg"},
  {name:"سایر خدمات و امکانات",emoji:"🎁",desc:"خدمات تکمیلی، امکانات ویژه و پیشنهادهای متنوع هماهنگ",image:null},
- {name:"خدمات رایگان",emoji:"💝",desc:"خدمات حمایتی و امکانات رایگان هماهنگ برای خانواده‌های نیازمند",image:null}
+ {name:"خدمات رایگان",emoji:"💝",desc:"خدمات حمایتی و امکانات رایگان هماهنگ برای خانواده‌های نیازمند",image:"assets/rap-meeting.png"}
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
 const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","سفره عقد","موسیقی، خواننده و دی‌جی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","آرایشگاه مردانه":"assets/barber-men.png","خدمات رایگان":"assets/rap-meeting.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
@@ -1053,7 +1095,6 @@ document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("clic
  const key=b.dataset.category;
  if(key==="تولد و مناسبت‌ها"){remindersPanel();return}
  const homeTargets={
-  "آرایشگاه زنانه":2,"آرایشگاه مردانه":2,
   "کنسرت و رویدادهای هنری":6,
   "فیلم‌برداری و موزیک‌ویدئو":3,
   "تالار و باغ":0,"تالار و پذیرایی":0
