@@ -45,7 +45,16 @@ jobs:
       - name: Accept Android SDK licenses and install platform
         shell: bash
         run: |
+          # sdkmanager may finish before `yes` does, causing yes to report
+          # a harmless Broken pipe. Keep the sdkmanager exit code authoritative.
+          set +o pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          sdkmanager_status=${PIPESTATUS[1]}
+          set -o pipefail
+          if [ "$sdkmanager_status" -ne 0 ]; then
+            echo "Android SDK license acceptance failed (sdkmanager exit: $sdkmanager_status)."
+            exit "$sdkmanager_status"
+          fi
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Restore the existing test signing key
