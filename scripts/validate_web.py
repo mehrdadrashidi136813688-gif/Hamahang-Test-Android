@@ -74,6 +74,9 @@ if missing_male_entry:
 if 'if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-entry-page"))showMaleSalonServices();' not in source:
     raise SystemExit("ERROR: tapping the male salon preview image must open the services screen")
 
+if "pointer-events:none;" not in source[source.find(".male-salon-entry-page .detail-shade{"):source.find(".male-salon-entry-page .detail-shade{") + 240]:
+    raise SystemExit("ERROR: the preview shade must not block taps on the male salon image")
+
 # Check that scripts and referenced static assets are packaged.
 script_tags = list(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I))
 inline_scripts = []
