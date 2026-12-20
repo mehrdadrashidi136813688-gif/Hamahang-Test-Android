@@ -1283,7 +1283,7 @@ window.hamahangHandleBack=function(){
   if(panel && !panel.hidden){closePanel();return true;}
   const partner=$("partnerScreen");
   if(partner){partner.remove();openBrowse();return true;}
-  if(detail && detail.style.display!=="none"){if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-page")){showMaleSalonEntry();return true;}openBrowse();return true;}
+  if(detail && detail.style.display!=="none"){if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-page")){showMaleSalonEntry();return true;}if(detail.classList.contains("male-salon-entry-page")){closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();return true;}openBrowse();return true;}
   if(home && home.style.display!=="none"){enterHome();return true;}
   if(artwork && artwork.style.display!=="none"){openBrowse();return true;}
   if(intro && intro.style.display!=="none" && slideIndex>0){previousSlide();return true;}
