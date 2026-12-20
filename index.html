@@ -382,6 +382,7 @@ button{cursor:pointer}
 #homeArtworkScreen{display:none;min-height:100dvh;background:#160d20;place-items:center;overflow:hidden}
 .home-art-stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);aspect-ratio:9/16;overflow:hidden;background:#160d20;box-shadow:0 18px 80px #0009}
 .home-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.home-male-salon-image{position:absolute;z-index:1;left:69%;top:44.2%;width:29%;height:8.1%;object-fit:cover;border-radius:14px;display:block}
 .home-hotspot{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:0;border-radius:18px;background:transparent;padding:0;cursor:pointer}
 .home-hotspot:focus-visible{outline:3px solid #fff;outline-offset:-5px;background:#ffffff20}
 @media(min-aspect-ratio:9/16){#homeArtworkScreen{padding:0}}
@@ -712,6 +713,7 @@ button{cursor:pointer}
   <main id="homeArtworkScreen" aria-label="صفحه اصلی هماهنگ">
     <div class="home-art-stage">
       <img src="assets/home-main.jpg" alt="صفحه اصلی جدید هماهنگ؛ خدمات مراسم، زیبایی، هنر و مناسبت‌ها" class="home-art-image">
+      <img src="assets/arayeshgahemardane.png" alt="ورود به آرایشگاه مردانه" class="home-male-salon-image">
       <!-- خدمات بالای صفحه -->
       <button class="home-hotspot" style="--x:69%;--y:35.2%;--w:29%;--h:8.1%" data-category="آرایشگاه زنانه" aria-label="آرایشگاه زنانه"></button>
       <button class="home-hotspot" style="--x:69%;--y:44.2%;--w:29%;--h:8.1%" data-category="آرایشگاه مردانه" aria-label="آرایشگاه مردانه"></button>
@@ -1006,7 +1008,7 @@ const categories=[
  {name:"اجاره خودرو و خدمات جانبی",emoji:"🚘",desc:"خودروهای تشریفاتی، گل‌زنی و خدمات تکمیلی",image:"assets/ejare-khodro.jpg"},
  {name:"گردشگری نیشابور",emoji:"🏞️",desc:"جاذبه‌های تاریخی، فرهنگی و گردشگری نیشابور",image:null},
  {name:"آرایشگاه زنانه",emoji:"💇‍♀️",desc:"خدمات تخصصی زیبایی و آرایش بانوان",image:"assets/salon.webp"},
- {name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/barber-men.png"},
+ {name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/arayeshgahemardane.png"},
  {name:"تولد و مناسبت‌ها",emoji:"🎂",desc:"ثبت تاریخ تولد، سالگرد و روزهای مهم و سفارش خدمات جشن و سورپرایز",image:"assets/tavalod.jpg"},
  {name:"کنسرت و رویدادهای هنری",emoji:"🎤",desc:"اجرای زنده، کنسرت، برنامه‌های فرهنگی و رویدادهای هنری",image:"assets/dj.jpg"},
  {name:"فیلم‌برداری و موزیک‌ویدئو",emoji:"🎬",desc:"ساخت موزیک‌ویدئو، کلیپ، تصویربرداری و تدوین حرفه‌ای",image:"assets/photography.jpg"},
@@ -1015,7 +1017,7 @@ const categories=[
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
 const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/rap-meeting.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/rap-meeting.png","کلاس رقص":"assets/raqs-services.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
