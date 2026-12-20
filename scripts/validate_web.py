@@ -33,8 +33,9 @@ if missing:
 
 # Guard the image assignments and special navigation that previously regressed.
 image_routes = {
-    "male salon home tile": 'background-image:url("assets/arayeshgahemardane.png")',
-    "male salon detail image": 'name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/arayeshgahemardane.png"',
+    "original home artwork": '<img src="assets/home-main.jpg"',
+    "male salon category 13 preview image": '"آرایشگاه مردانه":"assets/arayeshgahemardane.png"',
+    "male salon detail image with service choices": 'name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/barber-men.png"',
     "dance category preview image": '"کلاس رقص":"assets/raqs-services.png"',
     "dance detail image": 'name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"',
     "male page hides the extra generic purple bar": ':not(.male-salon-page)',
@@ -42,6 +43,9 @@ image_routes = {
 missing_routes = [label for label, token in image_routes.items() if token not in source]
 if missing_routes:
     raise SystemExit("ERROR: incorrect or missing image/navigation route(s): " + ", ".join(missing_routes))
+
+if 'background-image:url("assets/arayeshgahemardane.png")' in source:
+    raise SystemExit("ERROR: male salon artwork must not replace the original icon on the home screen")
 
 if 'name:"آرایش و زیبایی"' in source:
     raise SystemExit('ERROR: duplicate "آرایش و زیبایی" category must remain consolidated under "آرایشگاه زنانه"')
