@@ -37,7 +37,7 @@ image_routes = {
     "male salon detail image": 'name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/arayeshgahemardane.png"',
     "dance category preview image": '"کلاس رقص":"assets/raqs-services.png"',
     "dance detail image": 'name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"',
-    "male page hides the extra generic purple bar": ':not(.male-salon-page) .generic-detail-nav',
+    "male page hides the extra generic purple bar": ':not(.male-salon-page):not(.flower-page) .generic-detail-nav',
 }
 missing_routes = [label for label, token in image_routes.items() if token not in source]
 if missing_routes:
