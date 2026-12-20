@@ -57,6 +57,23 @@ if actual_male_nav != expected_male_nav:
     raise SystemExit("ERROR: male salon bottom-navigation actions are out of position")
 
 
+# The male salon must use one shared entry screen from home and category 13.
+male_entry_requirements = {
+    "male entry preview image": 'const imagePath=maleSalon?"assets/arayeshgahemardane.png":c.image;',
+    "male services image": 'img.src="assets/barber-men.png"',
+    "male entry services action": 'data-male-entry-action="services"',
+    "male entry back action": 'data-male-entry-action="back"',
+    "male entry booking action": 'data-male-entry-action="booking"',
+    "male entry-to-services transition": "function showMaleSalonServices()",
+    "male services-to-entry back transition": "function showMaleSalonEntry()",
+}
+missing_male_entry = [label for label, token in male_entry_requirements.items() if token not in source]
+if missing_male_entry:
+    raise SystemExit("ERROR: male salon entry flow is incomplete: " + ", ".join(missing_male_entry))
+
+if 'if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-entry-page"))showMaleSalonServices();' not in source:
+    raise SystemExit("ERROR: tapping the male salon preview image must open the services screen")
+
 # Check that scripts and referenced static assets are packaged.
 script_tags = list(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I))
 inline_scripts = []
