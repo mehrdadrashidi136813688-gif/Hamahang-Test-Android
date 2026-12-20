@@ -31,6 +31,28 @@ missing = [label for label, token in required.items() if token not in source]
 if missing:
     raise SystemExit("ERROR: missing required feature(s): " + ", ".join(missing))
 
+# Guard the image assignments and special navigation that previously regressed.
+image_routes = {
+    "male salon home tile": 'background-image:url("assets/arayeshgahemardane.png")',
+    "male salon detail image": 'name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/arayeshgahemardane.png"',
+    "dance category preview image": '"کلاس رقص":"assets/raqs-services.png"',
+    "dance detail image": 'name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"',
+    "male page hides the extra generic purple bar": ':not(.male-salon-page) .generic-detail-nav',
+}
+missing_routes = [label for label, token in image_routes.items() if token not in source]
+if missing_routes:
+    raise SystemExit("ERROR: incorrect or missing image/navigation route(s): " + ", ".join(missing_routes))
+
+if 'name:"آرایش و زیبایی"' in source:
+    raise SystemExit('ERROR: duplicate "آرایش و زیبایی" category must remain consolidated under "آرایشگاه زنانه"')
+
+male_nav = re.search(r'<div class="male-salon-bottom-nav"[^>]*>([\\s\\S]*?)</div>', source)
+expected_male_nav = ["profile", "requests", "favorites", "categories", "home"]
+actual_male_nav = re.findall(r'data-nav="([^"]+)"', male_nav.group(1)) if male_nav else []
+if actual_male_nav != expected_male_nav:
+    raise SystemExit("ERROR: male salon bottom-navigation actions are out of position")
+
+
 # Check that scripts and referenced static assets are packaged.
 script_tags = list(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I))
 inline_scripts = []
