@@ -46,7 +46,7 @@ if missing_routes:
 if 'name:"آرایش و زیبایی"' in source:
     raise SystemExit('ERROR: duplicate "آرایش و زیبایی" category must remain consolidated under "آرایشگاه زنانه"')
 
-male_nav = re.search(r'<div class="male-salon-bottom-nav"[^>]*>([\\s\\S]*?)</div>', source)
+male_nav = re.search(r'<div class="male-salon-bottom-nav"[^>]*>([\s\S]*?)</div>', source)
 expected_male_nav = ["profile", "requests", "favorites", "categories", "home"]
 actual_male_nav = re.findall(r'data-nav="([^"]+)"', male_nav.group(1)) if male_nav else []
 if actual_male_nav != expected_male_nav:
