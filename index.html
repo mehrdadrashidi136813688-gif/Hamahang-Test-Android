@@ -194,7 +194,7 @@ button{cursor:pointer}
 
 
 
-/* نقاط لمس کارت‌های تصویری آرایش و زیبایی */
+/* نقاط لمس کارت‌های تصویری آرایشگاه زنانه */
 .salon-services-hotspots{display:none;}
 /* آرایشگاه مردانه: نقاط انتخاب خدمات روی تصویر اختصاصی */
 .male-salon-services-hotspots{display:none;}
@@ -382,7 +382,7 @@ button{cursor:pointer}
 #homeArtworkScreen{display:none;min-height:100dvh;background:#160d20;place-items:center;overflow:hidden}
 .home-art-stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);aspect-ratio:9/16;overflow:hidden;background:#160d20;box-shadow:0 18px 80px #0009}
 .home-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
-.home-male-salon-image{position:absolute;z-index:1;left:69%;top:44.2%;width:29%;height:8.1%;object-fit:cover;border-radius:14px;display:block}
+.home-hotspot[data-category="آرایشگاه مردانه"]{background-image:url("assets/arayeshgahemardane.png");background-repeat:no-repeat;background-size:cover;background-position:center 25%;border:1px solid rgba(224,189,114,.55);border-radius:14px;overflow:hidden}
 .home-hotspot{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:0;border-radius:18px;background:transparent;padding:0;cursor:pointer}
 .home-hotspot:focus-visible{outline:3px solid #fff;outline-offset:-5px;background:#ffffff20}
 @media(min-aspect-ratio:9/16){#homeArtworkScreen{padding:0}}
@@ -671,7 +671,7 @@ button{cursor:pointer}
 .category-picker-stage:not(.has-carousel-image) .category-carousel-nav button small{font-size:clamp(8px,2.2vw,10px);white-space:nowrap}
 .category-carousel-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20}
 .generic-detail-nav{display:none}
-#categoryScreen:not(.photography-page):not(.mezon-page):not(.hall-page):not(.dj-page):not(.salon-page):not(.flower-page):not(.raqs-page):not(.tavalod-page):not(.car-rental-page) .generic-detail-nav{position:absolute;z-index:20;left:0;right:0;bottom:0;height:10.8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;background:linear-gradient(180deg,#291039ed,#160b22f7);border-top:1px solid #e0bd7270}
+#categoryScreen:not(.photography-page):not(.mezon-page):not(.hall-page):not(.dj-page):not(.salon-page):not(.male-salon-page):not(.flower-page):not(.raqs-page):not(.tavalod-page):not(.car-rental-page) .generic-detail-nav{position:absolute;z-index:20;left:0;right:0;bottom:0;height:10.8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;background:linear-gradient(180deg,#291039ed,#160b22f7);border-top:1px solid #e0bd7270}
 .generic-detail-nav button{min-width:0;border:0;padding:0;margin:0;background:transparent;color:#f5d992;opacity:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .generic-detail-nav button span{font-size:clamp(18px,5vw,25px);line-height:1}
 .generic-detail-nav button small{font-size:clamp(8px,2.2vw,10px);white-space:nowrap}
@@ -713,7 +713,6 @@ button{cursor:pointer}
   <main id="homeArtworkScreen" aria-label="صفحه اصلی هماهنگ">
     <div class="home-art-stage">
       <img src="assets/home-main.jpg" alt="صفحه اصلی جدید هماهنگ؛ خدمات مراسم، زیبایی، هنر و مناسبت‌ها" class="home-art-image">
-      <img src="assets/arayeshgahemardane.png" alt="ورود به آرایشگاه مردانه" class="home-male-salon-image">
       <!-- خدمات بالای صفحه -->
       <button class="home-hotspot" style="--x:69%;--y:35.2%;--w:29%;--h:8.1%" data-category="آرایشگاه زنانه" aria-label="آرایشگاه زنانه"></button>
       <button class="home-hotspot" style="--x:69%;--y:44.2%;--w:29%;--h:8.1%" data-category="آرایشگاه مردانه" aria-label="آرایشگاه مردانه"></button>
@@ -827,7 +826,7 @@ button{cursor:pointer}
           <button type="button" data-dj-nav="requests" aria-label="رزروها"></button>
           <button type="button" data-dj-nav="profile" aria-label="پروفایل"></button>
         </div>
-<div class="salon-services-hotspots" aria-label="انتخاب خدمات آرایش و زیبایی">
+<div class="salon-services-hotspots" aria-label="انتخاب خدمات آرایشگاه زنانه">
   <button type="button" data-salon-service="آرایش داماد" aria-label="رزرو آرایش داماد"></button>
   <button type="button" data-salon-service="خدمات مو" aria-label="خدمات مو"></button>
   <button type="button" data-salon-service="خدمات ناخن" aria-label="خدمات ناخن"></button>
@@ -836,7 +835,7 @@ button{cursor:pointer}
   <button type="button" data-salon-service="خدمات زیبایی" aria-label="خدمات زیبایی"></button>
   <button type="button" data-salon-booking="1" aria-label="رزرو آنلاین آرایشگاه"></button>
 </div>
-<div class="salon-bottom-nav" aria-label="منوی پایین صفحه آرایش و زیبایی">
+<div class="salon-bottom-nav" aria-label="منوی پایین صفحه آرایشگاه زنانه">
   <button type="button" data-nav="home" aria-label="خانه"></button>
   <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
   <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
@@ -852,12 +851,12 @@ button{cursor:pointer}
   <button type="button" data-male-salon-service="رزرو وقت آرایشگاه" aria-label="رزرو وقت آرایشگاه"></button>
   <button type="button" data-male-salon-booking="1" aria-label="نمایش همه خدمات آرایشگاه مردانه"></button>
 </div>
-<div class="male-salon-bottom-nav" aria-label="ناحیه لمس نمادهای پایین صفحه آرایشگاه مردانه">
-  <button type="button" data-nav="home" aria-label="خانه"></button>
-  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
-  <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
-  <button type="button" data-nav="requests" aria-label="رزروها"></button>
+<div class="male-salon-bottom-nav" aria-label="منوی نامرئی و قابل لمس پایین آرایشگاه مردانه">
   <button type="button" data-nav="profile" aria-label="پروفایل"></button>
+  <button type="button" data-nav="requests" aria-label="رزروها"></button>
+  <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="home" aria-label="خانه"></button>
 </div>
 <div class="flower-services-hotspots" aria-label="انتخاب خدمات گل‌آرایی">
   <button type="button" data-flower-service="ماشین عروس و گل‌آرایی خودرو" aria-label="ماشین عروس و گل‌آرایی خودرو"></button>
@@ -996,7 +995,6 @@ let carouselCategories=[];
 const categories=[
  {name:"تالار و باغ",emoji:"🏛️",desc:"اجاره باغ و تالار، رزرو و چیدمان سفره عقد و تزئینات مراسم",image:"assets/hall.jpg"},
  {name:"مزون و لباس عروس و داماد",emoji:"👰",desc:"لباس عروس، کت‌وشلوار داماد، اکسسوری و تکمیل پوشش",image:"assets/mezon.webp"},
- {name:"آرایش و زیبایی",emoji:"💄",desc:"خدمات مو، میکاپ، پوست، ابرو، مژه و ناخن",image:"assets/salon.webp"},
  {name:"عکاسی و فیلم‌برداری",emoji:"📸",desc:"عکاسی مجالس، عروس و داماد، پرتره، فیلم‌برداری و تدوین",image:"assets/photography.jpg"},
  {name:"گل‌آرایی و ماشین عروس",emoji:"💐",desc:"دسته‌گل، گل‌آرایی خودرو، تزئینات و ماشین عروس",image:"assets/gol-arayi.png"},
 
@@ -1016,13 +1014,12 @@ const categories=[
  {name:"خدمات رایگان",emoji:"💝",desc:"میتینگ رپ، آموزش و خدمات رایگان موسیقی و هنر",image:"assets/rap-meeting.png"}
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
-const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/rap-meeting.png","کلاس رقص":"assets/raqs-services.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
+const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/rap-meeting.png","کلاس رقص":"assets/raqs-services.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
  "مزون و لباس عروس و داماد":["کت‌وشلوار داماد","لباس عروس و مزون","اکسسوری و تکمیل پوشش عروس و داماد","کیف، پاپیون، کروات و سایر لوازم","نیم‌تاج و زیورآلات","دوخت و اصلاح لباس","خرید و سفارش لباس"],
- "آرایش و زیبایی":["آرایش داماد","خدمات مو","خدمات ناخن","خدمات پوست","میکاپ و گریم","خدمات زیبایی","رزرو آنلاین آرایشگاه","کوتاهی و اصلاح","رنگ و مش","گلت مو","فر کردن مو","کراتین و احیا","شینیون و براشینگ","بافت و اکستنشن","میکاپ عروس و مجلسی","ابرو","مژه"],
  "عکاسی و فیلم‌برداری":["فیلم‌برداری حرفه‌ای","عکاسی مجالس و جشن‌ها","عکاسی عروس و داماد","عکاسی پرتره و خانوادگی","تدوین حرفه‌ای و ویرایش","عکاسی هوایی","چاپ عکس و آلبوم","کلیپ فرمالیته"],
  "گل‌آرایی و ماشین عروس":["دسته‌گل عروس و مجالس","گل‌آرایی ماشین عروس","اجاره و تزئین ماشین عروس","گل‌آرایی تالار و باغ","گل‌آرایی جایگاه و ورودی","دیزاین و دکوراسیون مراسم","گل‌آرایی میز مهمان و میز شام","طاق گل و ورودی مراسم","باکس گل و هدیه","سفارش دسته‌گل تولد","سفارش گل سالگرد و مناسبت‌ها","گل‌آرایی هدیه و سورپرایز","گل‌آرایی مراسم و جشن‌ها","رزرو آنلاین و ثبت سفارش"],
  "سفره عقد":["طراحی سفره عقد","اجاره سفره عقد","تزئینات و گل‌آرایی","جایگاه عروس و داماد","سفره عقد سنتی","سفره عقد مدرن"],
@@ -1060,7 +1057,7 @@ function renderCategoryPicker(query=""){
 }
 
 $("detailImage")?.addEventListener("click",()=>{if(currentCategory?.name==="خدمات رایگان")servicePanel(currentCategory)});
-function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی"||c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
+function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
 const featurePanelHistory=[];
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
 function backPanel(){stopScanner();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
