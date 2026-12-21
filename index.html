@@ -220,9 +220,9 @@ button{cursor:pointer}
 .male-salon-page .male-salon-bottom-nav button{opacity:0!important;pointer-events:auto;}
 /* صفحه معرفی مشترک آرایشگاه مردانه؛ از خانه و اسلاید ۱۳ */
 .male-salon-entry-actions{display:none;}
-.male-salon-entry-page .detail-image{inset:0 0 13% auto;width:100%;height:87%;object-fit:contain;background:#160d20;cursor:pointer;}
+.male-salon-entry-page .detail-image{inset:0;width:100%;height:100%;object-fit:contain;background:#160d20;cursor:pointer;}
 .male-salon-entry-image-hit{display:none;}
-.male-salon-entry-page .male-salon-entry-image-hit{position:absolute;z-index:20;top:0;left:8%;width:84%;height:87%;border:0;padding:0;background:transparent;cursor:pointer;}
+.male-salon-entry-page .male-salon-entry-image-hit{position:absolute;z-index:20;top:0;left:0;width:100%;height:87%;border:0;padding:0;background:transparent;cursor:pointer;}
 .male-salon-entry-page .male-salon-entry-image-hit:focus-visible{outline:2px solid #ffe4a0;outline-offset:-8px;border-radius:20px;}
 .male-salon-entry-page .detail-shade{inset:0 0 13%;background:linear-gradient(180deg,#10081712 0%,transparent 72%,#10081733 100%);pointer-events:none;}
 .male-salon-entry-page .detail-heading,
@@ -230,8 +230,8 @@ button{cursor:pointer}
 .male-salon-entry-page .male-salon-services-hotspots,
 .male-salon-entry-page .male-salon-bottom-nav,
 .male-salon-entry-page .generic-detail-nav{display:none!important;}
-.male-salon-entry-page .male-salon-entry-actions{position:absolute;z-index:25;left:0;right:0;bottom:0;height:13%;min-height:82px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));direction:rtl;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#291039ed,#160b22f7);border-top:1px solid #e0bd7270;}
-.male-salon-entry-actions button{min-width:0;min-height:48px;padding:8px 5px;border:1px solid #e5c779;border-radius:13px;background:linear-gradient(135deg,#4b2860,#24112f);color:#ffe8a6;font-weight:800;font-size:clamp(11px,3vw,15px);white-space:nowrap;}
+.male-salon-entry-page .male-salon-entry-actions{position:absolute;z-index:25;left:0;right:0;bottom:0;height:13%;min-height:82px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));direction:rtl;align-items:stretch;gap:0;padding:0;background:transparent;border:0;pointer-events:none;}
+.male-salon-entry-actions button{min-width:0;min-height:100%;width:100%;padding:0;border:0!important;border-radius:0;background:transparent!important;color:transparent!important;box-shadow:none!important;font-size:0;opacity:0;pointer-events:auto;white-space:nowrap;}
 .male-salon-entry-actions button:focus-visible{outline:2px solid #ffe4a0;outline-offset:2px;background:#ffffff20;}
 .salon-page .detail-image{object-fit:fill;}
 .salon-page #backToHome,
@@ -873,10 +873,10 @@ button{cursor:pointer}
   <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
   <button type="button" data-nav="home" aria-label="خانه"></button>
 </div>
-<div class="male-salon-entry-actions" aria-label="گزینه‌های ورود به آرایشگاه مردانه">
-  <button type="button" data-male-entry-action="services">خدمات</button>
-  <button type="button" data-male-entry-action="back">برگشت</button>
-  <button type="button" data-male-entry-action="booking">رزرو وقت</button>
+<div class="male-salon-entry-actions" aria-label="ناحیه‌های لمس نامرئی روی نوشته‌های پایین تصویر آرایشگاه مردانه">
+  <button type="button" data-male-entry-action="services" aria-label="خدمات آرایشگاه مردانه">خدمات</button>
+  <button type="button" data-male-entry-action="back" aria-label="بازگشت به صفحه قبل">برگشت</button>
+  <button type="button" data-male-entry-action="booking" aria-label="ورود به خدمات برای رزرو وقت">رزرو وقت</button>
 </div>
 <div class="flower-services-hotspots" aria-label="انتخاب خدمات گل‌آرایی">
   <button type="button" data-flower-service="ماشین عروس و گل‌آرایی خودرو" aria-label="ماشین عروس و گل‌آرایی خودرو"></button>
