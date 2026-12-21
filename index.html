@@ -1483,6 +1483,9 @@ function openCalendarEventForm(existingId=null){
       <label>یادداشت اختیاری<textarea name="note" rows="3" placeholder="توضیحات یا یادآوری دلخواه">${escapeHtml(existing?.note||"")}</textarea></label>
       <button class="feature-primary" type="submit">${existing?"ذخیره ویرایش":"ثبت در تقویم"}</button>
     </form>`);
+  const typeSelect=$("featureBody").querySelector('[name="type"]');
+  const repeatCheck=$("featureBody").querySelector('[name="repeat"]');
+  typeSelect?.addEventListener("change",()=>{repeatCheck.checked=typeSelect.value==="birthday"||typeSelect.value==="anniversary"});
 }
 function calendarHandleFormSubmit(event){
   const form=event.target;
@@ -1505,6 +1508,9 @@ function calendarHandleFormSubmit(event){
   const index=items.findIndex(item=>item.id===record.id);
   if(index>=0)items[index]=record;else items.unshift({...record,createdAt:new Date().toISOString()});
   write(STORE.reminders,items);
+  calendarSelectedISO=date;
+  const savedParts=calendarDateParts(calendarUtcFromIso(date));
+  calendarView={year:savedParts.year,month:savedParts.month};
   closePanel();
   calendarRender();
 }
