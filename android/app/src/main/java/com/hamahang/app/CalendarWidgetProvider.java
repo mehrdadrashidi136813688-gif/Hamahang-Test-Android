@@ -1,0 +1,6 @@
+package com.hamahang.app;
+import android.appwidget.AppWidgetProvider;import android.appwidget.AppWidgetManager;import android.content.Context;import android.widget.RemoteViews;import java.util.Calendar;import java.util.Locale;
+public class CalendarWidgetProvider extends AppWidgetProvider{
+ @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){int[] d=toJalali(Calendar.getInstance());String[] names={"فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"};for(int id:ids){RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.calendar_widget);v.setTextViewText(R.id.widget_date,String.format(Locale.US,"%d",d[2]));v.setTextViewText(R.id.widget_month,names[d[1]-1]+" "+d[0]);m.updateAppWidget(id,v);}}
+ private static int[] toJalali(Calendar c){int gy=c.get(Calendar.YEAR),gm=c.get(Calendar.MONTH)+1,gd=c.get(Calendar.DAY_OF_MONTH);int[] a={0,31,59,90,120,151,181,212,243,273,304,334};int gy2=gm>2?gy+1:gy;int n=355666+365*gy+(gy2+3)/4-(gy2+99)/100+(gy2+399)/400+gd+a[gm-1];int jy=-1595+33*(n/12053);n%=12053;jy+=4*(n/1461);n%=1461;if(n>365){jy+=(n-1)/365;n=(n-1)%365;}int jm,jd;if(n<186){jm=1+n/31;jd=1+n%31;}else{jm=7+(n-186)/30;jd=1+(n-186)%30;}return new int[]{jy,jm,jd};}
+}
