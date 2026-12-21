@@ -709,6 +709,68 @@ button{cursor:pointer}
 
 
 
+
+/* تقویم شمسی تولدها و روزهای مهم با پس‌زمینه اختصاصی خیام */
+#calendarScreen{display:none;place-items:center;min-height:100dvh;overflow:hidden;background:#100b20}
+.calendar-stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);aspect-ratio:9/16;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:#17102a;background-image:linear-gradient(180deg,rgba(17,10,35,.30) 0%,rgba(22,13,39,.63) 42%,rgba(15,9,28,.97) 100%),url("assets/khayyam-calendar-bg.svg");background-position:center top;background-repeat:no-repeat;background-size:cover;isolation:isolate}
+.calendar-stage::-webkit-scrollbar{display:none}
+.calendar-content{position:relative;z-index:1;min-height:100%;padding:calc(12px + env(safe-area-inset-top)) 13px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:11px}
+.calendar-topbar{display:flex;align-items:center;gap:10px;min-height:44px}
+.calendar-back{width:42px;height:42px;flex:0 0 42px;border:1px solid #e6c77e88;border-radius:13px;background:#1b112cc9;color:#ffe9b0;font-size:26px;line-height:1}
+.calendar-top-copy{min-width:0;flex:1}
+.calendar-top-copy h1{margin:0;color:#ffedc4;font-size:clamp(16px,4.6vw,20px);font-weight:900}
+.calendar-top-copy p{margin:2px 0 0;color:#d9c8e2;font-size:10px}
+.calendar-today-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px solid #e0bd724d;border-radius:15px;background:linear-gradient(110deg,#201332df,#352144d9);backdrop-filter:blur(8px)}
+.calendar-today-main{display:flex;flex-direction:column;gap:3px}
+.calendar-today-main strong{color:#ffebbe;font-size:13px}
+.calendar-today-main small{color:#d8c8df;font-size:10px}
+.calendar-today-count{display:flex;align-items:center;gap:5px;color:#ffe2a0;font-size:11px;white-space:nowrap}
+.calendar-month-toolbar{display:grid;grid-template-columns:40px 1fr 40px auto;align-items:center;gap:6px;padding:8px;border:1px solid #e0bd7255;border-radius:15px;background:#211531df;backdrop-filter:blur(8px)}
+.calendar-month-toolbar button{min-width:0;height:36px;border:1px solid #d5b66e66;border-radius:10px;background:#382447;color:#ffe8b1;font-weight:800}
+.calendar-month-title{text-align:center;color:#fff0cc;font-size:15px;font-weight:900}
+.calendar-month-title small{display:block;color:#cdbbd6;font-size:9px;font-weight:500;margin-top:2px}
+.calendar-month-toolbar .calendar-today-button{padding:0 9px;font-size:10px;white-space:nowrap}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;direction:rtl}
+.calendar-weekdays{padding:0 2px}
+.calendar-weekdays span{text-align:center;color:#ead6a4;font-size:10px;font-weight:800;padding:3px 0}
+.calendar-days{padding:9px 7px;border:1px solid #d8b97755;border-radius:17px;background:#21172fe0;backdrop-filter:blur(9px)}
+.calendar-day-empty{min-height:37px}
+.calendar-day{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;min-width:0;min-height:37px;padding:3px 0;border:1px solid transparent;border-radius:10px;background:#ffffff09;color:#f4eaf8;font-size:12px;font-weight:700}
+.calendar-day:active{transform:scale(.96)}
+.calendar-day.is-today{border-color:#e4c47d99;color:#ffe6a4;background:#e6c87919}
+.calendar-day.is-selected{border-color:#f1d28c;background:linear-gradient(145deg,#8b663b,#55395f);color:#fff8df;box-shadow:0 2px 12px #0005}
+.calendar-day.has-event::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;transform:translateX(-50%);border-radius:50%;background:#7fe0d0;box-shadow:0 0 7px #7fe0d0aa}
+.calendar-day.is-selected.has-event::after{background:#ffdf91;box-shadow:0 0 7px #ffdf91}
+.calendar-selected-panel,.calendar-upcoming-panel{border:1px solid #dfbd7452;border-radius:16px;background:#1a1228e8;backdrop-filter:blur(9px);padding:10px}
+.calendar-selected-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.calendar-selected-head strong{color:#ffebbd;font-size:12px}
+.calendar-add-button{border:1px solid #f0d48b;border-radius:10px;background:linear-gradient(135deg,#705139,#563760);color:#fff0c8;padding:8px 10px;font-size:10px;font-weight:800;white-space:nowrap}
+.calendar-empty-day{padding:10px 6px;text-align:center;color:#cdbed7;font-size:10px;border:1px dashed #dfbd7444;border-radius:12px}
+.calendar-event-list{display:grid;gap:7px}
+.calendar-event-card{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff12}
+.calendar-event-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;background:#d4ad6d1b;color:#f4d28a;font-size:16px}
+.calendar-event-copy{flex:1;min-width:0}
+.calendar-event-copy strong{display:block;color:#fff0d0;font-size:11px;overflow-wrap:anywhere}
+.calendar-event-copy small{display:block;color:#d4c5dc;font-size:9px;margin-top:3px;line-height:1.6}
+.calendar-event-actions{display:flex;gap:4px;flex:0 0 auto}
+.calendar-event-actions button{border:1px solid #d9bf7955;border-radius:8px;background:#332442;color:#f7e3ad;padding:6px;font-size:9px}
+.calendar-upcoming-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.calendar-upcoming-head strong{color:#ffebbd;font-size:12px}
+.calendar-upcoming-head small{color:#cdbed7;font-size:9px}
+.calendar-upcoming-list{display:grid;gap:6px}
+.calendar-upcoming-item{width:100%;display:flex;align-items:center;gap:9px;text-align:right;padding:8px;border:1px solid #ffffff12;border-radius:11px;background:#ffffff08;color:#fff0cf}
+.calendar-upcoming-date{width:42px;flex:0 0 42px;text-align:center;color:#ffe0a0;font-size:10px;font-weight:900;line-height:1.5}
+.calendar-upcoming-copy{flex:1;min-width:0}
+.calendar-upcoming-copy strong{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendar-upcoming-copy small{display:block;margin-top:3px;color:#d1c1db;font-size:9px}
+.calendar-credit{text-align:center;color:#c7b5d1;font-size:8px;opacity:.85;padding:2px 0}
+.calendar-form-note{color:#c9b8d5;font-size:10px;line-height:1.8}
+.calendar-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calendar-repeat-row{display:flex!important;flex-direction:row!important;align-items:center;gap:9px!important;padding:10px;border:1px solid #dfbd7244;border-radius:12px;background:#ffffff08}
+.calendar-repeat-row input{width:18px!important;height:18px!important;accent-color:#e0bd72}
+.calendar-validation{display:none;color:#ffb6a8;font-size:10px;margin-top:-3px}
+@media(min-height:760px){.calendar-content{gap:13px}.calendar-day{min-height:42px}.calendar-day-empty{min-height:42px}.calendar-days{gap:5px}.calendar-selected-panel,.calendar-upcoming-panel{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -764,6 +826,48 @@ button{cursor:pointer}
         </div>
       </div>
       <button type="button" class="carousel-side-arrow carousel-side-right" id="carouselPrev" aria-label="خدمات بعدی">‹</button><button type="button" class="carousel-side-arrow carousel-side-left" id="carouselNext" aria-label="خدمات قبلی">›</button>
+    </section>
+  </main>
+
+
+  <main id="calendarScreen" aria-label="تقویم تولد و روزهای مهم هماهنگ">
+    <section class="calendar-stage" id="calendarStage">
+      <div class="calendar-content">
+        <header class="calendar-topbar">
+          <button type="button" class="calendar-back" data-calendar-back aria-label="بازگشت به خانه">‹</button>
+          <div class="calendar-top-copy">
+            <h1>تقویم هماهنگ</h1>
+            <p>تولدها، سالگردها و روزهای مهم زندگی</p>
+          </div>
+          <span aria-hidden="true" style="font-size:23px">✧</span>
+        </header>
+        <section class="calendar-today-strip" aria-live="polite">
+          <div class="calendar-today-main"><strong id="calendarTodayLabel">امروز</strong><small id="calendarTodaySub">تقویم شمسی</small></div>
+          <div class="calendar-today-count"><span>◆</span><span id="calendarMonthCount">۰ مناسبت این ماه</span></div>
+        </section>
+        <div class="calendar-month-toolbar" aria-label="انتخاب ماه">
+          <button type="button" data-calendar-prev aria-label="ماه قبل">‹</button>
+          <div class="calendar-month-title" id="calendarMonthTitle">ماه و سال</div>
+          <button type="button" data-calendar-next aria-label="ماه بعد">›</button>
+          <button type="button" class="calendar-today-button" data-calendar-today>امروز</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span>
+        </div>
+        <div class="calendar-days" id="calendarDays" aria-label="روزهای ماه"></div>
+        <section class="calendar-selected-panel">
+          <div class="calendar-selected-head">
+            <strong id="calendarSelectedTitle">مناسبت‌های روز انتخاب‌شده</strong>
+            <button type="button" class="calendar-add-button" data-calendar-add>＋ ثبت مناسبت</button>
+          </div>
+          <div id="calendarSelectedEvents" class="calendar-event-list"></div>
+        </section>
+        <section class="calendar-upcoming-panel">
+          <div class="calendar-upcoming-head"><strong>پیشِ رو</strong><small>مناسبت‌های نزدیک</small></div>
+          <div class="calendar-upcoming-list" id="calendarUpcoming"></div>
+        </section>
+        <div class="calendar-credit">تصویرسازی اختصاصی هماهنگ، الهام‌گرفته از آرامگاه خیام در نیشابور</div>
+      </div>
     </section>
   </main>
 
@@ -991,8 +1095,8 @@ const slides=[
  {src:"assets/onboarding-04.jpg",alt:"ساخت موزیک‌ویدئو و هماهنگی گروه‌های هنری و رویدادها"}
 ];
 const $=id=>document.getElementById(id);
-const intro=$("introScreen"),home=$("homeScreen"),artwork=$("homeArtworkScreen"),detail=$("categoryScreen");
-const STORE={profile:"hamahang_profile_v2",requests:"hamahang_requests_v2",favorites:"hamahang_favorites_v2",projects:"hamahang_photo_projects_v2",settings:"hamahang_settings_v2"};
+const intro=$("introScreen"),home=$("homeScreen"),artwork=$("homeArtworkScreen"),detail=$("categoryScreen"),calendarScreen=$("calendarScreen");
+const STORE={profile:"hamahang_profile_v2",requests:"hamahang_requests_v2",favorites:"hamahang_favorites_v2",projects:"hamahang_photo_projects_v2",settings:"hamahang_settings_v2",reminders:"hamahang_reminders_v1"};
 // One-time migration from the earlier file:// WebView origin to WebViewAssetLoader.
 window.hamahangImportLegacyStorage=function(serialized){
   try{
@@ -1060,7 +1164,7 @@ services["فیلم‌برداری و موزیک‌ویدئو"]=["ساخت موز
 services["سایر خدمات و امکانات"]=["خدمات حمل‌ونقل و جابه‌جایی","هدیه و گل‌آرایی","خدمات چاپ و طراحی","اجاره تجهیزات مراسم","خدمات ویژه و سفارشی"];
 services["خدمات رایگان"]=["میتینگ رپ و دورهمی هنرمندان","آموزش رپ و اجرای فلو","فیت دادن و اجرای مشترک (Feat)","نوشتن تکست و قافیه‌پردازی","دیس‌کردن و نوشتن دیس","معرفی و هماهنگی استودیو ضبط","ضبط دمو و تمرین اجرا","میکس و مسترینگ و تنظیم موسیقی","مشاوره و معرفی رایگان هنرمندان"];
 services["تشریفات و پذیرایی"][0]="پذیرایی و غذا";
-function showScreen(which){[intro,home,artwork,detail].forEach(x=>x.style.display="none");$("partnerScreen")?.remove();which.style.display=which===home||which===artwork||which===intro?"grid":"block";window.scrollTo(0,0)}
+function showScreen(which){[intro,home,artwork,detail,calendarScreen].forEach(x=>{if(x)x.style.display="none"});$("partnerScreen")?.remove();which.style.display=which===home||which===artwork||which===intro||which===calendarScreen?"grid":"block";window.scrollTo(0,0)}
 function renderSlide(){const s=slides[slideIndex];$("slideImage").src=s.src;$("slideImage").alt=s.alt;$("nextOnly").hidden=slideIndex!==0;$("previous").hidden=slideIndex===0;$("forward").hidden=slideIndex===0;$("forward").setAttribute("aria-label",slideIndex===3?"شروع":"بعدی")}
 function nextSlide(){if(slideIndex<3){slideIndex++;renderSlide()}else enterHome()}
 function previousSlide(){if(slideIndex>0){slideIndex--;renderSlide()}}
