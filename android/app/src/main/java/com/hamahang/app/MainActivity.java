@@ -391,7 +391,7 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    public final class HamahangNativeBridge {
+    public final class HamahangNativeBridge {\n        @android.webkit.JavascriptInterface\n        public void openCalendar() { runOnUiThread(() -> startActivity(new Intent(MainActivity.this, CalendarActivity.class))); }
         @android.webkit.JavascriptInterface
         public void saveBackup(String fileName, String mimeType, String base64Content) {
             runOnUiThread(() -> {

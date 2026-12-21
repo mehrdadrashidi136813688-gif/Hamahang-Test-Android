@@ -694,7 +694,7 @@ button{cursor:pointer}
       <button class="home-hotspot" style="--x:69%;--y:44.2%;--w:29%;--h:8.1%" data-category="آرایشگاه مردانه" aria-label="آرایشگاه مردانه"></button>
       <button class="home-hotspot" style="--x:64%;--y:53.2%;--w:34%;--h:12.0%" data-category="تولد و مناسبت‌ها" aria-label="تاریخ تولد و روزهای مهم"></button>
       <button class="home-hotspot" style="--x:1.5%;--y:48.2%;--w:29%;--h:16.5%" data-category="خدمات رایگان" aria-label="خدمات رایگان"></button>
-      <!-- چهار کارت خدمات ردیف پایین -->
+      <button class="home-hotspot" style="--x:2%;--y:5%;--w:28%;--h:7%" data-home-action="calendar" aria-label="تقویم جلالی هماهنگ"></button>\n      <!-- چهار کارت خدمات ردیف پایین -->
       <button class="home-hotspot" style="--x:1.2%;--y:66.3%;--w:24.2%;--h:15.5%" data-category="کنسرت و رویدادهای هنری" aria-label="کنسرت و رویدادهای هنری"></button>
       <button class="home-hotspot" style="--x:25.8%;--y:66.3%;--w:24.2%;--h:15.5%" data-category="فیلم‌برداری و موزیک‌ویدئو" aria-label="فیلم‌برداری و موزیک‌ویدئو"></button>
       <button class="home-hotspot" style="--x:50.5%;--y:66.3%;--w:24.2%;--h:15.5%" data-category="تالار و باغ" aria-label="تالار و باغ و پذیرایی"></button>
@@ -1047,7 +1047,7 @@ window.addEventListener("popstate",()=>{if(!$("featurePanel").hidden){backPanel(
 
 
 // Navigation hotspots on the image-based pages.
-document.querySelectorAll("[data-home-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.homeAction;if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="home")enterHome();else if(a==="profile")accountPanel();else if(a==="scan"||a==="barcode")scanPanel();else if(a==="contact")contactPanel();else if(a==="partner")partnerPanel()}));
+document.querySelectorAll("[data-home-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.homeAction;if(a==="calendar"){if(window.HamahangNative?.openCalendar)HamahangNative.openCalendar();else openPanel("تقویم جلالی هماهنگ",`<p>تقویم جلالی هماهنگ با یاد خیام نیشابوری</p><p>برای نسخه اندروید، ویجت و تقویم بومی فعال خواهد شد.</p>`)}else if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="home")enterHome();else if(a==="profile")accountPanel();else if(a==="scan"||a==="barcode")scanPanel();else if(a==="contact")contactPanel();else if(a==="partner")partnerPanel()}));
 document.querySelectorAll("[data-nav],[data-photo-nav],[data-mezon-nav],[data-hall-nav],[data-dj-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.nav||b.dataset.photoNav||b.dataset.mezonNav||b.dataset.hallNav||b.dataset.djNav;if(a==="home")enterHome();else if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="scan")scanPanel();else if(a==="profile")accountPanel();else if(a==="favorites")accountPanel("favorites");else if(a==="requests")accountPanel("requests");else if(a==="neyshabur")cityPanel();else if(a==="more")morePanel()}));
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
  const key=b.dataset.category;
