@@ -771,6 +771,45 @@ button{cursor:pointer}
 .calendar-validation{display:none;color:#ffb6a8;font-size:10px;margin-top:-3px}
 @media(min-height:760px){.calendar-content{gap:13px}.calendar-day{min-height:42px}.calendar-day-empty{min-height:42px}.calendar-days{gap:5px}.calendar-selected-panel,.calendar-upcoming-panel{padding:12px}}
 
+
+/* تیونر کروماتیک ساز؛ پردازش صدای ورودی فقط روی دستگاه */
+.music-tuner-card{display:grid;gap:12px;padding:12px;border:1px solid #dcb96b66;border-radius:17px;background:linear-gradient(145deg,#241632,#191121);color:#fff3d4}
+.music-tuner-intro{margin:0;color:#d9c9e2;font-size:10px;line-height:1.9}
+.music-tuner-entry{display:flex;align-items:center;gap:10px;margin:12px 0;padding:12px;border:1px solid #d9b96c66;border-radius:15px;background:linear-gradient(130deg,#372442,#21152f)}
+.music-tuner-entry-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:#d7ad6220;color:#f5d28e;font-size:22px}
+.music-tuner-entry-copy{flex:1;min-width:0}
+.music-tuner-entry-copy strong{display:block;color:#ffebbe;font-size:12px}
+.music-tuner-entry-copy small{display:block;margin-top:3px;color:#cdbbd6;font-size:9px;line-height:1.6}
+.music-tuner-open{border:1px solid #e6ca82;border-radius:11px;background:linear-gradient(135deg,#795739,#493057);color:#fff0c7;padding:9px 11px;font-size:10px;font-weight:900;white-space:nowrap}
+.music-tuner-status{display:flex;align-items:center;gap:7px;padding:9px 10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff08;color:#d9c9e2;font-size:10px;line-height:1.7}
+.music-tuner-status::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#a88db9}
+.music-tuner-status.is-active::before{background:#70d7b2;box-shadow:0 0 9px #70d7b2}
+.music-tuner-readout{display:grid;justify-items:center;gap:3px;padding:10px 0 2px}
+.music-tuner-note{font-size:clamp(54px,17vw,76px);line-height:1.05;font-weight:900;letter-spacing:-3px;color:#ffedc5;text-shadow:0 4px 24px #d5ad6730}
+.music-tuner-note-info{font-size:11px;color:#d7c6df}
+.music-tuner-result{min-height:20px;font-size:12px;font-weight:900;color:#e8c77d}
+.music-tuner-meter{padding:9px 4px 2px}
+.music-tuner-meter-labels{display:flex;justify-content:space-between;color:#cbbbd5;font-size:9px;margin-bottom:9px}
+.music-tuner-track{height:34px;position:relative;border-radius:9px;border:1px solid #ffffff20;background:linear-gradient(90deg,#7f5050 0%,#a78357 28%,#4e946d 50%,#a78357 72%,#7f5050 100%);overflow:visible}
+.music-tuner-track::before{content:"";position:absolute;inset:0;border-radius:9px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#f8eaca55 calc(10% - 1px),#f8eaca55 10%)}
+.music-tuner-center{position:absolute;left:50%;top:-5px;height:44px;width:2px;transform:translateX(-50%);background:#fff4d1;box-shadow:0 0 7px #fff}
+.music-tuner-needle{position:absolute;left:50%;top:-7px;height:48px;width:4px;transform:translateX(-50%);border-radius:4px;background:#fff2cb;box-shadow:0 0 10px #ffe4a0;transition:left .08s linear}
+.music-tuner-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.music-tuner-value{padding:9px 10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff08}
+.music-tuner-value small{display:block;color:#c9b8d5;font-size:9px}
+.music-tuner-value strong{display:block;margin-top:4px;color:#ffedc5;font-size:15px;font-variant-numeric:tabular-nums}
+.music-tuner-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.music-tuner-options label{display:grid;gap:5px;color:#e5d6e8;font-size:10px}
+.music-tuner-options select{width:100%;min-width:0;border:1px solid #d8b96d66;border-radius:10px;background:#21152f;color:#fff0cc;padding:9px 7px;font:inherit}
+.music-tuner-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.music-tuner-start,.music-tuner-stop{min-height:44px;border:1px solid #e8ca80;border-radius:12px;background:linear-gradient(135deg,#725337,#50345f);color:#fff0c7;font-weight:900;font-size:11px}
+.music-tuner-stop{padding:0 16px;background:#ffffff0b;border-color:#ffffff30;color:#eadcf0}
+.music-tuner-start:disabled,.music-tuner-stop:disabled{opacity:.42;cursor:not-allowed}
+.music-tuner-target{padding:9px 10px;border:1px solid #d8b96d44;border-radius:11px;background:#d6b36d0d;color:#ddcfe5;font-size:10px;line-height:1.7}
+.music-tuner-target strong{color:#ffe8b1}
+.music-tuner-privacy{margin:0;color:#bfaecb;font-size:9px;line-height:1.9}
+@media(min-width:420px){.music-tuner-card{padding:15px}.music-tuner-note{font-size:76px}}
+
 </style>
 </head>
 <body>
@@ -1222,12 +1261,12 @@ function showMaleSalonEntry(){
 }
 const featurePanelHistory=[];
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
-function backPanel(){stopScanner();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
+function backPanel(){stopScanner();stopMusicTuner();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
 function contactPanel(){openPanel("ارتباط با هماهنگ",`<p>برای پیگیری یا ارسال پیام، اطلاعات زیر را تکمیل کن. پیام فعلاً روی همین دستگاه ذخیره می‌شود و به‌صورت اینترنتی ارسال نخواهد شد.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="پیام به هماهنگ"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>موضوع و پیام<textarea name="note" required placeholder="پیامت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره پیام</button></form>`)}
 function partnerPanel(){openPanel("جذب همکار در هماهنگ",`<p>اگر ارائه‌دهنده خدمات، صاحب کسب‌وکار یا برگزارکننده رویداد هستی، درخواست همکاری خودت را ثبت کن. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="درخواست همکاری"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>نام کسب‌وکار یا تخصص<input name="business" placeholder="نام مجموعه یا تخصص"></label><label>توضیحات<textarea name="note" placeholder="زمینه همکاری و توضیحات..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست همکاری</button></form>`)}
-function closePanel(){stopScanner();featurePanelHistory.length=0;$("featurePanel").hidden=true}
+function closePanel(){stopScanner();stopMusicTuner();featurePanelHistory.length=0;$("featurePanel").hidden=true}
 $("featureClose").addEventListener("click",backPanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
-function servicePanel(category=currentCategory){if(!category)return;const list=services[category.name]||[],saved=read(STORE.favorites,[]);const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p><div class="feature-list">${cards}</div>`)}
+function servicePanel(category=currentCategory){if(!category)return;const list=services[category.name]||[],saved=read(STORE.favorites,[]);const tunerShortcut=["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(category.name)?`<div class="music-tuner-entry"><div class="music-tuner-entry-icon">♩</div><div class="music-tuner-entry-copy"><strong>تیونر دیجیتال ساز</strong><small>کوک دقیق و لحظه‌ای با میکروفون گوشی</small></div><button type="button" class="music-tuner-open" data-open-tuner>باز کردن تیونر</button></div>`:"";const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>${tunerShortcut}<div class="feature-list">${cards}</div>`)}
 function toggleFavorite(name){const list=read(STORE.favorites,[]),i=list.indexOf(name);if(i>=0)list.splice(i,1);else list.push(name);write(STORE.favorites,list);return i<0}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(v){return escapeHtml(v)}
 function bookingForm(service,category=currentCategory){currentService=service;const profile=read(STORE.profile,{});openPanel("ثبت درخواست · "+service,`<p>این فرم درخواست شما را روی همین دستگاه ذخیره می‌کند؛ ثبت درخواست به‌معنی تأیید رزرو نیست و برای هماهنگی نهایی باید با ارائه‌دهنده خدمت ارتباط برقرار شود.</p><form id="bookingForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" required value="${escapeAttr(profile.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" value="${escapeAttr(profile.phone||"")}" placeholder="شماره تماس"></label><div class="feature-inline"><label>تاریخ مراسم<input name="date" type="date"></label><label>ساعت پیشنهادی<input name="time" type="time"></label></div><label>تعداد مهمانان (در صورت نیاز)<input name="guests" type="number" min="1" placeholder="مثلاً ۱۰۰"></label><label>بودجه تقریبی (اختیاری)<input name="budget" placeholder="مثلاً ۲۰ تا ۳۰ میلیون تومان"></label><label>توضیحات و خواسته‌ها<textarea name="note" placeholder="جزئیات موردنظرت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست روی دستگاه</button></form>`)}
