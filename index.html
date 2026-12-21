@@ -1245,7 +1245,7 @@ $("carouselPrev")?.addEventListener("click",()=>moveCarousel(1));$("carouselNext
 $("carouselDots")?.addEventListener("click",e=>{const b=e.target.closest("[data-carousel-index]");if(b){carouselIndex=Number(b.dataset.carouselIndex);renderCategoryCarousel()}});
 let swipeStartX=0;$("categoryCarousel")?.addEventListener("touchstart",e=>{swipeStartX=e.changedTouches[0].clientX},{passive:true});$("categoryCarousel")?.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>45)moveCarousel(dx<0?1:-1)},{passive:true});
 
-window.addEventListener("popstate",()=>{if(!$("featurePanel").hidden){backPanel();return}if(detail.style.display!=="none"){showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();return}if(home.style.display!=="none"){enterHome();return}});
+window.addEventListener("popstate",()=>{if(!$("featurePanel").hidden){backPanel();return}if(calendarScreen&&calendarScreen.style.display!=="none"){showScreen(calendarPreviousScreen||artwork);return}if(detail.style.display!=="none"){showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();return}if(home.style.display!=="none"){enterHome();return}});
 
 
 // Navigation hotspots on the image-based pages.
@@ -1253,6 +1253,7 @@ document.querySelectorAll("[data-home-action]").forEach(b=>b.addEventListener("c
 document.querySelectorAll("[data-nav],[data-photo-nav],[data-mezon-nav],[data-hall-nav],[data-dj-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.nav||b.dataset.photoNav||b.dataset.mezonNav||b.dataset.hallNav||b.dataset.djNav;if(a==="home")enterHome();else if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="scan")scanPanel();else if(a==="profile")accountPanel();else if(a==="favorites")accountPanel("favorites");else if(a==="requests")accountPanel("requests");else if(a==="neyshabur")cityPanel();else if(a==="more")morePanel()}));
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
  const key=b.dataset.category;
+ if(key==="تولد و مناسبت‌ها"){closePanel();openCalendar();return;}
  const homeTargets={
   "آرایشگاه زنانه":2,"آرایشگاه مردانه":2,
   "کنسرت و رویدادهای هنری":5,
@@ -1272,7 +1273,265 @@ document.querySelectorAll("[data-picker-nav]").forEach(b=>b.addEventListener("cl
 
 // For categories without a dedicated artwork, the same service catalogue remains available.
 
-function remindersPanel(){const p=read(STORE.profile,{});openPanel("رزروها و یادآورهای تاریخ",`<p>این بخش مخصوص ثبت و پیگیری تاریخ تولد، سالگردها و قرارهای مهم است و از خدمات دکوراسیون جدا نگهداری می‌شود.</p><form id="reminderForm" class="feature-form"><label>عنوان یادآور<input name="title" required placeholder="مثلاً تولد، سالگرد ازدواج یا قرار رزرو"></label><label>تاریخ<input name="date" type="date" required></label><label>توضیحات<textarea name="note" placeholder="یادداشت دلخواه"></textarea></label><button class="feature-primary" type="submit">ذخیره یادآور</button></form><div id="reminderList" class="feature-list">${read("hamahang_reminders_v1",[]).map((r,i)=>`<div class="feature-row"><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.date)}</span><small>${escapeHtml(r.note||"")}</small></div>`).join("")||'<div class="feature-empty">هنوز یادآوری ثبت نشده است.</div>'}</div>`)}
+
+/* تقویم شمسی محلی هماهنگ؛ ذخیره‌سازی روی دستگاه و سازگار با یادآورهای قبلی */
+const calendarMonthNames=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const calendarTypeNames={birthday:"تولد",anniversary:"سالگرد",important:"روز مهم",appointment:"یادآور"};
+const calendarTypeIcons={birthday:"🎂",anniversary:"💍",important:"✦",appointment:"◷"};
+const calendarJalaliFormatter=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"});
+let calendarView=null,calendarSelectedISO="",calendarPreviousScreen=null;
+const calendarDayMs=86400000;
+function calendarFaNumber(value){return new Intl.NumberFormat("fa-IR").format(value)}
+function calendarDigits(value){return String(value).replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c)))}
+function calendarDateParts(date){
+  const found={};
+  for(const part of calendarJalaliFormatter.formatToParts(date)){
+    if(part.type==="year"||part.type==="month"||part.type==="day")found[part.type]=Number(part.value);
+  }
+  return {year:found.year,month:found.month,day:found.day};
+}
+function calendarUtcToday(){
+  const now=new Date();
+  return new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12));
+}
+function calendarIsoFromUtc(date){
+  return [date.getUTCFullYear(),String(date.getUTCMonth()+1).padStart(2,"0"),String(date.getUTCDate()).padStart(2,"0")].join("-");
+}
+function calendarUtcFromIso(iso){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso||"")))return null;
+  const [year,month,day]=iso.split("-").map(Number);
+  const date=new Date(Date.UTC(year,month-1,day,12));
+  return calendarIsoFromUtc(date)===iso?date:null;
+}
+function calendarJalaliMonthStart(year,month){
+  const estimate=new Date(Date.UTC(year+621,month+1,20,12));
+  for(let offset=-5;offset<=5;offset++){
+    const date=new Date(estimate.getTime()+offset*calendarDayMs);
+    const parts=calendarDateParts(date);
+    if(parts.year===year&&parts.month===month&&parts.day===1)return date;
+  }
+  return null;
+}
+function calendarJalaliToIso(year,month,day){
+  if(!Number.isInteger(year)||year<1200||year>1600||!Number.isInteger(month)||month<1||month>12||!Number.isInteger(day)||day<1||day>31)return null;
+  const start=calendarJalaliMonthStart(year,month);
+  if(!start)return null;
+  const date=new Date(start.getTime()+(day-1)*calendarDayMs);
+  const parts=calendarDateParts(date);
+  return parts.year===year&&parts.month===month&&parts.day===day?calendarIsoFromUtc(date):null;
+}
+function calendarParseJalaliDate(value){
+  const normalized=calendarDigits(value).trim().replace(/[.\-]/g,"/");
+  const match=normalized.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if(!match)return null;
+  return calendarJalaliToIso(Number(match[1]),Number(match[2]),Number(match[3]));
+}
+function calendarFormatJalali(iso){
+  const date=calendarUtcFromIso(iso);
+  if(!date)return "تاریخ نامعتبر";
+  const p=calendarDateParts(date);
+  return calendarFaNumber(p.day)+" "+calendarMonthNames[p.month-1]+" "+calendarFaNumber(p.year);
+}
+function calendarJalaliInputValue(iso){
+  const date=calendarUtcFromIso(iso);
+  if(!date)return "";
+  const p=calendarDateParts(date);
+  return calendarFaNumber(p.year)+"/"+calendarFaNumber(p.month).padStart(2,"۰")+"/"+calendarFaNumber(p.day).padStart(2,"۰");
+}
+function calendarMonthLength(year,month){
+  const start=calendarJalaliMonthStart(year,month);
+  const next=month===12?calendarJalaliMonthStart(year+1,1):calendarJalaliMonthStart(year,month+1);
+  return start&&next?Math.round((next-start)/calendarDayMs):0;
+}
+function calendarTodayIso(){return calendarIsoFromUtc(calendarUtcToday())}
+function calendarReadItems(){
+  const raw=read(STORE.reminders,[]);
+  let changed=false;
+  const items=[];
+  for(let i=0;i<raw.length;i++){
+    const item={...(raw[i]||{})};
+    if(!calendarUtcFromIso(item.date))continue;
+    if(!item.id){item.id="old-"+i+"-"+String(item.date).replace(/-/g,"");changed=true}
+    if(!item.type||!calendarTypeNames[item.type]){item.type="important";changed=true}
+    item.repeat=item.repeat===true||item.repeat==="yes"||item.repeat==="on";
+    items.push(item);
+  }
+  if(changed||items.length!==raw.length)write(STORE.reminders,items);
+  return items;
+}
+function calendarEventsForDay(year,month,day){
+  return calendarReadItems().filter(item=>{
+    const original=calendarDateParts(calendarUtcFromIso(item.date));
+    return item.repeat?(original.month===month&&original.day===day):(original.year===year&&original.month===month&&original.day===day);
+  });
+}
+function calendarNextDate(item,todayParts,todayIso){
+  if(!item.repeat)return item.date>=todayIso?item.date:null;
+  const original=calendarDateParts(calendarUtcFromIso(item.date));
+  let year=todayParts.year;
+  let next=calendarJalaliToIso(year,original.month,original.day);
+  if(!next&&original.month===12)next=calendarJalaliToIso(year,12,29);
+  if(!next)return null;
+  if(next<todayIso){
+    year++;
+    next=calendarJalaliToIso(year,original.month,original.day);
+    if(!next&&original.month===12)next=calendarJalaliToIso(year,12,29);
+  }
+  return next;
+}
+function calendarRenderEvent(item,actions=true){
+  const icon=calendarTypeIcons[item.type]||"✦";
+  const type=calendarTypeNames[item.type]||"مناسبت";
+  return `<article class="calendar-event-card">
+    <div class="calendar-event-icon" aria-hidden="true">${icon}</div>
+    <div class="calendar-event-copy"><strong>${escapeHtml(item.title||type)}</strong><small>${type}${item.repeat?" · تکرار سالانه":""}${item.note?" · "+escapeHtml(item.note):""}</small></div>
+    ${actions?`<div class="calendar-event-actions"><button type="button" data-calendar-edit="${escapeAttr(item.id)}" aria-label="ویرایش ${escapeAttr(item.title||type)}">ویرایش</button><button type="button" data-calendar-delete="${escapeAttr(item.id)}" aria-label="حذف ${escapeAttr(item.title||type)}">حذف</button></div>`:""}
+  </article>`;
+}
+function calendarRenderUpcoming(todayParts,todayIso){
+  const upcoming=calendarReadItems().map(item=>({...item,nextDate:calendarNextDate(item,todayParts,todayIso)})).filter(item=>item.nextDate).sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,5);
+  const box=$("calendarUpcoming");
+  if(!upcoming.length){box.innerHTML='<div class="calendar-empty-day">هنوز مناسبتی ثبت نشده است. اولین مناسبتت را اضافه کن.</div>';return}
+  box.innerHTML=upcoming.map(item=>{
+    const p=calendarDateParts(calendarUtcFromIso(item.nextDate));
+    return `<button type="button" class="calendar-upcoming-item" data-calendar-date="${item.nextDate}">
+      <span class="calendar-upcoming-date">${calendarFaNumber(p.day)}<br>${calendarMonthNames[p.month-1]}</span>
+      <span class="calendar-upcoming-copy"><strong>${escapeHtml(item.title||calendarTypeNames[item.type]||"مناسبت")}</strong><small>${calendarTypeNames[item.type]||"مناسبت"}${item.repeat?" · سالانه":""}</small></span>
+      <span aria-hidden="true">‹</span>
+    </button>`;
+  }).join("");
+}
+function calendarRender(){
+  if(!calendarView)return;
+  const todayIso=calendarTodayIso();
+  const todayParts=calendarDateParts(calendarUtcFromIso(todayIso));
+  const monthStart=calendarJalaliMonthStart(calendarView.year,calendarView.month);
+  const daysInMonth=calendarMonthLength(calendarView.year,calendarView.month);
+  if(!monthStart||!daysInMonth)return;
+  const startOffset=(monthStart.getUTCDay()+1)%7;
+  const cells=Math.ceil((startOffset+daysInMonth)/7)*7;
+  const eventDaySet=new Set();
+  for(let day=1;day<=daysInMonth;day++){
+    if(calendarEventsForDay(calendarView.year,calendarView.month,day).length)eventDaySet.add(day);
+  }
+  const monthTitle=calendarMonthNames[calendarView.month-1]+" "+calendarFaNumber(calendarView.year);
+  $("calendarMonthTitle").innerHTML=monthTitle+'<small>تقویم خورشیدی</small>';
+  $("calendarTodayLabel").textContent="امروز · "+calendarFormatJalali(todayIso);
+  $("calendarTodaySub").textContent="تاریخ‌ها بر پایه تقویم شمسی";
+  $("calendarMonthCount").textContent=calendarFaNumber(eventDaySet.size)+" روز دارای مناسبت";
+  let daysHtml="";
+  for(let index=0;index<cells;index++){
+    const day=index-startOffset+1;
+    if(day<1||day>daysInMonth){daysHtml+='<span class="calendar-day-empty" aria-hidden="true"></span>';continue}
+    const iso=calendarJalaliToIso(calendarView.year,calendarView.month,day);
+    const classes=["calendar-day"];
+    if(iso===todayIso)classes.push("is-today");
+    if(iso===calendarSelectedISO)classes.push("is-selected");
+    if(eventDaySet.has(day))classes.push("has-event");
+    const count=calendarEventsForDay(calendarView.year,calendarView.month,day).length;
+    daysHtml+=`<button type="button" class="${classes.join(" ")}" data-calendar-date="${iso}" aria-label="${calendarFaNumber(day)} ${calendarMonthNames[calendarView.month-1]}${count?"، "+calendarFaNumber(count)+" مناسبت":""}"><span>${calendarFaNumber(day)}</span></button>`;
+  }
+  $("calendarDays").innerHTML=daysHtml;
+  const selectedDate=calendarUtcFromIso(calendarSelectedISO)||monthStart;
+  const selectedParts=calendarDateParts(selectedDate);
+  $("calendarSelectedTitle").textContent="مناسبت‌های "+calendarFormatJalali(calendarSelectedISO);
+  const selectedEvents=calendarEventsForDay(selectedParts.year,selectedParts.month,selectedParts.day);
+  $("calendarSelectedEvents").innerHTML=selectedEvents.length?selectedEvents.map(x=>calendarRenderEvent(x,true)).join(""):'<div class="calendar-empty-day">برای این روز هنوز مناسبتی ثبت نشده است.</div>';
+  calendarRenderUpcoming(todayParts,todayIso);
+}
+function calendarShiftMonth(delta){
+  const total=calendarView.year*12+(calendarView.month-1)+delta;
+  calendarView={year:Math.floor(total/12),month:(total%12+12)%12+1};
+  calendarSelectedISO=calendarJalaliToIso(calendarView.year,calendarView.month,1);
+  calendarRender();
+}
+function openCalendar(){
+  const now=calendarDateParts(calendarUtcToday());
+  calendarView={year:now.year,month:now.month};
+  calendarSelectedISO=calendarTodayIso();
+  calendarPreviousScreen=artwork.style.display!=="none"?artwork:(home.style.display!=="none"?home:artwork);
+  showScreen(calendarScreen);
+  calendarRender();
+  $("calendarStage").scrollTop=0;
+  if(window.history.state?.screen!=="calendar")window.history.pushState({screen:"calendar"},"");
+}
+function closeCalendar(){
+  if(window.history.state?.screen==="calendar")window.history.back();
+  else showScreen(calendarPreviousScreen||artwork);
+}
+function openCalendarEventForm(existingId=null){
+  const existing=existingId?calendarReadItems().find(item=>item.id===existingId):null;
+  const initialDate=existing?calendarJalaliInputValue(existing.date):calendarJalaliInputValue(calendarSelectedISO||calendarTodayIso());
+  const defaultType=existing?.type||"important";
+  const repeat=existing?existing.repeat:(defaultType==="birthday"||defaultType==="anniversary");
+  openPanel(existing?"ویرایش مناسبت":"ثبت مناسبت جدید",`
+    <p class="calendar-form-note">تاریخ را به شمسی وارد کن. تولدها و سالگردها می‌توانند هر سال تکرار شوند.</p>
+    <form id="calendarEventForm" class="feature-form">
+      <input type="hidden" name="id" value="${escapeAttr(existing?.id||"")}">
+      <label>عنوان مناسبت<input name="title" required maxlength="70" value="${escapeAttr(existing?.title||"")}" placeholder="مثلاً تولد مادر"></label>
+      <div class="calendar-form-row">
+        <label>نوع مناسبت<select name="type">
+          <option value="birthday" ${defaultType==="birthday"?"selected":""}>تولد</option>
+          <option value="anniversary" ${defaultType==="anniversary"?"selected":""}>سالگرد</option>
+          <option value="important" ${defaultType==="important"?"selected":""}>روز مهم</option>
+          <option value="appointment" ${defaultType==="appointment"?"selected":""}>یادآور یا قرار</option>
+        </select></label>
+        <label>تاریخ شمسی<input name="date" required inputmode="numeric" value="${escapeAttr(initialDate)}" placeholder="۱۴۰۵/۰۹/۳۰"></label>
+      </div>
+      <div id="calendarDateValidation" class="calendar-validation">تاریخ شمسی معتبر وارد کن؛ نمونه: ۱۴۰۵/۰۹/۳۰</div>
+      <label class="calendar-repeat-row"><input type="checkbox" name="repeat" ${repeat?"checked":""}><span>تکرار سالانه (برای تولد و سالگرد)</span></label>
+      <label>یادداشت اختیاری<textarea name="note" rows="3" placeholder="توضیحات یا یادآوری دلخواه">${escapeHtml(existing?.note||"")}</textarea></label>
+      <button class="feature-primary" type="submit">${existing?"ذخیره ویرایش":"ثبت در تقویم"}</button>
+    </form>`);
+}
+function calendarHandleFormSubmit(event){
+  const form=event.target;
+  if(form.id!=="calendarEventForm")return;
+  event.preventDefault();
+  const data=Object.fromEntries(new FormData(form).entries());
+  const date=calendarParseJalaliDate(data.date);
+  if(!date){$("calendarDateValidation").style.display="block";form.elements.date.focus();return}
+  const items=calendarReadItems();
+  const record={
+    id:data.id||"event-"+Date.now().toString(36),
+    title:String(data.title||"").trim(),
+    type:calendarTypeNames[data.type]?data.type:"important",
+    date,
+    note:String(data.note||"").trim(),
+    repeat:form.elements.repeat.checked&&(data.type==="birthday"||data.type==="anniversary"),
+    updatedAt:new Date().toISOString()
+  };
+  if(!record.title)return;
+  const index=items.findIndex(item=>item.id===record.id);
+  if(index>=0)items[index]=record;else items.unshift({...record,createdAt:new Date().toISOString()});
+  write(STORE.reminders,items);
+  closePanel();
+  calendarRender();
+}
+function calendarDeleteEvent(id){
+  const items=calendarReadItems();
+  const event=items.find(item=>item.id===id);
+  if(!event)return;
+  if(!window.confirm("این مناسبت از تقویم حذف شود؟"))return;
+  write(STORE.reminders,items.filter(item=>item.id!==id));
+  calendarRender();
+}
+calendarScreen.addEventListener("click",event=>{
+  const dateButton=event.target.closest("[data-calendar-date]");
+  if(dateButton){const iso=dateButton.dataset.calendarDate;if(calendarUtcFromIso(iso)){calendarSelectedISO=iso;const p=calendarDateParts(calendarUtcFromIso(iso));calendarView={year:p.year,month:p.month};calendarRender()}return}
+  if(event.target.closest("[data-calendar-prev]")){calendarShiftMonth(-1);return}
+  if(event.target.closest("[data-calendar-next]")){calendarShiftMonth(1);return}
+  if(event.target.closest("[data-calendar-today]")){const today=calendarDateParts(calendarUtcToday());calendarView={year:today.year,month:today.month};calendarSelectedISO=calendarTodayIso();calendarRender();return}
+  if(event.target.closest("[data-calendar-back]")){closeCalendar();return}
+  if(event.target.closest("[data-calendar-add]")){openCalendarEventForm();return}
+  const edit=event.target.closest("[data-calendar-edit]");
+  if(edit){openCalendarEventForm(edit.dataset.calendarEdit);return}
+  const remove=event.target.closest("[data-calendar-delete]");
+  if(remove){calendarDeleteEvent(remove.dataset.calendarDelete);return}
+});
+$("featureBody").addEventListener("submit",calendarHandleFormSubmit);
+function remindersPanel(){openCalendar()}
+
 
 function accountPanel(tab="profile"){const p=read(STORE.profile,{}),req=read(STORE.requests,[]),fav=read(STORE.favorites,[]);if(tab==="requests"){openPanel("رزروها و درخواست‌های من",req.length?`<div class="feature-list">${req.map(r=>`<div class="feature-row"><strong>${escapeHtml(r.service)}</strong><span>${escapeHtml(r.category)} · ${escapeHtml(r.date||"بدون تاریخ")}</span><div class="feature-muted">کد ${escapeHtml(r.id)} · ${escapeHtml(r.status)}</div></div>`).join("")}</div>`:`<div class="feature-empty">هنوز رزرو یا درخواستی ثبت نکرده‌ای.</div>`);return}if(tab==="favorites"){openPanel("علاقه‌مندی‌ها",fav.length?`<div class="feature-list">${fav.map(n=>`<div class="feature-row"><strong>${escapeHtml(n)}</strong><button class="feature-secondary" type="button" data-remove-favorite="${escapeAttr(n)}">حذف از علاقه‌مندی‌ها</button></div>`).join("")}</div>`:`<div class="feature-empty">هنوز موردی ذخیره نکرده‌ای.</div>`);return}openPanel("حساب من",`<p>یک حساب شخصی برای استفاده از امکانات هماهنگ. اطلاعات این بخش فعلاً فقط روی همین دستگاه نگهداری می‌شود.</p><form id="profileForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" value="${escapeAttr(p.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" inputmode="tel" value="${escapeAttr(p.phone||"")}" placeholder="شماره تماس"></label><label>تاریخ تولد<input name="birthday" type="date" value="${escapeAttr(p.birthday||"")}"></label><label>تاریخ مراسم یا مناسبت مهم<input name="eventDate" type="date" value="${escapeAttr(p.eventDate||"")}"></label><label>شهر<input name="city" value="${escapeAttr(p.city||"نیشابور")}"></label><button class="feature-primary" type="submit">ذخیره اطلاعات حساب</button></form><div class="feature-grid" style="margin-top:12px"><button class="feature-choice" data-open-account="requests">درخواست‌های من<small>${req.length} درخواست ذخیره‌شده</small></button><button class="feature-choice" data-open-account="favorites">علاقه‌مندی‌ها<small>${fav.length} مورد</small></button><button class="feature-choice" data-feature-action="photo-project">پروژه عکاسی من</button><button class="feature-choice" data-feature-action="backup">پشتیبان و بازیابی</button></div>`)}
 $("featureBody").addEventListener("submit",e=>{if(e.target.id!=="profileForm")return;e.preventDefault();write(STORE.profile,Object.fromEntries(new FormData(e.target).entries()));openPanel("حساب ذخیره شد",`<div class="feature-empty">اطلاعات حساب روی همین دستگاه ذخیره شد.</div>`)});
@@ -1392,6 +1651,7 @@ window.hamahangHandleBack=function(){
   if(panel && !panel.hidden){closePanel();return true;}
   const partner=$("partnerScreen");
   if(partner){partner.remove();openBrowse();return true;}
+  if(calendarScreen && calendarScreen.style.display!=="none"){closeCalendar();return true;}
   if(detail && detail.style.display!=="none"){if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-page")){showMaleSalonEntry();return true;}if(detail.classList.contains("male-salon-entry-page")){closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();return true;}openBrowse();return true;}
   if(home && home.style.display!=="none"){enterHome();return true;}
   if(artwork && artwork.style.display!=="none"){openBrowse();return true;}
