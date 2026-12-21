@@ -1,8 +1,9 @@
-name: Build Hamahang Category Navigation v2 APK
+
+name: Build Hamahang On-Device Editor Test APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ on-device-editor-test ]
   workflow_dispatch:
 
 permissions:
@@ -45,14 +46,12 @@ jobs:
       - name: Accept Android SDK licenses and install platform
         shell: bash
         run: |
-          # sdkmanager may finish before `yes` does, causing yes to report
-          # a harmless Broken pipe. Keep the sdkmanager exit code authoritative.
           set +o pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
           sdkmanager_status=${PIPESTATUS[1]}
           set -o pipefail
           if [ "$sdkmanager_status" -ne 0 ]; then
-            echo "Android SDK license acceptance failed (sdkmanager exit: $sdkmanager_status)."
+            echo "Android SDK license acceptance failed."
             exit "$sdkmanager_status"
           fi
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
@@ -62,13 +61,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build integrated test Debug APK (no custom keystore required)
-        run: |
-          gradle -p android clean assembleDebug
+      - name: Build integrated test Debug APK
+        run: gradle -p android clean assembleDebug
+
+      - name: Prepare clearly named test APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Hamahang-OnDevice-Editor.apk
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Hamahang-Category-Navigation-v2-Debug-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Hamahang-OnDevice-Editor-Debug-APK
+          path: Hamahang-OnDevice-Editor.apk
           retention-days: 30
