@@ -1285,6 +1285,8 @@ function musicTunerSetStatus(message,active=false){
  if(start)start.disabled=active;
  if(stop)stop.disabled=!active;
 }
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicTunerActive)stopMusicTuner(false)});
+window.addEventListener("pagehide",()=>stopMusicTuner(false));
 function musicTunerPanel(){
  stopMusicTuner(false);
  const markup=
