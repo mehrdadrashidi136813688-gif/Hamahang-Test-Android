@@ -1267,6 +1267,202 @@ function partnerPanel(){openPanel("جذب همکار در هماهنگ",`<p>اگ
 function closePanel(){stopScanner();stopMusicTuner();featurePanelHistory.length=0;$("featurePanel").hidden=true}
 $("featureClose").addEventListener("click",backPanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
 function servicePanel(category=currentCategory){if(!category)return;const list=services[category.name]||[],saved=read(STORE.favorites,[]);const tunerShortcut=["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(category.name)?`<div class="music-tuner-entry"><div class="music-tuner-entry-icon">♩</div><div class="music-tuner-entry-copy"><strong>تیونر دیجیتال ساز</strong><small>کوک دقیق و لحظه‌ای با میکروفون گوشی</small></div><button type="button" class="music-tuner-open" data-open-tuner>باز کردن تیونر</button></div>`:"";const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>${tunerShortcut}<div class="feature-list">${cards}</div>`)}
+
+/* تیونر کروماتیک: تحلیل فرکانس روی دستگاه، بدون ضبط یا ارسال صدا */
+let musicTunerStream=null,musicTunerContext=null,musicTunerSource=null,musicTunerAnalyser=null,musicTunerBuffer=null,musicTunerFrame=null,musicTunerActive=false,musicTunerLastUpdate=0,musicTunerGeneration=0;
+const musicTunerNotes=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const musicTunerPersianNotes=["دو","دو دیز","ر","ر دیز","می","فا","فا دیز","سل","سل دیز","لا","لا دیز","سی"];
+const musicTunerStrings={
+ guitar:[{midi:40,name:"E2"},{midi:45,name:"A2"},{midi:50,name:"D3"},{midi:55,name:"G3"},{midi:59,name:"B3"},{midi:64,name:"E4"}],
+ bass:[{midi:28,name:"E1"},{midi:33,name:"A1"},{midi:38,name:"D2"},{midi:43,name:"G2"}],
+ violin:[{midi:55,name:"G3"},{midi:62,name:"D4"},{midi:69,name:"A4"},{midi:76,name:"E5"}],
+ ukulele:[{midi:67,name:"G4"},{midi:60,name:"C4"},{midi:64,name:"E4"},{midi:69,name:"A4"}]
+};
+function musicTunerSetStatus(message,active=false){
+ const el=$("musicTunerStatus");
+ if(el){el.textContent=message;el.classList.toggle("is-active",active)}
+ const start=$("musicTunerStart"),stop=$("musicTunerStop");
+ if(start)start.disabled=active;
+ if(stop)stop.disabled=!active;
+}
+function musicTunerPanel(){
+ stopMusicTuner(false);
+ const markup=
+ '<div class="music-tuner-card">'+
+ '<p class="music-tuner-intro">ساز را نزدیک میکروفون گوشی بنواز. تیونر نت را به‌صورت زنده تشخیص می‌دهد و اختلاف کوک را بر حسب سنت نشان می‌دهد.</p>'+
+ '<div class="music-tuner-status" id="musicTunerStatus" role="status" aria-live="polite">برای شروع، میکروفون را فعال کن.</div>'+
+ '<div class="music-tuner-readout"><div class="music-tuner-note" id="musicTunerNote">--</div><div class="music-tuner-note-info" id="musicTunerNoteInfo">در انتظار دریافت صدا</div><div class="music-tuner-result" id="musicTunerResult">نت هنوز تشخیص داده نشده</div></div>'+
+ '<div class="music-tuner-meter"><div class="music-tuner-meter-labels"><span>بم‌تر −۵۰</span><span>کوک دقیق</span><span>زیرتر +۵۰</span></div><div class="music-tuner-track"><div class="music-tuner-center"></div><div class="music-tuner-needle" id="musicTunerNeedle"></div></div></div>'+
+ '<div class="music-tuner-values"><div class="music-tuner-value"><small>فرکانس دریافتی</small><strong id="musicTunerFrequency">— Hz</strong></div><div class="music-tuner-value"><small>اختلاف از نت هدف</small><strong id="musicTunerCents">— سنت</strong></div></div>'+
+ '<div class="music-tuner-options">'+
+ '<label>نوع ساز<select id="musicTunerInstrument"><option value="chromatic">کروماتیک · همه سازها</option><option value="guitar">گیتار استاندارد</option><option value="bass">گیتار باس</option><option value="violin">ویولن</option><option value="ukulele">یوکللی</option></select></label>'+
+ '<label>فرکانس مرجع لا4<select id="musicTunerReference"><option value="440">۴۴۰ هرتز</option><option value="432">۴۳۲ هرتز</option><option value="442">۴۴۲ هرتز</option></select></label>'+
+ '</div>'+
+ '<div class="music-tuner-target" id="musicTunerTarget">حالت کروماتیک: نزدیک‌ترین نت به صدای ورودی نمایش داده می‌شود.</div>'+
+ '<div class="music-tuner-actions"><button type="button" class="music-tuner-start" id="musicTunerStart">فعال‌کردن میکروفون</button><button type="button" class="music-tuner-stop" id="musicTunerStop" disabled>توقف</button></div>'+
+ '<p class="music-tuner-privacy">حریم خصوصی: صدا فقط در حافظه موقت دستگاه تحلیل می‌شود؛ هیچ صدایی ضبط، ذخیره یا به سرور ارسال نمی‌شود. برای استفاده، اجازه میکروفون لازم است.</p>'+
+ '</div>';
+ openPanel("تیونر دیجیتال ساز",markup);
+ $("musicTunerStart")?.addEventListener("click",startMusicTuner);
+ $("musicTunerStop")?.addEventListener("click",()=>stopMusicTuner());
+ $("musicTunerInstrument")?.addEventListener("change",musicTunerUpdateTarget);
+ $("musicTunerReference")?.addEventListener("change",musicTunerUpdateTarget);
+ musicTunerUpdateTarget();
+}
+function musicTunerUpdateTarget(){
+ const box=$("musicTunerTarget");
+ if(!box)return;
+ const instrument=$("musicTunerInstrument")?.value||"chromatic";
+ const ref=Number($("musicTunerReference")?.value||440);
+ if(instrument==="chromatic"){box.textContent="حالت کروماتیک: نزدیک‌ترین نت به صدای ورودی نمایش داده می‌شود.";return}
+ const names={guitar:"گیتار استاندارد: E2 · A2 · D3 · G3 · B3 · E4",bass:"گیتار باس: E1 · A1 · D2 · G2",violin:"ویولن: G3 · D4 · A4 · E5",ukulele:"یوکللی: G4 · C4 · E4 · A4"};
+ box.innerHTML="<strong>"+escapeHtml(names[instrument]||"")+"</strong> · مرجع A4 = "+ref+" Hz";
+}
+function musicTunerDetectPitch(buffer,sampleRate){
+ const length=buffer.length;
+ let mean=0;
+ for(let i=0;i<length;i++)mean+=buffer[i];
+ mean/=length;
+ let square=0;
+ for(let i=0;i<length;i++){const value=buffer[i]-mean;square+=value*value}
+ const rms=Math.sqrt(square/length);
+ if(rms<0.006)return null;
+ const minLag=Math.max(2,Math.floor(sampleRate/1200));
+ const maxLag=Math.min(Math.floor(sampleRate/50),Math.floor(length/2)-1);
+ const difference=new Float32Array(maxLag+1);
+ let cumulative=0;
+ const windowLength=length-maxLag;
+ for(let lag=1;lag<=maxLag;lag++){
+   let total=0;
+   for(let i=0;i<windowLength;i+=2){
+     const delta=(buffer[i]-mean)-(buffer[i+lag]-mean);
+     total+=delta*delta;
+   }
+   cumulative+=total;
+   difference[lag]=cumulative>0?(total*lag/cumulative):1;
+ }
+ let tau=-1;
+ for(let lag=minLag;lag<maxLag;lag++){
+   if(difference[lag]<0.16){tau=lag;while(tau+1<maxLag&&difference[tau+1]<difference[tau])tau++;break}
+ }
+ if(tau<0){
+   let best=minLag;
+   for(let lag=minLag+1;lag<maxLag;lag++)if(difference[lag]<difference[best])best=lag;
+   tau=best;
+   if(difference[tau]>0.28)return null;
+ }
+ const confidence=1-difference[tau];
+ if(confidence<0.55)return null;
+ const before=difference[Math.max(1,tau-1)],center=difference[tau],after=difference[Math.min(maxLag,tau+1)];
+ const denominator=before-2*center+after;
+ const adjustment=Math.abs(denominator)>0.000001?0.5*(before-after)/denominator:0;
+ const period=tau+Math.max(-1,Math.min(1,adjustment));
+ const frequency=sampleRate/period;
+ if(!Number.isFinite(frequency)||frequency<45||frequency>1200)return null;
+ return {frequency,confidence,rms};
+}
+function musicTunerUpdatePitch(frequency){
+ const reference=Number($("musicTunerReference")?.value||440);
+ const midiValue=69+12*Math.log2(frequency/reference);
+ const nearestMidi=Math.round(midiValue);
+ const cents=(midiValue-nearestMidi)*100;
+ const noteIndex=(nearestMidi%12+12)%12;
+ const octave=Math.floor(nearestMidi/12)-1;
+ const note=musicTunerNotes[noteIndex]+octave;
+ const tuned=Math.abs(cents)<5;
+ const noteEl=$("musicTunerNote"),infoEl=$("musicTunerNoteInfo"),resultEl=$("musicTunerResult"),freqEl=$("musicTunerFrequency"),centsEl=$("musicTunerCents"),needle=$("musicTunerNeedle");
+ if(noteEl)noteEl.textContent=note;
+ if(infoEl)infoEl.textContent=musicTunerPersianNotes[noteIndex]+" · اکتاو "+octave;
+ if(resultEl){resultEl.textContent=tuned?"کوک دقیق ✓":(cents<0?"بم‌تر از کوک":"زیرتر از کوک");resultEl.style.color=tuned?"#8fe0bc":"#f2ce86"}
+ if(freqEl)freqEl.textContent=frequency.toFixed(1)+" Hz";
+ if(centsEl)centsEl.textContent=(cents>0?"+":"")+cents.toFixed(1)+" سنت";
+ if(needle)needle.style.left=(50+Math.max(-50,Math.min(50,cents)))+"%";
+ const instrument=$("musicTunerInstrument")?.value||"chromatic";
+ const target=$("musicTunerTarget");
+ if(target){
+   if(instrument==="chromatic"){target.textContent="نت هدف: "+note+" · "+musicTunerPersianNotes[noteIndex];}
+   else{
+     const refShift=12*Math.log2(reference/440);
+     const strings=musicTunerStrings[instrument]||[];
+     const nearest=strings.map(item=>({...item,cents:(midiValue-(item.midi+refShift))*100})).sort((a,b)=>Math.abs(a.cents)-Math.abs(b.cents))[0];
+     if(nearest){
+       const difference=nearest.cents;
+       target.innerHTML="نزدیک‌ترین سیم: <strong>"+nearest.name+"</strong> · "+(Math.abs(difference)<5?"کوک دقیق":(difference<0?"بم‌تر":"زیرتر"))+" ("+(difference>0?"+":"")+difference.toFixed(1)+" سنت)";
+     }
+   }
+ }
+}
+async function startMusicTuner(){
+ if(musicTunerActive)return;
+ if(!navigator.mediaDevices?.getUserMedia){
+   musicTunerSetStatus("دسترسی میکروفون در این پیش‌نمایش فراهم نیست. برنامه را از HTTPS یا APK اجرا کن.");
+   return;
+ }
+ const generation=++musicTunerGeneration;
+ musicTunerSetStatus("در حال درخواست اجازه میکروفون...");
+ try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+   if(generation!==musicTunerGeneration){stream.getTracks().forEach(track=>track.stop());return}
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass){stream.getTracks().forEach(track=>track.stop());musicTunerSetStatus("پردازش صوت در این مرورگر پشتیبانی نمی‌شود.");return}
+   musicTunerStream=stream;
+   musicTunerContext=new AudioContextClass();
+   await musicTunerContext.resume();
+   musicTunerAnalyser=musicTunerContext.createAnalyser();
+   musicTunerAnalyser.fftSize=4096;
+   musicTunerAnalyser.smoothingTimeConstant=0;
+   musicTunerSource=musicTunerContext.createMediaStreamSource(stream);
+   musicTunerSource.connect(musicTunerAnalyser);
+   musicTunerBuffer=new Float32Array(musicTunerAnalyser.fftSize);
+   musicTunerActive=true;
+   musicTunerLastUpdate=0;
+   musicTunerSetStatus("میکروفون فعال است؛ یک سیم یا نت را واضح و کشیده بنواز.",true);
+   musicTunerFrame=requestAnimationFrame(musicTunerTick);
+ }catch(error){
+   stopMusicTuner(false);
+   const message=error?.name==="NotAllowedError"?"اجازه میکروفون داده نشد. مجوز میکروفون برنامه را بررسی کن.":error?.name==="NotFoundError"?"میکروفونی روی دستگاه پیدا نشد.":"راه‌اندازی میکروفون ناموفق بود.";
+   musicTunerSetStatus(message);
+ }
+}
+function musicTunerTick(timestamp){
+ if(!musicTunerActive||!musicTunerAnalyser||!musicTunerBuffer)return;
+ if(timestamp-musicTunerLastUpdate>70){
+   musicTunerLastUpdate=timestamp;
+   musicTunerAnalyser.getFloatTimeDomainData(musicTunerBuffer);
+   const detected=musicTunerDetectPitch(musicTunerBuffer,musicTunerContext.sampleRate);
+   if(detected)musicTunerUpdatePitch(detected.frequency);
+   else{
+     const note=$("musicTunerNote"),info=$("musicTunerNoteInfo"),result=$("musicTunerResult"),freq=$("musicTunerFrequency"),cents=$("musicTunerCents"),needle=$("musicTunerNeedle");
+     if(note)note.textContent="--";
+     if(info)info.textContent="در انتظار نت واضح";
+     if(result){result.textContent="ساز را واضح‌تر و کشیده‌تر بنواز";result.style.color="#e8c77d"}
+     if(freq)freq.textContent="— Hz";
+     if(cents)cents.textContent="— سنت";
+     if(needle)needle.style.left="50%";
+   }
+ }
+ musicTunerFrame=requestAnimationFrame(musicTunerTick);
+}
+function stopMusicTuner(showStatus=true){
+ musicTunerGeneration++;
+ musicTunerActive=false;
+ if(musicTunerFrame!==null){cancelAnimationFrame(musicTunerFrame);musicTunerFrame=null}
+ try{musicTunerSource?.disconnect()}catch(error){}
+ musicTunerSource=null;
+ if(musicTunerStream){musicTunerStream.getTracks().forEach(track=>track.stop());musicTunerStream=null}
+ if(musicTunerContext){const context=musicTunerContext;musicTunerContext=null;context.close().catch(()=>{})}
+ musicTunerAnalyser=null;musicTunerBuffer=null;
+ if(showStatus&&$("musicTunerStatus"))musicTunerSetStatus("تیونر متوقف شد. برای ادامه دوباره میکروفون را فعال کن.");
+ else{
+   const start=$("musicTunerStart"),stop=$("musicTunerStop");
+   if(start)start.disabled=false;
+   if(stop)stop.disabled=true;
+ }
+}
+$("featureBody").addEventListener("click",event=>{
+ if(event.target.closest("[data-open-tuner]")){musicTunerPanel();return}
+});
+
 function toggleFavorite(name){const list=read(STORE.favorites,[]),i=list.indexOf(name);if(i>=0)list.splice(i,1);else list.push(name);write(STORE.favorites,list);return i<0}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(v){return escapeHtml(v)}
 function bookingForm(service,category=currentCategory){currentService=service;const profile=read(STORE.profile,{});openPanel("ثبت درخواست · "+service,`<p>این فرم درخواست شما را روی همین دستگاه ذخیره می‌کند؛ ثبت درخواست به‌معنی تأیید رزرو نیست و برای هماهنگی نهایی باید با ارائه‌دهنده خدمت ارتباط برقرار شود.</p><form id="bookingForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" required value="${escapeAttr(profile.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" value="${escapeAttr(profile.phone||"")}" placeholder="شماره تماس"></label><div class="feature-inline"><label>تاریخ مراسم<input name="date" type="date"></label><label>ساعت پیشنهادی<input name="time" type="time"></label></div><label>تعداد مهمانان (در صورت نیاز)<input name="guests" type="number" min="1" placeholder="مثلاً ۱۰۰"></label><label>بودجه تقریبی (اختیاری)<input name="budget" placeholder="مثلاً ۲۰ تا ۳۰ میلیون تومان"></label><label>توضیحات و خواسته‌ها<textarea name="note" placeholder="جزئیات موردنظرت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست روی دستگاه</button></form>`)}
