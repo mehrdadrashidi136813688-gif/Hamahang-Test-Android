@@ -221,6 +221,9 @@ button{cursor:pointer}
 /* صفحه معرفی مشترک آرایشگاه مردانه؛ از خانه و اسلاید ۱۳ */
 .male-salon-entry-actions{display:none;}
 .male-salon-entry-page .detail-image{inset:0 0 13% auto;width:100%;height:87%;object-fit:contain;background:#160d20;cursor:pointer;}
+.male-salon-entry-image-hit{display:none;}
+.male-salon-entry-page .male-salon-entry-image-hit{position:absolute;z-index:20;top:0;left:8%;width:84%;height:87%;border:0;padding:0;background:transparent;cursor:pointer;}
+.male-salon-entry-page .male-salon-entry-image-hit:focus-visible{outline:2px solid #ffe4a0;outline-offset:-8px;border-radius:20px;}
 .male-salon-entry-page .detail-shade{inset:0 0 13%;background:linear-gradient(180deg,#10081712 0%,transparent 72%,#10081733 100%);pointer-events:none;}
 .male-salon-entry-page .detail-heading,
 .male-salon-entry-page .detail-top-controls,
@@ -772,6 +775,7 @@ button{cursor:pointer}
       </div>
       <div class="detail-hero" id="detailHero">
         <img id="detailImage" class="detail-image" alt="تصویر اختصاصی خدمات هماهنگ" hidden>
+        <button type="button" class="male-salon-entry-image-hit" data-male-entry-action="services" aria-label="ورود به خدمات آرایشگاه مردانه"></button>
         <div class="detail-shade"></div>
         <div class="detail-heading">
           <div class="detail-kicker">هماهنگ | انتخابی مطمئن در نیشابور</div>
@@ -1087,6 +1091,7 @@ function openCategory(c){
   for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","male-salon-entry-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);
   detail.classList.toggle("salon-page",c.name==="آرایشگاه زنانه");
   detail.classList.toggle("male-salon-entry-page",maleSalon);
+  if(maleSalon)detail.dataset.maleSalonView="entry";else delete detail.dataset.maleSalonView;
   detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");
   detail.classList.toggle("raqs-page",c.name==="کلاس رقص");
   detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");
