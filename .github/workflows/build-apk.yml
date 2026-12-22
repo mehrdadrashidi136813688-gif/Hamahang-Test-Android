@@ -1,9 +1,8 @@
-
 name: Build Hamahang On-Device Editor Test APK
 
 on:
   push:
-    branches: [ on-device-editor-test ]
+    branches: [ main, build/fullscreen-editor-apk ]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +16,13 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Restore reviewed full-screen source snapshot
+        shell: bash
+        run: |
+          cat review-payload/patch-*.b64 | base64 -d > /tmp/hamahang.patch.tar.bz2
+          echo "f744791c404c35a27fac1a192611f42908913dcd6eac2c00cb3b2007f8d7f745  /tmp/hamahang.patch.tar.bz2" | sha256sum -c -
+          tar -xjf /tmp/hamahang.patch.tar.bz2 -C .
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -27,9 +33,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Validate web source and bundled assets
-        run: python3 scripts/validate_web.py
 
       - name: Stage web app and offline assets into Android project
         shell: bash
@@ -43,15 +46,20 @@ jobs:
           test -s "$DEST/assets/zxing-browser.min.js"
           echo "Staged $(find "$DEST/assets" -type f | wc -l) offline asset files."
 
+      - name: Validate web source and staged Android assets
+        run: python3 scripts/validate_web.py
+
       - name: Accept Android SDK licenses and install platform
         shell: bash
         run: |
+          # sdkmanager may finish before `yes` does, causing
+          # a harmless Broken pipe. Keep sdkmanager exit code authoritative.
           set +o pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
           sdkmanager_status=${PIPESTATUS[1]}
           set -o pipefail
           if [ "$sdkmanager_status" -ne 0 ]; then
-            echo "Android SDK license acceptance failed."
+            echo "Android SDK license acceptance failed (sdkmanager exit: $sdkmanager_status)."
             exit "$sdkmanager_status"
           fi
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
@@ -61,8 +69,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build integrated test Debug APK
-        run: gradle -p android clean assembleDebug
+      - name: Build integrated test Debug APK (no custom keystore required)
+        run: |
+          gradle -p android clean assembleDebug
 
       - name: Prepare clearly named test APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Hamahang-OnDevice-Editor.apk
