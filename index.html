@@ -2111,7 +2111,7 @@ async function musicStudioPlayer(id){
  const markup='<section class="ms-player ms-flow-player" aria-label="اجرای پیوسته آهنگ">'+
   '<header class="ms-player-head ms-flow-head"><div><h2>'+escapeHtml(song.title||"اجرای آهنگ")+'</h2><small>'+escapeHtml(song.artist||"")+'</small></div><button type="button" data-music-player-close>بازگشت</button></header>'+
   '<main class="ms-flow-stage" id="msFullLyricsScroll" aria-label="متن و آکوردهای آهنگ"><div class="ms-full-lyrics-backdrop ms-flow-lyrics" id="msFullLyricsBackdrop"></div></main>'+
-  '<footer class="ms-flow-footer"><div class="ms-flow-current"><span>آکورد در حال اجرا</span><strong id="msFlowCurrentChord">—</strong><small id="msFlowStatus">با پخش آهنگ، متن از بالا به پایین حرکت می‌کند.</small></div>'+
+  '<footer class="ms-flow-footer"><div class="ms-flow-current"><span>آکورد در حال اجرا</span><strong id="msFlowCurrentChord">—</strong><small id="msFlowStatus">'+(song.lineSyncComplete?"الگوی این آهنگ ذخیره شده است؛ پخش کن تا متن خودکار هماهنگ جلو برود.":"اجرای اول: با پایان هر خط روی همان خط بزن تا الگوی آهنگ ذخیره شود.")+'</small></div>'+
   '<audio id="musicStudioAudio" class="ms-player-audio" controls preload="metadata"></audio>'+
   '<div class="ms-flow-control-row"><label>سرعت پخش آهنگ <select id="msSpeed"><option value="0.85">آهسته</option><option value="1" selected>معمولی</option><option value="1.15">کمی سریع‌تر</option></select></label><button type="button" class="ms-player-btn" data-music-flow-top>رفتن به ابتدای متن</button></div>'+
   '<p class="ms-player-hint">برای همگام‌سازی اولیه، وقتی خواندن هر خط تمام شد روی همان خط بزن؛ زمان شروع خط بعدی خودکار ذخیره می‌شود. بعد از یک بار تنظیم، پخش‌های بعدی خودکار هماهنگ‌اند.</p></footer></section>';
