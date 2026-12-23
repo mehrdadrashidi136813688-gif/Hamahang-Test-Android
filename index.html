@@ -1630,6 +1630,7 @@ function musicStudioToggleAnalysis(enabled){
  musicStudioSyncFromAudio();
 }
 function musicStudioStopPlayer(){
+ const playerLayer=$("musicStudioPlayerLayer");if(playerLayer)playerLayer.remove();
  if(musicStudioSilentTimer){clearInterval(musicStudioSilentTimer);musicStudioSilentTimer=null}
  musicStudioAnalysisEnabled=false;musicStudioDetectedChord="";
  if(musicStudioAnalysisFrame){cancelAnimationFrame(musicStudioAnalysisFrame);musicStudioAnalysisFrame=null}
@@ -1642,7 +1643,8 @@ async function musicStudioPlayer(id){
  const song=musicStudioSongs().find(x=>x.id===id);if(!song)return;
  musicStudioStopPlayer();musicStudioActiveSong=song;musicStudioPlayerLines=musicStudioParseLyrics(song.lyrics);musicStudioPlayerSections=musicStudioParseSections(song.instrumental);musicStudioCurrentLineIndex=0;musicStudioSilentIndex=0;
  const markup='<section class="ms-player" aria-label="اجرای تمام‌صفحه آهنگ"><header class="ms-player-head"><div><h2>'+escapeHtml(song.title)+'</h2><small>'+escapeHtml(song.artist||"")+' · '+escapeHtml(String(song.bpm||100))+' BPM · '+escapeHtml(song.meter||"4/4")+'</small></div><button type="button" data-music-player-close>خروج از اجرا</button></header><main class="ms-player-main"><section class="ms-lyrics-stage"><div id="msCurrentLine" class="ms-player-line">در حال آماده‌سازی…</div><div id="msNextLine" class="ms-player-line next">—</div><div class="ms-lyrics-footer"><span id="msLineCounter">۱ / ۱ خط</span><span id="msBeatCounter">آماده اجرا</span></div><div class="ms-player-control-row"><button class="ms-player-btn" type="button" data-music-player-prev>خط قبل</button><button class="ms-player-btn" type="button" data-music-player-next>خط بعد</button><span id="msInstrumentalBadge" class="ms-instrumental-badge" hidden>بخش بی‌کلام</span></div></section><aside class="ms-chord-panel"><div id="msChordName" class="ms-chord-name">—</div><div id="msChordDiagram"></div><div id="msChordCaption" class="ms-chord-caption">شکل آکورد روی گیتار</div><div id="msAnalysisStatus" class="ms-analysis-status">آکوردهای ثبت‌شده طبق زمان موسیقی نمایش داده می‌شوند.</div></aside></main><footer class="ms-player-controls"><audio id="musicStudioAudio" class="ms-player-audio" controls preload="metadata"></audio><div id="msNoAudio" class="ms-player-no-audio" hidden>برای پخش همراه آهنگ، در ویرایشگر یک فایل صوتی اضافه کن؛ نمایش آکوردها و تمرین بی‌صدا بدون فایل هم کار می‌کند.</div><div class="ms-player-control-row"><label>سرعت پخش <strong id="msSpeedLabel">۱٫۰۰×</strong><input id="msSpeed" type="range" min="0.5" max="1.5" step="0.05" value="1"></label><label><input id="msListenAnalysis" type="checkbox"> شنود کمکی آکورد در بخش بی‌کلام</label><button class="ms-player-btn" type="button" data-music-player-silent>تمرین بی‌صدا</button></div><p class="ms-player-hint">نمایش دو خط به‌صورت خودکار با زمان‌های ثبت‌شده پیش می‌رود. سرعت پخش قابل تغییر است؛ حفظ زیر و بمی صدا تا حد پشتیبانی مرورگر فعال می‌شود. تشخیص شنیداری فقط از میان آکوردهای ثبت‌شده پیشنهاد می‌دهد و جای تأیید گوش نوازنده را نمی‌گیرد.</p></footer></section>';
- openPanel("اجرای آهنگ",markup);
+ openPanel("اجرای آهنگ",'<p>نمایش اجرای تمام‌صفحه فعال است.</p>');
+ const playerHost=document.createElement("div");playerHost.innerHTML=markup;const playerRoot=playerHost.firstElementChild;if(playerRoot){playerRoot.id="musicStudioPlayerLayer";document.body.appendChild(playerRoot);}
  musicStudioUpdateLines(0);
  const audio=$("musicStudioAudio"),noAudio=$("msNoAudio");
  if(audio){
@@ -1701,8 +1703,8 @@ function musicStudioHandleChange(event){
  }
  if(event.target.id==="msListenAnalysis")musicStudioToggleAnalysis(event.target.checked);
 }
-$("featureBody").addEventListener("click",musicStudioHandleClick);
-$("featureBody").addEventListener("change",musicStudioHandleChange);
+document.addEventListener("click",musicStudioHandleClick);
+document.addEventListener("change",musicStudioHandleChange);
 $("featureBody").addEventListener("submit",event=>{if(event.target.id==="musicSongForm"){event.preventDefault();musicStudioSaveSong(event.target)}});
 
 
