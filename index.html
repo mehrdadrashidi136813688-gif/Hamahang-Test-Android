@@ -1354,7 +1354,7 @@ $("featureBody").addEventListener("click",event=>{
 /* دفتر اجرای موسیقی؛ متن و فایل صوتی روی همین دستگاه نگهداری می‌شوند */
 const MUSIC_STUDIO_KEY=STORE.musicSongs;
 let musicStudioCurrentId="",musicStudioPendingAudioName="",musicStudioDbPromise=null,musicStudioEditorAudioUrl="";
-let musicStudioActiveSong=null,musicStudioPlayerLines=[],musicStudioPlayerSections=[],musicStudioCurrentLineIndex=0,musicStudioCurrentChord="",musicStudioSilentTimer=null,musicStudioSilentIndex=0,musicStudioAudioUrl="",musicStudioAudioContext=null,musicStudioAudioSource=null,musicStudioAnalyser=null,musicStudioAnalyserData=null,musicStudioAnalysisFrame=null,musicStudioAnalysisEnabled=false,musicStudioDetectedChord="";
+let musicStudioActiveSong=null,musicStudioPlayerLines=[],musicStudioPlayerSections=[],musicStudioCurrentLineIndex=0,musicStudioCurrentChord="",musicStudioSilentTimer=null,musicStudioSilentIndex=0,musicStudioAudioUrl="",musicStudioAudioContext=null,musicStudioAudioSource=null,musicStudioAnalyser=null,musicStudioAnalyserData=null,musicStudioAnalysisFrame=null,musicStudioAnalysisEnabled=false,musicStudioDetectedChord="",musicStudioLastAnalysisTime=0;
 const musicStudioChordShapes={
  C:[-1,3,2,0,1,0],Cm:[-1,3,5,5,4,3],C7:[-1,3,2,3,1,0],
  D:[-1,-1,0,2,3,2],Dm:[-1,-1,0,2,3,1],D7:[-1,-1,0,2,1,2],
@@ -1575,7 +1575,7 @@ async function musicStudioStartAnalysis(){
    musicStudioAnalyser.connect(musicStudioAudioContext.destination);
   }
   await musicStudioAudioContext.resume();
-  musicStudioAnalysisEnabled=true;musicStudioDetectedChord="";
+  musicStudioAnalysisEnabled=true;musicStudioDetectedChord="";musicStudioLastAnalysisTime=0;
   if(status)status.textContent="شنود روشن شد؛ در بخش‌های بی‌کلام، آکوردهای ثبت‌شده با طیف صدا مقایسه می‌شوند.";
   if(!musicStudioAnalysisFrame)musicStudioAnalysisFrame=requestAnimationFrame(musicStudioAnalysisTick);
  }catch(error){if(status)status.textContent=error?.message||"راه‌اندازی تحلیل صوت ناموفق بود."}
@@ -1604,11 +1604,12 @@ function musicStudioDetectRegisteredChord(){
  const margin=ranked.length>1?ranked[0].score-ranked[1].score:ranked[0].score;
  return {...ranked[0],margin};
 }
-function musicStudioAnalysisTick(){
+function musicStudioAnalysisTick(timestamp){
  musicStudioAnalysisFrame=null;
  if(!musicStudioAnalysisEnabled||!musicStudioAnalyser)return;
  const audio=$("musicStudioAudio"),time=audio?.currentTime||0,section=musicStudioFindSection(time);
- if(section){
+ if(section&&timestamp-musicStudioLastAnalysisTime>=160){
+  musicStudioLastAnalysisTime=timestamp;
   const found=musicStudioDetectRegisteredChord();
   if(found&&found.margin>.004){
    musicStudioDetectedChord=found.chord;
