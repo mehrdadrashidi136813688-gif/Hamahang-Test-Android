@@ -1786,12 +1786,13 @@ function musicStudioSyncFromAudio(){
   const introEnd=Number(musicStudioActiveSong?.introEndSeconds)||0;
   const chordLead=Math.max(0,Math.min(2,Number(musicStudioActiveSong?.chordLeadSeconds??0.5)));
   const effectiveTime=time+chordLead;
+  const inIntro=time>=introStart&&time<introEnd;
   const effectiveIsIntro=effectiveTime>=introStart&&effectiveTime<introEnd;
   const effectiveSection=musicStudioFindSection(effectiveTime);
   const introChordsEnabled=musicStudioActiveSong?.playIntroChords!==false;
   const timelineChord=effectiveIsIntro&&!introChordsEnabled?"":effectiveSection?musicStudioSectionChord(effectiveSection,effectiveTime):musicStudioChordAtTime(effectiveTime);
   const chord=hasAudio
-   ?(musicStudioAnalysisEnabled&&section&&musicStudioDetectedChord&&(!effectiveIsIntro||introChordsEnabled)?musicStudioDetectedChord:timelineChord)
+   ?(musicStudioAnalysisEnabled&&section&&musicStudioDetectedChord&&(!inIntro||introChordsEnabled)?musicStudioDetectedChord:timelineChord)
    :(effectiveIsIntro?(introChordsEnabled&&effectiveSection?musicStudioSectionChord(effectiveSection,effectiveTime):""):(musicStudioLineChord(musicStudioPlayerLines[0])||musicStudioAllChords(musicStudioActiveSong)[0]||""));
   const captionOverride=effectiveIsIntro&&!introChordsEnabled?"مقدمه بدون همراهی گیتار اجرا می‌شود.":"";
   const badge=$("msInstrumentalBadge"),badgeIsVisible=badge?!badge.hidden:false;
