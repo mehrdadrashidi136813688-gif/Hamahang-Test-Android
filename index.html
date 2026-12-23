@@ -747,23 +747,23 @@ button{cursor:pointer}
 .ms-player{position:fixed;inset:0;z-index:120;background:radial-gradient(ellipse at 50% 0%,#3a2948,#130d1c 72%);color:#fff6e2;display:flex;flex-direction:column;overflow:auto;padding:clamp(12px,2vw,26px);gap:14px}
 .ms-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff20;padding-bottom:10px}.ms-player-head h2{margin:0;color:#ffe7a5;font-size:clamp(17px,2vw,24px)}.ms-player-head small{color:#cdbbd6;font-size:10px}
 .ms-player-head button,.ms-player-btn{border:1px solid #d8b96d66;border-radius:11px;background:#ffffff0b;color:#ffe9b5;padding:9px 13px;font-size:11px}
-.ms-player-main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,.8fr);gap:16px;flex:1;min-height:260px}
+.ms-player-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;min-height:260px;align-items:stretch}
 .ms-lyrics-stage{position:relative;overflow:hidden;border:1px solid #d8b96d55;border-radius:20px;background:linear-gradient(145deg,#241632,#191121);padding:clamp(14px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0}
-.ms-full-lyrics-scroll{position:absolute;z-index:0;inset:12px 16px;overflow-y:auto;scrollbar-width:none;pointer-events:none;mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);scroll-behavior:smooth}
+.ms-full-lyrics-scroll{position:absolute;z-index:0;inset:12px 16px;overflow-y:auto;scrollbar-width:none;pointer-events:auto;mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);scroll-behavior:smooth}
 .ms-full-lyrics-scroll::-webkit-scrollbar{display:none}
-.ms-full-lyrics-backdrop{display:flex;flex-direction:column;gap:8px;padding:22px 10px 45px;opacity:.30}
-.ms-backdrop-row{padding:4px 8px;border-radius:12px;transition:background .3s,opacity .3s}
-.ms-backdrop-row .ms-player-line{min-height:45px;font-size:clamp(14px,1.8vw,23px);font-weight:700;line-height:1.7;color:#e7dce9}
+.ms-full-lyrics-backdrop{display:flex;flex-direction:column;gap:8px;padding:22px 10px 45px;opacity:.68}
+.ms-backdrop-row{padding:4px 8px;border-radius:12px;cursor:pointer;transition:background .3s,opacity .3s}.ms-backdrop-row.is-selected{background:#e0bd7240;box-shadow:inset 0 0 0 2px #e0bd72}
+.ms-backdrop-row .ms-player-line{min-height:45px;font-size:clamp(14px,1.8vw,23px);font-weight:800;line-height:1.7;color:#fff0d6}
 .ms-backdrop-row .ms-lyric-chord{font-size:.52em}
 .ms-backdrop-row.is-current{opacity:1;background:#e0bd7222;box-shadow:inset 0 0 0 1px #e0bd7240}
 .ms-active-pair{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:24px;width:100%;min-width:0;padding:14px 4px;background:radial-gradient(ellipse at center,#1d1329e8 0%,#1d1329d9 62%,#1d1329a8 100%);border-radius:16px}
 .ms-player-line{min-height:105px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;text-align:center;direction:rtl;font-size:clamp(25px,4.1vw,54px);font-weight:900;line-height:1.85;color:#fff8e9}
-.ms-player-line.next{font-size:clamp(20px,3.1vw,39px);color:#d9cce0;opacity:.88}
+.ms-player-line.next{font-size:clamp(20px,3.1vw,39px);color:#fff0c8;opacity:1}
 .ms-lyric-token{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;vertical-align:bottom;min-width:.45em;padding:0 .04em}
 .ms-lyric-chord{min-height:1.15em;font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:.43em;line-height:1.2;color:#f4cf79;font-weight:900}
 .ms-lyric-words{white-space:pre-wrap}
 .ms-lyrics-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#c9b9d1;font-size:10px}
-.ms-chord-panel{border:1px solid #d8b96d55;border-radius:20px;background:linear-gradient(145deg,#30203d,#171020);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0}
+.ms-chord-panel{border:1px solid #d8b96d55;border-radius:20px;background:linear-gradient(145deg,#30203d,#171020);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:100%}
 .ms-chord-name{color:#ffe7a5;font-size:clamp(30px,5vw,58px);font-weight:900;font-family:Arial,sans-serif;direction:ltr}
 .ms-chord-diagram{width:min(100%,190px);height:auto;max-height:225px}
 .ms-chord-caption{color:#d7cadd;font-size:11px;text-align:center}
@@ -777,7 +777,7 @@ button{cursor:pointer}
 .ms-player-hint{margin:0;color:#bfaecb;font-size:9px;line-height:1.8}
 .ms-player-no-audio{padding:8px 10px;border:1px dashed #d8b96d55;border-radius:10px;color:#e4d7e8;font-size:10px}
 .ms-instrumental-badge{display:inline-block;padding:5px 9px;border-radius:9px;background:#e0bd7222;color:#ffe8ad;font-size:10px}
-@media(max-width:760px){.ms-player-main{grid-template-columns:1fr;grid-template-rows:minmax(190px,1fr) auto}.ms-chord-panel{display:grid;grid-template-columns:auto 1fr;justify-items:center}.ms-chord-diagram{grid-row:span 3;width:125px}.ms-player-line{min-height:80px}.ms-editor-grid{grid-template-columns:1fr}.ms-editor-grid .wide{grid-column:auto}.ms-intro-time-grid{grid-template-columns:1fr}.ms-chord-toolbar{align-items:stretch}.ms-chord-toolbar>*{width:100%}.ms-intro-chord-builder{grid-template-columns:1fr}.ms-intro-chord-builder>small,.ms-intro-chord-list{grid-column:1}.ms-song-row{grid-template-columns:1fr 1fr}.ms-song-row .ms-song-title{grid-column:1/-1}}
+@media(max-width:760px){.ms-player-main{grid-template-columns:1fr;grid-template-rows:minmax(230px,1fr) minmax(230px,1fr)}.ms-chord-panel{display:flex;min-height:230px}.ms-chord-diagram{width:min(100%,165px)}.ms-player-line{min-height:80px}.ms-editor-grid{grid-template-columns:1fr}.ms-editor-grid .wide{grid-column:auto}.ms-intro-time-grid{grid-template-columns:1fr}.ms-chord-toolbar{align-items:stretch}.ms-chord-toolbar>*{width:100%}.ms-intro-chord-builder{grid-template-columns:1fr}.ms-intro-chord-builder>small,.ms-intro-chord-list{grid-column:1}.ms-song-row{grid-template-columns:1fr 1fr}.ms-song-row .ms-song-title{grid-column:1/-1}}
 @media(min-width:761px){.ms-player{min-height:100vh}.ms-player-main{min-height:0}.ms-lyrics-stage{min-height:320px}}
 
 /* کنترل‌های روشن و سریع برای ثبت آهنگ */
@@ -795,6 +795,7 @@ button{cursor:pointer}
 .ms-active-pair.is-waiting{padding:24px;background:radial-gradient(ellipse at center,#241a31ef,#1d1329d9 72%)}
 .ms-active-pair.is-waiting .ms-player-line{min-height:70px;color:#e4d7e9;font-size:clamp(18px,3vw,34px)}
 .ms-performance-cue{color:#ffe7a5;text-align:center;font-size:11px;font-weight:800;line-height:1.8}
+.ms-player-sync-tools{display:grid;gap:10px;padding:12px;border:1px solid #d8b96d55;border-radius:14px;background:#ffffff08}.ms-player-sync-tools>strong{color:#ffe7a5;font-size:13px}.ms-player-sync-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ms-player-sync-grid label{display:grid;gap:5px;color:#f1e4ce;font-size:10px;min-width:0}.ms-player-sync-grid input{width:100%;accent-color:#e0bd72}.ms-player-sync-grid output{color:#ffe7a5;font-size:12px;font-weight:900}.ms-player-sync-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ms-player-sync-actions button{border:1px solid #d8b96d88;border-radius:10px;padding:9px 11px;background:#ffffff0b;color:#ffe9b5;font-size:10px}.ms-player-sync-status{color:#e8d8ae;font-size:10px;line-height:1.8}.ms-player-sync-help{color:#cdbbd6;font-size:9px;line-height:1.8}@media(max-width:600px){.ms-player-sync-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.ms-timing-grid{grid-template-columns:1fr}.ms-chord-builder-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.ms-chord-builder-fields select{font-size:12px;padding:10px 5px}}
 </style>
 </head>
@@ -1492,8 +1493,8 @@ function musicStudioEditor(id){
 }
 function musicStudioParseLyrics(text){
  return String(text||"").split(/\r?\n/).map(raw=>raw.trim()).filter(Boolean).map(raw=>{
-  const match=raw.match(/^(\d{1,2}):([0-5]\d)\s*\|\s*(.*)$/);
-  return match?{time:Number(match[1])*60+Number(match[2]),text:match[3]}:{time:null,text:raw};
+  const match=raw.match(/^(\d{1,2}):([0-5]\d)(?:\.(\d{1,2}))?\s*\|\s*(.*)$/);
+  return match?{time:Number(match[1])*60+Number(match[2])+(Number(match[3]||0)/100),text:match[4]}:{time:null,text:raw};
  });
 }
 function musicStudioParseSections(text){
@@ -1514,6 +1515,10 @@ function musicStudioFormatSeconds(seconds){
  const value=Math.max(0,Math.floor(Number(seconds)||0));
  return String(Math.floor(value/60)).padStart(2,"0")+":"+String(value%60).padStart(2,"0");
 }
+function musicStudioFormatPreciseTimestamp(seconds){
+ const value=Math.max(0,Number(seconds)||0),whole=Math.floor(value),fraction=Math.floor((value-whole)*100+0.0001);
+ return String(Math.floor(whole/60)).padStart(2,"0")+":"+String(whole%60).padStart(2,"0")+"."+String(fraction).padStart(2,"0");
+}
 function musicStudioSaveSong(form){
  const data=Object.fromEntries(new FormData(form).entries());
  let lyrics=String(data.lyrics||"").trim();
@@ -1532,8 +1537,8 @@ function musicStudioSaveSong(form){
  const firstLineIndex=lyricRows.findIndex(line=>line.trim());
  const syncFirstLyric=data.syncFirstLyricToIntroEnd==="yes";
  if(firstLineIndex>=0){
-  const firstText=lyricRows[firstLineIndex].trim().replace(/^\d{1,2}:[0-5]\d\s*\|\s*/,"");
-  if(syncFirstLyric||!/^\d{1,2}:[0-5]\d\s*\|/.test(lyricRows[firstLineIndex].trim())){
+  const firstText=lyricRows[firstLineIndex].trim().replace(/^\d{1,2}:[0-5]\d(?:\.\d{1,2})?\s*\|\s*/,"");
+  if(syncFirstLyric||!/^\d{1,2}:[0-5]\d(?:\.\d{1,2})?\s*\|/.test(lyricRows[firstLineIndex].trim())){
    lyricRows[firstLineIndex]=musicStudioFormatSeconds(introEnd)+" | "+firstText;
    lyrics=lyricRows.join("\n");
   }
@@ -1547,7 +1552,7 @@ function musicStudioSaveSong(form){
  if(!parsed.length){alert("حداقل یک خط متن لازم است.");return}
  const list=musicStudioSongs(),index=list.findIndex(x=>x.id===musicStudioCurrentId);
  const old=index>=0?list[index]:{};
- const song={...old,id:musicStudioCurrentId,title:String(data.title||"").trim(),artist:String(data.artist||"").trim(),bpm,meter:String(data.meter||"4/4"),rhythm:String(data.rhythm||"").trim(),lyrics,instrumental,introStartSeconds:introStart,introEndSeconds:introEnd,introChords:introChords.join(" "),lyricLeadSeconds,chordLeadSeconds,playIntroChords,syncFirstLyricToIntroEnd:syncFirstLyric,audioName:musicStudioPendingAudioName||old.audioName||"",updatedAt:new Date().toISOString()};
+ const song={...old,id:musicStudioCurrentId,title:String(data.title||"").trim(),artist:String(data.artist||"").trim(),bpm,meter:String(data.meter||"4/4"),rhythm:String(data.rhythm||"").trim(),lyrics,instrumental,introStartSeconds:introStart,introEndSeconds:introEnd,introChords:introChords.join(" "),lyricLeadSeconds,chordLeadSeconds,chordSpeed:Math.max(0.5,Math.min(2,Number(old.chordSpeed??1)||1)),playIntroChords,syncFirstLyricToIntroEnd:syncFirstLyric,audioName:musicStudioPendingAudioName||old.audioName||"",updatedAt:new Date().toISOString()};
  if(index>=0)list[index]=song;else list.unshift(song);
  write(MUSIC_STUDIO_KEY,list);
  musicStudioPendingAudioName="";
@@ -1576,6 +1581,7 @@ function musicStudioChordEvents(){
   const bpm=Number(musicStudioActiveSong?.bpm)||100;
   const beats=Number((musicStudioActiveSong?.meter||"4/4").split("/")[0])||4;
   const fallbackDuration=Math.max(1,60/bpm*beats*2);
+  const chordSpeed=Math.max(0.5,Math.min(2,Number(musicStudioActiveSong?.chordSpeed??1)));
   musicStudioPlayerLines.forEach((line,index)=>{
     const raw=String(line.text||""),matches=[...raw.matchAll(pattern)];
     if(!matches.length)return;
@@ -1586,7 +1592,8 @@ function musicStudioChordEvents(){
     matches.forEach(match=>{
       const beforeLength=raw.slice(0,match.index).replace(pattern,"").length;
       const position=Math.max(0,Math.min(1,beforeLength/plainLength));
-      events.push({time:start+(end-start)*position,chord:match[1]});
+      const adjustedPosition=Math.pow(position,chordSpeed);
+      events.push({time:start+(end-start)*adjustedPosition,chord:match[1]});
     });
   });
   return events.sort((a,b)=>a.time-b.time);
@@ -1607,7 +1614,7 @@ function musicStudioAllChords(song){
  return set;
 }
 function musicStudioFretboard(chord){
- const shape=musicStudioChordShapes[chord]||musicStudioChordShapes[String(chord||"").replace(/(maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)$/,"")];
+ const shape=musicStudioChordShapes[chord];
  if(!shape)return '<div class="ms-analysis-status">شکل تصویری این آکورد هنوز به کتابخانه اضافه نشده است.</div>';
  let svg='<svg class="ms-chord-diagram" viewBox="0 0 170 190" role="img" aria-label="شکل آکورد '+escapeAttr(chord)+'"><text x="85" y="13" text-anchor="middle" fill="#e8d8ae" font-size="9">E  A  D  G  B  E</text>';
  for(let string=0;string<6;string++){
@@ -1642,7 +1649,8 @@ function musicStudioFindSection(time){
 function musicStudioSectionChord(section,time){
  if(!section||!section.chords.length)return "";
  const beats=Number((musicStudioActiveSong?.meter||"4/4").split("/")[0])||4;
- const barSeconds=60/(Number(musicStudioActiveSong?.bpm)||100)*beats;
+ const chordSpeed=Math.max(0.5,Math.min(2,Number(musicStudioActiveSong?.chordSpeed??1)));
+ const barSeconds=60/(Number(musicStudioActiveSong?.bpm)||100)*beats/chordSpeed;
  const index=Math.floor(Math.max(0,time-section.start)/barSeconds)%section.chords.length;
  return section.chords[index];
 }
@@ -1934,7 +1942,7 @@ function musicStudioToggleSilent(){
  if(musicStudioSilentTimer){clearInterval(musicStudioSilentTimer);musicStudioSilentTimer=null;const b=document.querySelector("[data-music-player-silent]");if(b)b.textContent="تمرین بی‌صدا";return}
  const song=musicStudioActiveSong;if(!song)return;
  const chords=musicStudioAllChords(song);if(!chords.length){const status=$("msAnalysisStatus");if(status)status.textContent="ابتدا چند آکورد در متن یا بخش بی‌کلام ثبت کن.";return}
- const beats=Number((song.meter||"4/4").split("/")[0])||4,barMs=(60/(Number(song.bpm)||100))*beats*1000;
+ const beats=Number((song.meter||"4/4").split("/")[0])||4,chordSpeed=Math.max(0.5,Math.min(2,Number(song.chordSpeed??1))),barMs=(60/(Number(song.bpm)||100))*beats*1000/chordSpeed;
  musicStudioSilentIndex=Math.max(0,chords.indexOf(musicStudioCurrentChord));
  const b=document.querySelector("[data-music-player-silent]");if(b)b.textContent="توقف تمرین بی‌صدا";
  const status=$("msAnalysisStatus");if(status)status.textContent="تمرین بی‌صدا روشن است؛ هر میزان آکورد بعدی نمایش داده می‌شود.";
@@ -1990,6 +1998,16 @@ function musicStudioCaptureIntroTime(which){
  const field=$(which==="start"?"musicIntroStartSeconds":"musicIntroEndSeconds");
  if(!audio||!audio.src||!Number.isFinite(audio.currentTime)){alert("ابتدا فایل موسیقی را انتخاب کن و پخش آن را شروع کن.");return}
  if(field){field.value=String(Math.round(audio.currentTime));field.dispatchEvent(new Event("input",{bubbles:true}));}
+}
+function musicStudioInsertTimestamp(){
+ const audio=$("musicStudioEditorAudio"),field=$("musicSongLyrics");
+ if(!audio||!audio.src||!field){alert("ابتدا فایل صوتی را انتخاب کن و سپس پخش آن را شروع کن.");return}
+ const caret=field.selectionStart??field.value.length,lineStart=field.value.lastIndexOf("\n",Math.max(0,caret-1))+1;
+ const found=field.value.indexOf("\n",lineStart),lineEnd=found<0?field.value.length:found;
+ const oldLine=field.value.slice(lineStart,lineEnd),cleanLine=oldLine.replace(/^\d{1,2}:[0-5]\d(?:\.\d{1,2})?\s*\|\s*/,"");
+ const prefix=musicStudioFormatPreciseTimestamp(audio.currentTime)+" | ";
+ field.value=field.value.slice(0,lineStart)+prefix+cleanLine+field.value.slice(lineEnd);
+ const nextCaret=lineStart+prefix.length+Math.max(0,caret-lineStart);field.focus();field.setSelectionRange(nextCaret,nextCaret);
 }
 function musicStudioInsertChord(){
   const field=$("musicSongLyrics"),chord=musicStudioReadChord("musicSong");
