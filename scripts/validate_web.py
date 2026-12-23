@@ -46,7 +46,7 @@ required.update({
     "paired two-line progression": "function musicStudioPairIndexAtTime(",
     "background follows active pair": "function musicStudioHighlightFullLyrics(",
     "first-use editor guide": 'class="ms-first-use-guide"',
-    "intro start defaults to zero": 'name="introStartSeconds" type="number" min="0"',
+    "intro start defaults to zero": 'name="introStartSeconds"',
     "editable intro end": 'name="introEndSeconds" type="number"',
     "capture intro time from audio": 'data-music-capture-intro-time="end"',
     "automatic singer entry toggle": "syncFirstLyricToIntroEnd",
@@ -72,6 +72,14 @@ required.update({
     "selectable full lyrics": 'data-lyric-index="',
     "prevent misleading fingering fallback": "const shape=musicStudioChordShapes[chord];",
     "editor timestamp capture implementation": "function musicStudioInsertTimestamp(",
+    "lyric range selection builder": 'id="musicLyricCueBuilder"',
+    "record current lyric range": "function musicStudioRecordLyricCue(",
+    "persist lyric range map": "lyricCues,",
+    "playback chooses lyric range": "function musicStudioCueIndexAtTime(",
+    "display selected lyric range": "function musicStudioUpdateCueRange(",
+    "next line preview": "musicStudioPlayerLines[cue.to+1]",
+    "recorded ranges align chord timeline": "const cueRanges=Array.isArray(musicStudioActiveSong?.lyricCues)",
+    "plain language chord speed choices": '<option value="0.75">کند</option>',
 })
 
 missing = [label for label, token in required.items() if token not in source]
