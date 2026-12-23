@@ -1428,7 +1428,7 @@ function musicStudioHome(replaceCurrent=false){
  musicStudioStopPlayer();musicStudioClearEditorAudio();
  const songs=musicStudioSongs();
  const rows=songs.map(song=>'<div class="feature-row ms-song-row"><div class="ms-song-title"><strong>'+escapeHtml(song.title||"آهنگ بدون عنوان")+'</strong><div class="ms-song-meta">'+escapeHtml(song.artist||"بدون نام هنرمند")+' · '+escapeHtml(String(song.bpm||100))+' BPM · '+escapeHtml(song.rhythm||"بدون الگوی ریتم")+' · '+(song.audioName?"فایل صوتی ثبت شده":"بدون فایل صوتی")+'</div></div><button class="feature-secondary" type="button" data-music-song-edit="'+escapeAttr(song.id)+'">ویرایش</button><button class="feature-primary" type="button" data-music-song-play="'+escapeAttr(song.id)+'">اجرا</button></div>').join("");
- openPanel("دفتر اجرای آهنگ و آکورد",'<div class="ms-hub"><p>ثبت آهنگ را در چهار قدم ساده انجام بده: فایل صوتی، مقدمهٔ بی‌کلام، متن ترانه و آکوردها. لازم نیست زمان‌ها یا نشانه‌های آکورد را حفظ باشی؛ فرم ثبت آهنگ راهنمایت می‌کند. در حالت اجرا، متن کامل در پس‌زمینه می‌ماند و دو خط فعال همراه آکوردها جلو می‌روند.</p><div class="ms-hub-actions"><button type="button" class="feature-primary" data-music-song-new>ثبت آهنگ جدید</button></div><div class="ms-form-help">برای هر آهنگ: ابتدا فایل را انتخاب کن؛ پایان مقدمه را با گوش دادن یا دکمهٔ ثبت زمان تعیین کن؛ سپس متن را بنویس و از فهرست، آکورد را در جای نشانگر درج کن. فایل صوتی فقط روی همین دستگاه نگهداری می‌شود و داخل پشتیبان رمزگذاری‌شده نیست؛ نسخهٔ اصلی را جداگانه نگه دار.</div><div class="feature-list">'+(rows||'<div class="feature-empty">هنوز آهنگی ثبت نشده است. اولین قطعه را اضافه کن.</div>')+'</div></div>');
+ openPanel("دفتر اجرای آهنگ و آکورد",'<div class="ms-hub"><p>برای شروع سریع: فایل آهنگ را انتخاب کن، متن را کپی کن، زمان واقعی ورود خواننده را مشخص کن و آکوردها را روی واژه‌های دلخواه بگذار. در حالت اجرا، متن و آکوردهای هر بخش کمی زودتر برای آماده‌شدن نمایش داده می‌شوند.</p><div class="ms-hub-actions"><button type="button" class="feature-primary" data-music-song-new>ثبت آهنگ جدید</button></div><div class="ms-form-help">برای هر آهنگ: فایل را انتخاب کن؛ پایان مقدمه را با گوش دادن یا دکمهٔ ثبت زمان تعیین کن؛ متن را جای‌گذاری کن، یک واژه را انتخاب کن و آکورد را با انتخاب نت پایه، دیز و نوع آکورد روی همان واژه بگذار. فایل صوتی فقط روی همین دستگاه نگهداری می‌شود و داخل پشتیبان رمزگذاری‌شده نیست؛ نسخهٔ اصلی را جداگانه نگه دار.</div><div class="feature-list">'+(rows||'<div class="feature-empty">هنوز آهنگی ثبت نشده است. اولین قطعه را اضافه کن.</div>')+'</div></div>');
  if(replaceCurrent)featurePanelHistory.pop();
 }
 function musicStudioClearEditorAudio(){const audio=$("musicStudioEditorAudio");if(audio){audio.pause();audio.removeAttribute("src");audio.load()}if(musicStudioEditorAudioUrl){URL.revokeObjectURL(musicStudioEditorAudioUrl);musicStudioEditorAudioUrl="";}}
@@ -1791,7 +1791,7 @@ function musicStudioSyncFromAudio(){
   const introChordsEnabled=musicStudioActiveSong?.playIntroChords!==false;
   const timelineChord=effectiveIsIntro&&!introChordsEnabled?"":effectiveSection?musicStudioSectionChord(effectiveSection,effectiveTime):musicStudioChordAtTime(effectiveTime);
   const chord=hasAudio
-   ?(musicStudioAnalysisEnabled&&section&&musicStudioDetectedChord?musicStudioDetectedChord:timelineChord)
+   ?(musicStudioAnalysisEnabled&&section&&musicStudioDetectedChord&&(!effectiveIsIntro||introChordsEnabled)?musicStudioDetectedChord:timelineChord)
    :(effectiveIsIntro?(introChordsEnabled&&effectiveSection?musicStudioSectionChord(effectiveSection,effectiveTime):""):(musicStudioLineChord(musicStudioPlayerLines[0])||musicStudioAllChords(musicStudioActiveSong)[0]||""));
   const captionOverride=effectiveIsIntro&&!introChordsEnabled?"مقدمه بدون همراهی گیتار اجرا می‌شود.":"";
   const badge=$("msInstrumentalBadge"),badgeIsVisible=badge?!badge.hidden:false;
@@ -1951,7 +1951,7 @@ function musicStudioRenderIntroChordBuilder(){
  if(!field||!host)return;
  const chords=musicStudioIntroChordValues();
  field.value=chords.join(" ");
- if(!chords.length){host.innerHTML='<span class="ms-intro-chord-empty">هنوز آکوردی اضافه نشده است؛ از فهرست بالا اولین آکورد را انتخاب کن.</span>';return}
+ if(!chords.length){host.innerHTML='<span class="ms-intro-chord-empty">هنوز آکوردی اضافه نشده است؛ نت پایه، دیز و نوع آکورد را از انتخاب‌گرهای بالا تعیین کن و «افزودن آکورد» را بزن.</span>';return}
  host.innerHTML=chords.map((chord,index)=>{
   const up=index===0,down=index===chords.length-1;
   return '<span class="ms-intro-chord-chip"><strong>'+escapeHtml(chord)+'</strong><button type="button" data-music-intro-chord-action="move-up" data-index="'+index+'" aria-label="انتقال آکورد '+escapeAttr(chord)+' به قبل" '+(up?'disabled':'')+'>↑</button><button type="button" data-music-intro-chord-action="move-down" data-index="'+index+'" aria-label="انتقال آکورد '+escapeAttr(chord)+' به بعد" '+(down?'disabled':'')+'>↓</button><button type="button" class="ms-intro-remove" data-music-intro-chord-action="remove" data-index="'+index+'" aria-label="حذف آکورد '+escapeAttr(chord)+'">×</button></span>';
