@@ -1353,7 +1353,7 @@ $("featureBody").addEventListener("click",event=>{
 
 /* دفتر اجرای موسیقی؛ متن و فایل صوتی روی همین دستگاه نگهداری می‌شوند */
 const MUSIC_STUDIO_KEY=STORE.musicSongs;
-let musicStudioCurrentId="",musicStudioPendingAudioName="",musicStudioDbPromise=null;
+let musicStudioCurrentId="",musicStudioPendingAudioName="",musicStudioDbPromise=null,musicStudioEditorAudioUrl="";
 let musicStudioActiveSong=null,musicStudioPlayerLines=[],musicStudioPlayerSections=[],musicStudioCurrentLineIndex=0,musicStudioCurrentChord="",musicStudioSilentTimer=null,musicStudioSilentIndex=0,musicStudioAudioUrl="",musicStudioAudioContext=null,musicStudioAudioSource=null,musicStudioAnalyser=null,musicStudioAnalyserData=null,musicStudioAnalysisFrame=null,musicStudioAnalysisEnabled=false,musicStudioDetectedChord="";
 const musicStudioChordShapes={
  C:[-1,3,2,0,1,0],Cm:[-1,3,5,5,4,3],C7:[-1,3,2,3,1,0],
@@ -1399,20 +1399,23 @@ function musicStudioDeleteAudio(id){
  }));
 }
 function musicStudioHome(){
- musicStudioStopPlayer();
+ musicStudioStopPlayer();musicStudioClearEditorAudio();
  const songs=musicStudioSongs();
  const rows=songs.map(song=>'<div class="feature-row ms-song-row"><div class="ms-song-title"><strong>'+escapeHtml(song.title||"آهنگ بدون عنوان")+'</strong><div class="ms-song-meta">'+escapeHtml(song.artist||"بدون نام هنرمند")+' · '+escapeHtml(String(song.bpm||100))+' BPM · '+(song.audioName?"فایل صوتی ثبت شده":"بدون فایل صوتی")+'</div></div><button class="feature-secondary" type="button" data-music-song-edit="'+escapeAttr(song.id)+'">ویرایش</button><button class="feature-primary" type="button" data-music-song-play="'+escapeAttr(song.id)+'">اجرا</button></div>').join("");
  openPanel("دفتر اجرای آهنگ و آکورد",'<div class="ms-hub"><p>متن، آکوردها و زمان‌بندی آهنگ را یک‌بار ثبت کن؛ در حالت اجرا، دو خط بزرگ و شکل آکورد روی صفحه می‌ماند و با زمان موسیقی جلو می‌رود. داده‌ها روی همین دستگاه ذخیره می‌شوند.</p><div class="ms-hub-actions"><button type="button" class="feature-primary" data-music-song-new>ثبت آهنگ جدید</button></div><div class="ms-form-help">راهنمای نوشتن: ابتدای هر خط زمان را به شکل <code>00:12 | [G]متن ترانه [D]ادامه متن</code> وارد کن. در بخش بی‌کلام، زمان و توالی آکوردها را مثل <code>00:42-01:10 | Am Dm G C</code> بنویس. هر آکوردِ بخش بی‌کلام به‌اندازهٔ یک میزان نمایش داده می‌شود.</div><div class="feature-list">'+(rows||'<div class="feature-empty">هنوز آهنگی ثبت نشده است. اولین قطعه را اضافه کن.</div>')+'</div></div>');
 }
+function musicStudioClearEditorAudio(){const audio=$("musicStudioEditorAudio");if(audio){audio.pause();audio.removeAttribute("src");audio.load()}if(musicStudioEditorAudioUrl){URL.revokeObjectURL(musicStudioEditorAudioUrl);musicStudioEditorAudioUrl="";}}
+async function musicStudioAttachEditorAudio(id){const audio=$("musicStudioEditorAudio");if(!audio)return;try{const blob=await musicStudioLoadAudio(id);if(blob&&$("musicStudioEditorAudio")===audio){musicStudioEditorAudioUrl=URL.createObjectURL(blob);audio.src=musicStudioEditorAudioUrl;audio.load();}}catch(error){const status=$("musicStudioAudioStatus");if(status)status.textContent=error?.message||"پیش‌شنوی فایل در دسترس نیست.";}}
 function musicStudioEditor(id){
- musicStudioStopPlayer();
+ musicStudioStopPlayer();musicStudioClearEditorAudio();
  const existing=musicStudioSongs().find(x=>x.id===id)||null;
  musicStudioCurrentId=existing?.id||musicStudioId();
  musicStudioPendingAudioName=existing?.audioName||"";
  const song=existing||{title:"",artist:"",bpm:100,meter:"4/4",lyrics:"00:00 | [G]نمونهٔ متن ترانه [D]با آکورد\n00:08 | [Em]خط دوم ترانه [C]ادامه",instrumental:"00:32-00:48 | G D Em C",audioName:""};
  const audioStatus=song.audioName?("فایل ثبت‌شده: "+song.audioName):"هنوز فایلی انتخاب نشده است.";
- const markup='<div class="ms-hub"><p>آکورد را دقیقاً قبل از واژه‌ای که باید نواخته شود، داخل کروشه بگذار. برای هم‌زمانی خودکار، زمان شروع هر خط را هم ثبت کن.</p><form id="musicSongForm" class="feature-form"><div class="ms-editor-grid"><label>عنوان آهنگ<input name="title" required maxlength="100" value="'+escapeAttr(song.title)+'" placeholder="نام قطعه"></label><label>خواننده / هنرمند<input name="artist" value="'+escapeAttr(song.artist)+'" placeholder="نام هنرمند"></label><label>سرعت پایه (BPM)<input name="bpm" type="number" min="40" max="240" value="'+escapeAttr(song.bpm)+'" required></label><label>میزان‌نما<select name="meter"><option value="4/4" '+(song.meter==="4/4"?"selected":"")+'>۴/۴</option><option value="3/4" '+(song.meter==="3/4"?"selected":"")+'>۳/۴</option><option value="2/4" '+(song.meter==="2/4"?"selected":"")+'>۲/۴</option><option value="6/8" '+(song.meter==="6/8"?"selected":"")+'>۶/۸</option></select></label><label class="wide">متن خطی همراه آکوردها<textarea name="lyrics" id="musicSongLyrics" required spellcheck="false">'+escapeHtml(song.lyrics)+'</textarea></label><label class="wide">بخش‌های بی‌کلام و توالی آکوردها<textarea name="instrumental" rows="4" spellcheck="false">'+escapeHtml(song.instrumental||"")+'</textarea></label><label class="wide">افزودن فایل موسیقی از لپ‌تاپ / گوشی<input type="file" id="musicStudioAudioFile" accept="audio/*"><small id="musicStudioAudioStatus" class="ms-song-meta">'+escapeHtml(audioStatus)+'</small></label></div><div class="ms-form-help">نمونهٔ خط: <code>00:12 | [G]امشب [D]دوباره</code><br>نمونهٔ بی‌کلام: <code>00:42-01:10 | Am Dm G C</code><br>زمان‌ها بر حسب دقیقه:ثانیه‌اند. متن و آکوردهای داخل کروشه در صفحهٔ اجرا بالای واژهٔ مربوط نمایش داده می‌شوند.</div><div class="ms-editor-actions"><button type="submit" class="feature-primary">ذخیره آهنگ</button><button type="button" class="feature-secondary" data-music-studio-home>بازگشت به دفتر آهنگ</button></div></form>'+(existing?'<button type="button" class="feature-primary" data-music-song-play="'+escapeAttr(existing.id)+'">نمایش اجرای تمام‌صفحه</button>':"")+'</div>';
+ const markup='<div class="ms-hub"><p>آکورد را دقیقاً قبل از واژه‌ای که باید نواخته شود، داخل کروشه بگذار. برای هم‌زمانی خودکار، زمان شروع هر خط را هم ثبت کن.</p><form id="musicSongForm" class="feature-form"><div class="ms-editor-grid"><label>عنوان آهنگ<input name="title" required maxlength="100" value="'+escapeAttr(song.title)+'" placeholder="نام قطعه"></label><label>خواننده / هنرمند<input name="artist" value="'+escapeAttr(song.artist)+'" placeholder="نام هنرمند"></label><label>سرعت پایه (BPM)<input name="bpm" type="number" min="40" max="240" value="'+escapeAttr(song.bpm)+'" required></label><label>میزان‌نما<select name="meter"><option value="4/4" '+(song.meter==="4/4"?"selected":"")+'>۴/۴</option><option value="3/4" '+(song.meter==="3/4"?"selected":"")+'>۳/۴</option><option value="2/4" '+(song.meter==="2/4"?"selected":"")+'>۲/۴</option><option value="6/8" '+(song.meter==="6/8"?"selected":"")+'>۶/۸</option></select></label><label class="wide">متن خطی همراه آکوردها<textarea name="lyrics" id="musicSongLyrics" required spellcheck="false">'+escapeHtml(song.lyrics)+'</textarea></label><label class="wide">بخش‌های بی‌کلام و توالی آکوردها<textarea name="instrumental" rows="4" spellcheck="false">'+escapeHtml(song.instrumental||"")+'</textarea></label><label class="wide">افزودن فایل موسیقی از لپ‌تاپ / گوشی<input type="file" id="musicStudioAudioFile" accept="audio/*"><small id="musicStudioAudioStatus" class="ms-song-meta">'+escapeHtml(audioStatus)+'</small></label><label class="wide">پیش‌شنوی و تنظیم زمان‌بندی خط‌ها<audio id="musicStudioEditorAudio" controls preload="metadata" style="width:100%;height:38px"></audio><button type="button" class="feature-secondary" data-music-insert-time>درج زمان فعلی روی خط جدید</button><small class="ms-song-meta">آهنگ را پخش کن؛ هرجا خط بعدی شروع شد، نشانگر را روی محل آن خط بگذار و زمان را درج کن.</small></label></div><div class="ms-form-help">نمونهٔ خط: <code>00:12 | [G]امشب [D]دوباره</code><br>نمونهٔ بی‌کلام: <code>00:42-01:10 | Am Dm G C</code><br>زمان‌ها بر حسب دقیقه:ثانیه‌اند. متن و آکوردهای داخل کروشه در صفحهٔ اجرا بالای واژهٔ مربوط نمایش داده می‌شوند.</div><div class="ms-editor-actions"><button type="submit" class="feature-primary">ذخیره آهنگ</button><button type="button" class="feature-secondary" data-music-studio-home>بازگشت به دفتر آهنگ</button></div></form>'+(existing?'<button type="button" class="feature-primary" data-music-song-play="'+escapeAttr(existing.id)+'">نمایش اجرای تمام‌صفحه</button>':"")+'</div>';
  openPanel(existing?"ویرایش آهنگ":"ثبت آهنگ جدید",markup);
+ musicStudioAttachEditorAudio(musicStudioCurrentId);
 }
 function musicStudioParseLyrics(text){
  return String(text||"").split(/\r?\n/).map(raw=>raw.trim()).filter(Boolean).map(raw=>{
@@ -1668,7 +1671,9 @@ function musicStudioToggleSilent(){
   const beat=$("msBeatCounter");if(beat)beat.textContent="میزان "+(musicStudioSilentIndex+1)+" از "+chords.length+" · بدون صدای تولیدی";
  },barMs);
 }
+function musicStudioInsertTimestamp(){const audio=$("musicStudioEditorAudio"),field=$("musicSongLyrics");if(!audio||!audio.src||!field){alert("ابتدا فایل موسیقی را انتخاب و ذخیره کن.");return}const seconds=Math.floor(audio.currentTime||0),stamp=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");const at=field.selectionStart??field.value.length,before=field.value.slice(0,at),after=field.value.slice(at),prefix=before.length&&!before.endsWith("\n")?"\n":"";const insert=prefix+stamp+" | ";field.value=before+insert+after;const next=before.length+insert.length;field.focus();field.setSelectionRange(next,next);}
 function musicStudioHandleClick(event){
+ if(event.target.closest("[data-music-insert-time]")){musicStudioInsertTimestamp();return}
  const open=event.target.closest("[data-open-song-studio]");if(open){musicStudioHome();return}
  const create=event.target.closest("[data-music-song-new]");if(create){musicStudioEditor("");return}
  const edit=event.target.closest("[data-music-song-edit]");if(edit){musicStudioEditor(edit.dataset.musicSongEdit);return}
@@ -1683,7 +1688,7 @@ function musicStudioHandleChange(event){
  if(event.target.id==="musicStudioAudioFile"){
   const file=event.target.files?.[0];if(!file)return;
   const status=$("musicStudioAudioStatus");if(status)status.textContent="در حال ذخیره فایل روی همین دستگاه…";
-  musicStudioStoreAudio(musicStudioCurrentId,file).then(()=>{musicStudioPendingAudioName=file.name;if(status)status.textContent="فایل ذخیره شد: "+file.name;}).catch(error=>{if(status)status.textContent=error?.message||"ذخیره فایل ممکن نشد.";});
+  musicStudioStoreAudio(musicStudioCurrentId,file).then(()=>{musicStudioPendingAudioName=file.name;const preview=$("musicStudioEditorAudio");if(preview){if(musicStudioEditorAudioUrl)URL.revokeObjectURL(musicStudioEditorAudioUrl);musicStudioEditorAudioUrl=URL.createObjectURL(file);preview.src=musicStudioEditorAudioUrl;preview.load();}if(status)status.textContent="فایل ذخیره شد: "+file.name;}).catch(error=>{if(status)status.textContent=error?.message||"ذخیره فایل ممکن نشد.";});
   return;
  }
  if(event.target.id==="msSpeed"){
