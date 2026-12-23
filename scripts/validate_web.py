@@ -45,6 +45,15 @@ required.update({
     "automatic estimated lyric timeline": "function musicStudioBuildTimeline(",
     "paired two-line progression": "function musicStudioPairIndexAtTime(",
     "background follows active pair": "function musicStudioHighlightFullLyrics(",
+    "first-use editor guide": 'class="ms-first-use-guide"',
+    "intro start defaults to zero": 'name="introStartSeconds" type="number" min="0"',
+    "editable intro end": 'name="introEndSeconds" type="number"',
+    "capture intro time from audio": 'data-music-capture-intro-time="end"',
+    "automatic singer entry toggle": "syncFirstLyricToIntroEnd",
+    "intro chord field": 'name="introChords"',
+    "chord picker": 'id="musicSongChordPicker"',
+    "insert chord at cursor": "function musicStudioInsertChord(",
+    "clear lyric writing area": 'class="ms-lyrics-input"',
 })
 
 missing = [label for label, token in required.items() if token not in source]
