@@ -27,9 +27,35 @@ required = {
     "native Android backup export": "HamahangNative.saveBackup",
     "legacy local-data migration": "window.hamahangImportLegacyStorage=function",
 }
+required.update({
+    "chromatic tuner panel": "function musicTunerPanel()",
+    "pitch detection": "function musicTunerDetectPitch(",
+    "tuner shortcut": "data-open-tuner",
+    "tuner microphone access": "navigator.mediaDevices?.getUserMedia",
+    "tuner shortcut click handler": "musicTunerPanel();return",
+})
+
 missing = [label for label, token in required.items() if token not in source]
 if missing:
     raise SystemExit("ERROR: missing required feature(s): " + ", ".join(missing))
+
+
+# The music artwork places Home and Profile at opposite ends of the transparent hit grid.
+music_nav = re.search(r'<div class="dj-bottom-nav"[^>]*>([\s\S]*?)</div>', source)
+expected_music_nav = ["profile", "categories", "favorites", "requests", "home"]
+actual_music_nav = re.findall(r'data-dj-nav="([^"]+)"', music_nav.group(1)) if music_nav else []
+if actual_music_nav != expected_music_nav:
+    raise SystemExit("ERROR: music bottom-navigation actions do not match the artwork hit areas")
+
+# The native WebView must request Android microphone permission and grant the audio-capture resource.
+manifest_path = ROOT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
+activity_path = ROOT / "android" / "app" / "src" / "main" / "java" / "com" / "hamahang" / "app" / "MainActivity.java"
+manifest_source = manifest_path.read_text(encoding="utf-8")
+activity_source = activity_path.read_text(encoding="utf-8")
+if 'android.permission.RECORD_AUDIO' not in manifest_source:
+    raise SystemExit("ERROR: Android manifest is missing microphone permission")
+if 'PermissionRequest.RESOURCE_AUDIO_CAPTURE' not in activity_source or 'Manifest.permission.RECORD_AUDIO' not in activity_source:
+    raise SystemExit("ERROR: Android WebView microphone permission bridge is missing")
 
 # Check that scripts and referenced static assets are packaged.
 script_tags = list(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I))
