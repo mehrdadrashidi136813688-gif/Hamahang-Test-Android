@@ -839,6 +839,7 @@ button{cursor:pointer}
 @media(min-width:761px){.ms-flow-player{width:min(100%,900px);margin:0 auto}.ms-flow-row .ms-player-line{font-size:38px}}
 
 </style>
+<link rel="stylesheet" href="assets/music-chords/chord-finder.css">
 </head>
 <body>
 <div id="app">
@@ -1205,19 +1206,20 @@ $("detailImage")?.addEventListener("click",()=>{if(currentCategory?.name==="خد
 function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");const categoryImage=c.name==="موسیقی، خواننده و دی‌جی"?"assets/music-wellcome.png":c.image;if(categoryImage){img.src=categoryImage;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی"||c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
 const featurePanelHistory=[];
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
-function backPanel(){stopScanner();if(typeof stopMusicTuner==="function")stopMusicTuner(false);if(typeof musicStudioStopPlayer==="function")musicStudioStopPlayer();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
+function backPanel(){stopScanner();if(typeof stopMusicTuner==="function")stopMusicTuner(false);if(typeof musicStudioStopPlayer==="function")musicStudioStopPlayer();if(typeof musicChordFinderStop==="function")musicChordFinderStop();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
 function contactPanel(){openPanel("ارتباط با هماهنگ",`<p>برای پیگیری یا ارسال پیام، اطلاعات زیر را تکمیل کن. پیام فعلاً روی همین دستگاه ذخیره می‌شود و به‌صورت اینترنتی ارسال نخواهد شد.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="پیام به هماهنگ"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>موضوع و پیام<textarea name="note" required placeholder="پیامت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره پیام</button></form>`)}
 function partnerPanel(){openPanel("جذب همکار در هماهنگ",`<p>اگر ارائه‌دهنده خدمات، صاحب کسب‌وکار یا برگزارکننده رویداد هستی، درخواست همکاری خودت را ثبت کن. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="درخواست همکاری"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>نام کسب‌وکار یا تخصص<input name="business" placeholder="نام مجموعه یا تخصص"></label><label>توضیحات<textarea name="note" placeholder="زمینه همکاری و توضیحات..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست همکاری</button></form>`)}
-function closePanel(){stopScanner();if(typeof stopMusicTuner==="function")stopMusicTuner(false);if(typeof musicStudioStopPlayer==="function")musicStudioStopPlayer();featurePanelHistory.length=0;$("featurePanel").hidden=true}
+function closePanel(){stopScanner();if(typeof stopMusicTuner==="function")stopMusicTuner(false);if(typeof musicStudioStopPlayer==="function")musicStudioStopPlayer();if(typeof musicChordFinderStop==="function")musicChordFinderStop();featurePanelHistory.length=0;$("featurePanel").hidden=true}
 $("featureClose").addEventListener("click",backPanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
 function servicePanel(category=currentCategory){
  if(!category)return;
  const list=services[category.name]||[],saved=read(STORE.favorites,[]);
  const musicCategory=["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(category.name);
+ const chordFinderShortcut=musicCategory?'<div class="music-chord-entry"><div class="music-tuner-entry-icon">♬</div><div class="music-studio-entry-copy"><strong>آکوردیاب</strong><small>کتابخانه گیتار، تشخیص زنده، تحلیل فایل آهنگ و دفترچه شخصی آکورد</small></div><button type="button" class="music-chord-open" data-open-chord-finder>ورود به آکوردیاب</button></div>':"";
  const tunerShortcut=musicCategory?'<div class="music-tuner-entry"><div class="music-tuner-entry-icon">♩</div><div class="music-tuner-entry-copy"><strong>تیونر دیجیتال ساز</strong><small>کوک دقیق و لحظه‌ای با میکروفون گوشی</small></div><button type="button" class="music-tuner-open" data-open-tuner>باز کردن تیونر</button></div>':"";
  const studioShortcut=musicCategory?'<div class="music-studio-entry"><div class="music-tuner-entry-icon">♫</div><div class="music-studio-entry-copy"><strong>ابزارهای تمرین موسیقی</strong><small>دفتر آهنگ، جای‌گذاری متن، آکوردگذاری روی واژه‌ها و اجرای همراه پخش</small></div><button type="button" class="music-studio-open" data-open-song-studio>ورود به ابزارهای تمرین</button></div>':"";
  const cards=list.map(x=>{const on=saved.includes(x);return '<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="'+escapeAttr(x)+'">'+escapeHtml(x)+'<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="'+escapeAttr(x)+'">'+(on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها")+'</button></div>'}).join("");
- openPanel(category.name,'<p>'+escapeHtml(category.desc)+'. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>'+tunerShortcut+studioShortcut+'<div class="feature-list">'+cards+'</div>');
+ openPanel(category.name,'<p>'+escapeHtml(category.desc)+'. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>'+chordFinderShortcut+tunerShortcut+studioShortcut+'<div class="feature-list">'+cards+'</div>');
 }
 
 /* تیونر کروماتیک: تحلیل فرکانس روی دستگاه، بدون ضبط یا ارسال صدا */
@@ -2442,5 +2444,7 @@ window.hamahangHandleBack=function(){
 };
 renderSlide();
 </script>
+<script src="assets/music-chords/guitar-library.js" defer></script>
+<script src="assets/music-chords/chord-finder.js" defer></script>
 </body>
 </html>
