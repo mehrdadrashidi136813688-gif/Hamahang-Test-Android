@@ -1744,100 +1744,99 @@ function musicStudioBuildTimeline(duration=0){
  const barSeconds=60/bpm*beats;
  const weights=lines.map(line=>{
   const raw=String(line.text||"");
-  const plain=raw.replace(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g,"").replace(/[♫♪🎵]/g,"").trim();
-  const words=plain.split(/\s+/).filter(Boolean).length;
-  const chords=(raw.match(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g)||[]).length;
+  const plain=raw.replace(/\\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\\]/g,"").replace(/[♫♪🎵]/g,"").trim();
+  const words=plain.split(/\\s+/).filter(Boolean).length;
+  const chords=(raw.match(/\\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\\]/g)||[]).length;
   return plain?Math.max(1,words*.85+plain.length/35):Math.max(2,chords*1.8);
  });
  const totalWeight=weights.reduce((sum,value)=>sum+value,0)||count;
  const audioDuration=Number.isFinite(Number(duration))&&Number(duration)>0?Number(duration):0;
-
  const savedLineTimes=Array.isArray(musicStudioActiveSong?.lineStartTimes)?musicStudioActiveSong.lineStartTimes:[];
- const savedAnchors=savedLineTimes.map((time,index)=>({index,time:Number(time)})).filter(item=>Number.isFinite(item.time)&&item.time>=0&&item.index<count);
- const cueRanges=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
- if(cueRanges.length){
-  const cueTimes=Array(count).fill(null);
-  const distribute=(from,to,startTime,endTime)=>{
-   if(to<from)return;
-   const total=weights.slice(from,to+1).reduce((sum,value)=>sum+value,0)||1;
-   let accumulated=0;
-   for(let i=from;i<=to;i++){cueTimes[i]=startTime+(endTime-startTime)*(accumulated/total);accumulated+=weights[i];}
-  };
-  cueRanges.forEach((cue,index)=>{
-   const from=Math.max(0,Math.min(count-1,Number(cue.from)||0));
-   const to=Math.max(from,Math.min(count-1,Number(cue.to)||from));
-   const next=cueRanges[index+1];
-   const start=Math.max(0,Number(cue.time)||0);
-   let end=next?Math.max(start,Number(next.time)||start):(audioDuration>start?audioDuration:start+Math.max(1,(to-from+1)*barSeconds*1.35));
-   if(end<=start)end=start+Math.max(1,(to-from+1)*barSeconds);
-   distribute(from,to,start,end);
-   if(to+1<count&&cueTimes[to+1]===null)cueTimes[to+1]=end;
-  });
-  const known=[];for(let i=0;i<count;i++)if(cueTimes[i]!==null)known.push(i);
-  if(known.length){
-   const fill=(from,to,startTime,endTime)=>{
-    if(to<=from)return;
-    const total=weights.slice(from+1,to+1).reduce((sum,value)=>sum+value,0)||1;
+ const savedAnchors=savedLineTimes.map((time,index)=>({index,time:Number(time)}))
+  .filter(item=>Number.isFinite(item.time)&&item.time>=0&&item.index<count)
+  .sort((a,b)=>a.index-b.index);
+ const times=Array(count).fill(null);
+ let anchors=[];
+ if(savedAnchors.length){
+  // Once the user starts tap-calibrating this song, tap times take precedence
+  // over legacy mm:ss lyric prefixes and any earlier cue-based timing.
+  const byIndex=new Map();
+  savedAnchors.forEach(anchor=>byIndex.set(anchor.index,anchor.time));
+  anchors=Array.from(byIndex,([index,time])=>({index,time:audioDuration?Math.min(time,audioDuration):time}))
+   .sort((a,b)=>a.index-b.index);
+ }else{
+  const cueRanges=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
+  if(cueRanges.length){
+   const cueTimes=Array(count).fill(null);
+   const distribute=(from,to,startTime,endTime)=>{
+    if(to<from)return;
+    const total=weights.slice(from,to+1).reduce((sum,value)=>sum+value,0)||1;
     let accumulated=0;
-    for(let i=from+1;i<=to;i++){accumulated+=weights[i];cueTimes[i]=startTime+(endTime-startTime)*(accumulated/total);}
+    for(let i=from;i<=to;i++){cueTimes[i]=startTime+(endTime-startTime)*(accumulated/total);accumulated+=weights[i];}
    };
-   const first=known[0];
-   if(first>0)fill(0,first,0,cueTimes[first]);
-   for(let i=0;i<known.length-1;i++){
-    const a=known[i],b=known[i+1];
-    if(b>a+1)fill(a,b,cueTimes[a],cueTimes[b]);
+   cueRanges.forEach((cue,index)=>{
+    const from=Math.max(0,Math.min(count-1,Number(cue.from)||0));
+    const to=Math.max(from,Math.min(count-1,Number(cue.to)||from));
+    const next=cueRanges[index+1],startTime=Math.max(0,Number(cue.time)||0);
+    let endTime=next?Math.max(startTime,Number(next.time)||startTime):(audioDuration>startTime?audioDuration:startTime+Math.max(1,(to-from+1)*barSeconds*1.35));
+    if(endTime<=startTime)endTime=startTime+Math.max(1,(to-from+1)*barSeconds);
+    distribute(from,to,startTime,endTime);
+    if(to+1<count&&cueTimes[to+1]===null)cueTimes[to+1]=endTime;
+   });
+   const known=[];for(let i=0;i<count;i++)if(cueTimes[i]!==null)known.push(i);
+   if(known.length){
+    const fill=(from,to,startTime,endTime)=>{
+     if(to<=from)return;
+     const span=weights.slice(from+1,to+1).reduce((sum,value)=>sum+value,0)||1;
+     let accumulated=0;
+     for(let i=from+1;i<=to;i++){accumulated+=weights[i];cueTimes[i]=startTime+(endTime-startTime)*(accumulated/span);}
+    };
+    const first=known[0];if(first>0)fill(0,first,0,cueTimes[first]);
+    for(let i=0;i<known.length-1;i++){const a=known[i],b=known[i+1];if(b>a+1)fill(a,b,cueTimes[a],cueTimes[b]);}
+    const last=known[known.length-1];
+    if(last<count-1){
+     const tailWeight=weights.slice(last+1).reduce((sum,value)=>sum+value,0);
+     fill(last,count-1,cueTimes[last],audioDuration>cueTimes[last]?audioDuration:cueTimes[last]+tailWeight*barSeconds*1.35);
+    }
    }
-   const last=known[known.length-1];
-   if(last<count-1){
-    const end=audioDuration>cueTimes[last]?audioDuration:cueTimes[last]+weights.slice(last+1).reduce((sum,value)=>sum+value,0)*barSeconds*1.35;
-    fill(last,count-1,cueTimes[last],end);
-   }
+   musicStudioPlayerLineTimes=cueTimes.map((value,index)=>Number.isFinite(value)?value:(index?cueTimes[index-1]||0:0));
+   return musicStudioPlayerLineTimes;
   }
-  musicStudioPlayerLineTimes=cueTimes.map((value,index)=>Number.isFinite(value)?value:(index?cueTimes[index-1]||0:0));
-  return musicStudioPlayerLineTimes;
+  lines.forEach((line,index)=>{
+   if(line.time!==null&&Number.isFinite(Number(line.time))){
+    const value=Math.max(0,Number(line.time));
+    anchors.push({index,time:audioDuration?Math.min(value,audioDuration):value});
+   }
+  });
+  anchors.sort((a,b)=>a.index-b.index);
  }
- const times=Array(count).fill(null),anchors=[];
- lines.forEach((line,index)=>{
-  if(line.time!==null&&Number.isFinite(Number(line.time))){
-   let value=Math.max(0,Number(line.time));
-   if(audioDuration)value=Math.min(value,audioDuration);
-   anchors.push({index,time:value});
-  }
- });
- savedAnchors.forEach(anchor=>anchors.push({index:anchor.index,time:audioDuration?Math.min(anchor.time,audioDuration):anchor.time}));
  if(!anchors.length){
   const totalDuration=audioDuration||Math.max(totalWeight*barSeconds*1.35,count*2.5);
   let cumulative=0;
-  for(let i=0;i<count;i++){
-   times[i]=totalDuration*cumulative/totalWeight;
-   cumulative+=weights[i];
-  }
+  for(let i=0;i<count;i++){times[i]=totalDuration*cumulative/totalWeight;cumulative+=weights[i];}
   musicStudioPlayerLineTimes=times;
   return times;
  }
+ // Enforce chronological order after sorting by line number.
  for(let i=1;i<anchors.length;i++)anchors[i].time=Math.max(anchors[i-1].time,anchors[i].time);
  const fillRange=(from,to,startTime,endTime)=>{
   times[from]=startTime;
   if(to<=from)return;
   const spanWeight=weights.slice(from+1,to+1).reduce((sum,value)=>sum+value,0)||1;
   let accumulated=0;
-  for(let i=from+1;i<=to;i++){
-   accumulated+=weights[i];
-   times[i]=startTime+(endTime-startTime)*(accumulated/spanWeight);
-  }
+  for(let i=from+1;i<=to;i++){accumulated+=weights[i];times[i]=startTime+(endTime-startTime)*(accumulated/spanWeight);}
  };
  const first=anchors[0];
  if(first.index>0)fillRange(0,first.index,0,first.time);
  else times[first.index]=first.time;
  for(let i=0;i<anchors.length-1;i++){
   const a=anchors[i],b=anchors[i+1];
-  fillRange(a.index,b.index,a.time,b.time);
+  if(b.index>a.index)fillRange(a.index,b.index,a.time,b.time);
  }
  const last=anchors[anchors.length-1];
  if(last.index<count-1){
   const remainingWeight=weights.slice(last.index+1).reduce((sum,value)=>sum+value,0);
-  const estimatedEnd=last.time+remainingWeight*barSeconds*1.35;
-  const endTime=audioDuration>last.time?audioDuration:estimatedEnd;
+  const endTime=audioDuration>last.time?audioDuration:last.time+remainingWeight*barSeconds*1.35;
   fillRange(last.index,count-1,last.time,endTime);
  }
  musicStudioPlayerLineTimes=times.map((value,index)=>Number.isFinite(value)?value:(times[index-1]||0));
