@@ -760,6 +760,7 @@ button{cursor:pointer}
 .ms-active-pair{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:24px;width:100%;min-width:0;padding:14px 4px;background:radial-gradient(ellipse at center,#1d1329e8 0%,#1d1329d9 62%,#1d1329a8 100%);border-radius:16px;pointer-events:none}
 .ms-player-line{min-height:105px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;text-align:center;direction:rtl;font-size:clamp(25px,4.1vw,54px);font-weight:900;line-height:1.85;color:#fff8e9}
 .ms-player-line.next{font-size:clamp(20px,3.1vw,39px);color:#fff0c8;opacity:1}
+.ms-player-line.ms-player-block{display:flex;flex-direction:column;gap:8px;align-items:stretch;justify-content:center}.ms-player-line.ms-player-block .ms-block-line{min-height:52px;font-size:clamp(19px,2.8vw,38px);line-height:1.55}.ms-lyric-cue-builder{user-select:none}
 .ms-lyric-token{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;vertical-align:bottom;min-width:.45em;padding:0 .04em}
 .ms-lyric-chord{min-height:1.15em;font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:.43em;line-height:1.2;color:#f4cf79;font-weight:900}
 .ms-lyric-words{white-space:pre-wrap}
@@ -1774,6 +1775,31 @@ function musicStudioPairIndexAtTime(time){
   return Math.floor(index/2)*2;
 }
 
+
+function musicStudioCueIndexAtTime(time){
+ const cues=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
+ if(!cues.length)return -1;
+ let index=-1;
+ for(let i=0;i<cues.length;i++){if(Number(cues[i].time)<=time)index=i;else break;}
+ return index;
+}
+function musicStudioUpdateCueRange(index){
+ const cues=musicStudioActiveSong?.lyricCues||[],cue=cues[index];
+ if(!cue)return;
+ musicStudioCurrentCueIndex=index;
+ musicStudioCurrentLineIndex=cue.from;
+ const pair=document.querySelector(".ms-active-pair");pair?.classList.remove("is-waiting");
+ const first=$("msCurrentLine"),second=$("msNextLine"),counter=$("msLineCounter"),status=$("msPerformanceCue");
+ if(first){
+  const block=musicStudioPlayerLines.slice(cue.from,cue.to+1).map(line=>musicStudioRenderLyricLine(line).replace('class="ms-player-line"','class="ms-player-line ms-block-line"')).join("");
+  first.classList.add("ms-player-block");first.innerHTML=block||"—";
+ }
+ const next=musicStudioPlayerLines[cue.to+1];
+ if(second)second.outerHTML=musicStudioRenderLyricLine(next).replace('class="ms-player-line"','id="msNextLine" class="ms-player-line next"');
+ if(counter)counter.textContent="بخش فعلی";
+ if(status)status.textContent="خط بعدی برای آمادگی نمایش داده شده است.";
+ musicStudioHighlightFullLyrics();
+}
 function musicStudioRenderFullLyrics(){
  const host=$("msFullLyricsBackdrop");
  if(!host)return;
@@ -1786,9 +1812,9 @@ function musicStudioHighlightFullLyrics(){
  const start=musicStudioCurrentLineIndex;
  host.querySelectorAll("[data-lyric-index]").forEach(row=>{
   const index=Number(row.dataset.lyricIndex);
-  row.classList.toggle("is-current",index===start||index===start+1);row.classList.toggle("is-selected",index===musicStudioSelectedLineIndex);
+  const cue=musicStudioActiveSong?.lyricCues?.[musicStudioCurrentCueIndex];row.classList.toggle("is-current",cue?(index>=cue.from&&index<=cue.to+1):(index===start||index===start+1));row.classList.toggle("is-selected",index===musicStudioSelectedLineIndex);
  });
- const active=host.querySelector('[data-lyric-index="'+start+'"]');
+ const cue=musicStudioActiveSong?.lyricCues?.[musicStudioCurrentCueIndex];const active=host.querySelector('[data-lyric-index="'+(cue?cue.from:start)+'"]');
  if(active){
   const target=Math.max(0,active.offsetTop-scroller.clientHeight*.38);
   scroller.scrollTop=target;
@@ -1796,16 +1822,16 @@ function musicStudioHighlightFullLyrics(){
 }
 function musicStudioUpdateLines(index){
   const maxStart=Math.floor(Math.max(0,musicStudioPlayerLines.length-1)/2)*2;
-  musicStudioCurrentLineIndex=Math.max(0,Math.min(Math.floor(Math.max(0,index)/2)*2,maxStart));musicStudioSelectedLineIndex=musicStudioCurrentLineIndex;
+  musicStudioCurrentLineIndex=Math.max(0,Math.min(Math.floor(Math.max(0,index)/2)*2,maxStart));musicStudioSelectedLineIndex=musicStudioCurrentLineIndex;musicStudioCurrentCueIndex=-1;
   const pair=document.querySelector(".ms-active-pair");pair?.classList.remove("is-waiting");
   const first=$("msCurrentLine"),second=$("msNextLine"),counter=$("msLineCounter");
-  if(first)first.outerHTML=musicStudioRenderLyricLine(musicStudioPlayerLines[musicStudioCurrentLineIndex]).replace('class="ms-player-line"','id="msCurrentLine" class="ms-player-line"');
+  if(first){first.classList.remove("ms-player-block");first.outerHTML=musicStudioRenderLyricLine(musicStudioPlayerLines[musicStudioCurrentLineIndex]).replace('class="ms-player-line"','id="msCurrentLine" class="ms-player-line"');}
   if(second)second.outerHTML=musicStudioRenderLyricLine(musicStudioPlayerLines[musicStudioCurrentLineIndex+1]).replace('class="ms-player-line"','id="msNextLine" class="ms-player-line next"');
   if(counter)counter.textContent=(musicStudioCurrentLineIndex+1)+"–"+Math.min(musicStudioCurrentLineIndex+2,musicStudioPlayerLines.length)+" / "+musicStudioPlayerLines.length+" خط";
   musicStudioHighlightFullLyrics();
 }
 function musicStudioShowWaitingLyrics(){
-  musicStudioCurrentLineIndex=-1;musicStudioSelectedLineIndex=-1;
+  musicStudioCurrentLineIndex=-1;musicStudioSelectedLineIndex=-1;musicStudioCurrentCueIndex=-1;
   const pair=document.querySelector(".ms-active-pair");pair?.classList.add("is-waiting");
   const first=$("msCurrentLine"),second=$("msNextLine"),counter=$("msLineCounter"),cue=$("msPerformanceCue");
   if(first)first.textContent="مقدمهٔ آهنگ در حال پخش است";
@@ -1866,12 +1892,16 @@ function musicStudioUpdatePerformanceCue(time){
 function musicStudioSyncFromAudio(){
   const audio=$("musicStudioAudio"),time=audio?.currentTime||0,hasAudio=!!(audio&&audio.src&&audio.style.display!=="none");
   if(musicStudioPlayerLines.length){
-   const target=hasAudio?musicStudioPairIndexAtTime(time):0;
-   if(target<0){
-    if(musicStudioCurrentLineIndex!==-1)musicStudioShowWaitingLyrics();
+   const cues=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
+   if(hasAudio&&cues.length){
+    const lead=Math.max(0,Math.min(5,Number(musicStudioActiveSong?.lyricLeadSeconds)||0));
+    const cueIndex=musicStudioCueIndexAtTime(time+lead);
+    if(cueIndex<0){if(musicStudioCurrentCueIndex!==-1)musicStudioShowWaitingLyrics();}
+    else if(cueIndex!==musicStudioCurrentCueIndex)musicStudioUpdateCueRange(cueIndex);
    }else{
-    if(target!==musicStudioCurrentLineIndex)musicStudioUpdateLines(target);
-    musicStudioUpdatePerformanceCue(time);
+    const target=hasAudio?musicStudioPairIndexAtTime(time):0;
+    if(target<0){if(musicStudioCurrentLineIndex!==-1)musicStudioShowWaitingLyrics();}
+    else{if(target!==musicStudioCurrentLineIndex)musicStudioUpdateLines(target);musicStudioUpdatePerformanceCue(time);}
    }
   }
   const section=musicStudioFindSection(time);
@@ -1998,11 +2028,11 @@ function musicStudioStopPlayer(){
  if(musicStudioAudioContext){const ctx=musicStudioAudioContext;musicStudioAudioContext=null;musicStudioAudioSource=null;musicStudioAnalyser=null;musicStudioAnalyserData=null;ctx.close().catch(()=>{})}
  if(musicStudioAudioUrl){URL.revokeObjectURL(musicStudioAudioUrl);musicStudioAudioUrl=""}
  if(playerLayer)playerLayer.remove();
- musicStudioActiveSong=null;musicStudioPlayerLines=[];musicStudioPlayerLineTimes=[];musicStudioPlayerSections=[];musicStudioCurrentLineIndex=0;musicStudioSelectedLineIndex=0;musicStudioCurrentChord="";
+ musicStudioActiveSong=null;musicStudioPlayerLines=[];musicStudioPlayerLineTimes=[];musicStudioPlayerSections=[];musicStudioCurrentLineIndex=0;musicStudioSelectedLineIndex=0;musicStudioCurrentCueIndex=-1;musicStudioCurrentChord="";
 }
 async function musicStudioPlayer(id){
  const song=musicStudioSongs().find(x=>x.id===id);if(!song)return;
- musicStudioStopPlayer();musicStudioPerformanceDirty=false;musicStudioActiveSong=song;musicStudioPlayerLines=musicStudioParseLyrics(song.lyrics);musicStudioPlayerSections=musicStudioParseSections(song.instrumental);musicStudioCurrentLineIndex=0;musicStudioSelectedLineIndex=0;musicStudioSilentIndex=0;musicStudioBuildTimeline(0);
+ musicStudioStopPlayer();musicStudioPerformanceDirty=false;musicStudioActiveSong=song;musicStudioPlayerLines=musicStudioParseLyrics(song.lyrics);musicStudioPlayerSections=musicStudioParseSections(song.instrumental);musicStudioCurrentLineIndex=0;musicStudioSelectedLineIndex=0;musicStudioCurrentCueIndex=-1;musicStudioSilentIndex=0;musicStudioBuildTimeline(0);
  const markup='<section class="ms-player" aria-label="اجرای تمام‌صفحه آهنگ"><header class="ms-player-head"><div><h2>'+escapeHtml(song.title)+'</h2><small>'+escapeHtml(song.artist||"")+' · '+escapeHtml(String(song.bpm||100))+' BPM · '+escapeHtml(song.meter||"4/4")+' · ریتم: '+escapeHtml(song.rhythm||"ثبت نشده")+'</small></div><button type="button" data-music-player-close>خروج از اجرا</button></header><main class="ms-player-main"><section class="ms-lyrics-stage"><div class="ms-full-lyrics-scroll" id="msFullLyricsScroll"><div class="ms-full-lyrics-backdrop" id="msFullLyricsBackdrop"></div></div><div class="ms-active-pair"><div id="msCurrentLine" class="ms-player-line">در حال آماده‌سازی…</div><div id="msNextLine" class="ms-player-line next">—</div></div><div class="ms-lyrics-footer"><span id="msLineCounter">۱ / ۱ خط</span><span id="msPerformanceCue" class="ms-performance-cue">آماده اجرا</span><span id="msBeatCounter">آماده اجرا</span></div><div class="ms-player-control-row"><button class="ms-player-btn" type="button" data-music-player-prev>دو خط قبل</button><button class="ms-player-btn" type="button" data-music-player-next>دو خط بعد</button><span id="msInstrumentalBadge" class="ms-instrumental-badge" hidden>بخش بی‌کلام</span></div></section><aside class="ms-chord-panel"><div id="msChordName" class="ms-chord-name">—</div><div id="msChordDiagram"></div><div id="msChordCaption" class="ms-chord-caption">شکل آکورد روی گیتار</div><div id="msAnalysisStatus" class="ms-analysis-status">آکوردهای ثبت‌شده طبق زمان موسیقی نمایش داده می‌شوند.</div></aside></main><footer class="ms-player-controls"><audio id="musicStudioAudio" class="ms-player-audio" controls preload="metadata"></audio><div id="msNoAudio" class="ms-player-no-audio" hidden>برای پخش همراه آهنگ، در ویرایشگر یک فایل صوتی اضافه کن؛ نمایش آکوردها و تمرین بی‌صدا بدون فایل هم کار می‌کند.</div><div class="ms-player-control-row"><label>سرعت پخش <strong id="msSpeedLabel">۱٫۰۰×</strong><input id="msSpeed" type="range" min="0.5" max="1.5" step="0.05" value="1"></label><label><input id="msListenAnalysis" type="checkbox"> شنود کمکی آکورد در بخش بی‌کلام</label><button class="ms-player-btn" type="button" data-music-player-silent>تمرین بی‌صدا</button></div><section class="ms-player-sync-tools"><strong>تنظیم زنده و همگام‌سازی متن با آهنگ</strong><div class="ms-player-sync-grid"><label>سرعت عبور آکوردها <output id="msChordSpeedLabel">1.00×</output><input id="msChordSpeed" type="range" min="0.5" max="2" step="0.05" value="1"></label><label>نمایش آکورد پیش از تعویض <output id="msChordLeadLabel">0.50 ثانیه</output><input id="msChordLead" type="range" min="0" max="2" step="0.05" value="0.5"></label><label>نمایش متن زودتر <output id="msLyricLeadLabel">3.0 ثانیه</output><input id="msLyricLead" type="range" min="0" max="5" step="0.1" value="3"></label></div><div class="ms-player-sync-actions"><button type="button" data-music-player-sync-line>ثبت زمان فعلی موسیقی برای متن انتخابی</button><button type="button" data-music-player-jump-line>رفتن موسیقی به زمان متن انتخابی</button><button type="button" data-music-player-save>ذخیره آهنگ و تنظیمات اجرا</button><span id="msPerformanceSaveStatus" class="ms-player-sync-status">برای انتخاب متن، یکی از خط‌های پس‌زمینه را لمس کن.</span></div><small class="ms-player-sync-help">برای تنظیم دقیق: آهنگ را به لحظهٔ شروع یک خط ببر، همان خط را در پس‌زمینه انتخاب کن، «ثبت زمان فعلی» را بزن و در پایان ذخیره کن. زمان با دقت صدم ثانیه ثبت می‌شود. سرعت عبور آکوردها فقط زمان نمایش آکوردها را تغییر می‌دهد، نه سرعت فایل صوتی را.</small></section><p class="ms-player-hint">متن کامل آهنگ در پس‌زمینه دیده می‌شود و دو خط فعال همراه آکوردها خودکار جلو می‌آیند. زمان‌های دستی دقیق‌ترین هماهنگی را می‌دهند؛ اگر زمانی ثبت نشده باشد، زمان‌بندی از مدت فایل صوتی و اندازهٔ متن تخمین زده می‌شود. سرعت پخش قابل تغییر است و حفظ زیر و بمی صدا تا حد پشتیبانی مرورگر فعال می‌شود. تشخیص شنیداری فقط از میان آکوردهای ثبت‌شده پیشنهاد می‌دهد و جای تأیید گوش نوازنده را نمی‌گیرد.</p></footer></section>';
  openPanel("اجرای آهنگ",'<p>نمایش اجرای تمام‌صفحه فعال است.</p>');
  const playerHost=document.createElement("div");playerHost.innerHTML=markup;const playerRoot=playerHost.firstElementChild;if(playerRoot){playerRoot.id="musicStudioPlayerLayer";document.body.appendChild(playerRoot);}
