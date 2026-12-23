@@ -47,6 +47,10 @@ required.update({
     "chord event timing": "function musicStudioChordEvents(",
     "audio playback speed": 'id="msSpeed"',
     "first-use editor guide": 'class="ms-first-use-guide"',
+    "automatic lyric line numbering": "function musicStudioRefreshNumberedLyrics(",
+    "one-tap line-end synchronization": "function musicStudioRecordLineEnd(",
+    "persistent line synchronization": "lineStartTimes:Array.isArray(song.lineStartTimes)",
+    "tap-to-sync lyric rows": 'aria-label="ثبت پایان خط '+
 })
 
 missing = [label for label, token in required.items() if token not in source]
