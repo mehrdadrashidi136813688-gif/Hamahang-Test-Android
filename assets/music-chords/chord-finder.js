@@ -69,7 +69,7 @@ function renderLibrary(){
  const selected=parseChordId(activeChordId),selectedQuality=getQuality(selected.quality);
  detail.innerHTML=selected.root===root.name?chordDetail(root.name,selectedQuality):chordDetail(root.name,QUALITIES[0]);
  const search=document.getElementById("musicChordSearch");
- if(search&&search.value)filterLibrary(search.value);
+ if(search&&search.value)search.value=search.value;
 }
 function filterLibrary(query){
  const raw=String(query||"").trim(),q=raw.toLowerCase();
@@ -290,7 +290,7 @@ document.addEventListener("click",function(event){
  const service=event.target.closest("[data-chord-service]");
  if(service){showChordService(service.dataset.chordService);return}
  const rootButton=event.target.closest("[data-chord-root]");
- if(rootButton){activeRoot=rootButton.dataset.chordRoot;activeChordId=activeRoot+"|major";renderLibrary();return}
+ if(rootButton){activeRoot=rootButton.dataset.chordRoot;activeChordId=activeRoot+"|major";const search=document.getElementById("musicChordSearch");if(search)search.value="";renderLibrary();return}
  const choice=event.target.closest("[data-chord-choice]");
  if(choice){activeChordId=choice.dataset.chordChoice;const p=parseChordId(activeChordId),q=getQuality(p.quality),detail=document.getElementById("musicChordDetail");if(detail)detail.innerHTML=chordDetail(p.root,q);document.querySelectorAll("[data-chord-choice]").forEach(x=>x.classList.toggle("is-selected",x.dataset.chordChoice===activeChordId));return}
  const save=event.target.closest("[data-chord-save]");
