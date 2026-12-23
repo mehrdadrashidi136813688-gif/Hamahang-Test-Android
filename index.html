@@ -1744,9 +1744,9 @@ function musicStudioBuildTimeline(duration=0){
  const barSeconds=60/bpm*beats;
  const weights=lines.map(line=>{
   const raw=String(line.text||"");
-  const plain=raw.replace(/\\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\\]/g,"").replace(/[♫♪🎵]/g,"").trim();
-  const words=plain.split(/\\s+/).filter(Boolean).length;
-  const chords=(raw.match(/\\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\\]/g)||[]).length;
+  const plain=raw.replace(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g,"").replace(/[♫♪🎵]/g,"").trim();
+  const words=plain.split(/\s+/).filter(Boolean).length;
+  const chords=(raw.match(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g)||[]).length;
   return plain?Math.max(1,words*.85+plain.length/35):Math.max(2,chords*1.8);
  });
  const totalWeight=weights.reduce((sum,value)=>sum+value,0)||count;
