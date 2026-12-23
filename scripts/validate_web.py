@@ -50,6 +50,7 @@ required.update({
     "automatic lyric line numbering": "function musicStudioRefreshNumberedLyrics(",
     "one-tap line-end synchronization": "function musicStudioRecordLineEnd(",
     "persistent line synchronization": "lineStartTimes:Array.isArray(song.lineStartTimes)",
+    "saved calibration completion": "lineSyncComplete:!!song.lineSyncComplete",
     "tap-to-sync lyric rows": 'role="button" tabindex="0"',
 })
 
