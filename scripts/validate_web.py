@@ -51,6 +51,8 @@ required.update({
     "one-tap line-end synchronization": "function musicStudioRecordLineEnd(",
     "persistent line synchronization": "lineStartTimes:Array.isArray(song.lineStartTimes)",
     "saved calibration completion": "lineSyncComplete:!!song.lineSyncComplete",
+    "saved tap times override legacy lyric times": "tap times take precedence",
+    "tap anchors sorted by text line": '.sort((a,b)=>a.index-b.index)',
     "tap-to-sync lyric rows": 'role="button" tabindex="0"',
 })
 
