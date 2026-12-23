@@ -68,9 +68,7 @@ function renderLibrary(){
  list.innerHTML=QUALITIES.map(q=>chordCard(root.name,q,activeChordId)).join("");
  const selected=parseChordId(activeChordId),selectedQuality=getQuality(selected.quality);
  detail.innerHTML=selected.root===root.name?chordDetail(root.name,selectedQuality):chordDetail(root.name,QUALITIES[0]);
- const search=document.getElementById("musicChordSearch");
- if(search&&search.value)search.value=search.value;
-}
+ }
 function filterLibrary(query){
  const raw=String(query||"").trim(),q=raw.toLowerCase();
  const match=raw.match(/^([A-G](?:#|b)?)(.*)$/i);
@@ -95,7 +93,7 @@ function filterLibrary(query){
 }
 function libraryPanel(){
  activeRoot="C";activeChordId="C|major";
- open("کتابخانه آکورد گیتار",'<div class="chord-service-page"><div class="chord-page-top"><button type="button" class="chord-back-button" data-chord-home>بازگشت به آکوردیاب</button><span>کتابخانه آفلاین گیتار</span></div><p class="chord-page-intro">نت پایه را انتخاب کن؛ شکل‌های ماژور، مینور، هفت و ترکیب‌های پرکاربرد همان نت نمایش داده می‌شوند.</p><input id="musicChordSearch" class="chord-search" type="search" placeholder="جست‌وجو: C#، Db، Am7 ..." aria-label="جست‌وجوی آکورد"><div class="chord-section-label">انتخاب نت پایه</div><div class="chord-root-grid" id="musicChordRoots"></div><div class="chord-section-label">خانواده‌های آکورد</div><div class="chord-library-grid" id="musicChordLibraryList"></div><div id="musicChordDetail"></div><div class="chord-source-note">شکل‌های این نسخه الگوهای استاندارد متحرک بر پایهٔ کوک EADGBE هستند. معادل‌های بمل نیز در جست‌وجو پشتیبانی می‌شوند.</div></div>');
+ open("کتابخانه آکورد گیتار",'<div class="chord-service-page"><div class="chord-page-top"><button type="button" class="chord-back-button" data-chord-home>بازگشت به آکوردیاب</button><span>کتابخانه آفلاین گیتار</span></div><p class="chord-page-intro">نت پایه را انتخاب کن؛ شکل‌های ماژور، مینور، هفت و ترکیب‌های پرکاربرد همان نت نمایش داده می‌شوند.</p><input id="musicChordSearch" class="chord-search" type="search" placeholder="جست‌وجو: C#، Db، Am7 ..." aria-label="جست‌وجوی آکورد"><div class="chord-section-label">انتخاب نت پایه</div><div class="chord-root-grid" id="musicChordRoots"></div><div class="chord-section-label">خانواده‌های آکورد</div><div class="chord-library-grid" id="musicChordLibraryList"></div><div id="musicChordDetail"></div><div class="chord-source-note">شکل‌های آغازین، الگوهای متحرک بر پایهٔ کوک استاندارد EADGBE هستند؛ معادل‌های بمل نیز در جست‌وجو پشتیبانی می‌شوند. منابع مرجع: <a href="https://github.com/tombatossals/chords-db" target="_blank" rel="noopener">chords-db (MIT)</a> برای ساختار داده و <a href="https://www.fender.com/articles/chords/the-sus-piciously-easy-way-to-liven-up-basic-chords" target="_blank" rel="noopener">Fender</a> برای تعریف ماژور و sus2/sus4. این بانک آغازین است و همهٔ وارونگی‌ها و حالت‌های ممکن انگشت‌گذاری را پوشش نمی‌دهد.</div></div>');
  renderLibrary();
 }
 function homePanel(){
