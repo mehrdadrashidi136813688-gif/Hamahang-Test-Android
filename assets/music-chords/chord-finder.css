@@ -1,0 +1,84 @@
+
+.chord-hub,.chord-service-page{direction:rtl;color:var(--cream,#fff9ef);display:grid;gap:14px}
+.chord-hub-hero{display:flex;align-items:center;gap:13px;padding:17px;border-radius:20px;border:1px solid #d5b66b55;background:linear-gradient(135deg,#4a345c,#261a36)}
+.chord-hub-symbol{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:16px;background:#1a1025;color:#e8c879;font-size:30px}
+.chord-hub-hero h2{margin:0 0 4px;color:#f2d89a;font-size:18px}
+.chord-hub-hero p{margin:0;color:#e4d7e8;font-size:11px;line-height:1.9}
+.chord-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chord-service-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:13px 12px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(160deg,#332343,#21162d);color:#fff9ef;text-align:right;cursor:pointer;min-height:160px}
+.chord-service-card:active{transform:scale(.985)}
+.chord-service-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#503b60;color:#f0d99c;font-size:20px}
+.chord-service-card strong{font-size:13px;color:#f1d99c}
+.chord-service-card small{font-size:10px;color:#d4c7da;line-height:1.9}
+.chord-service-action{margin-top:auto;color:#e8c879;font-size:10px;font-weight:700}
+.chord-hub-foot,.chord-caveat,.chord-source-note{font-size:10px;color:#cfc1d8;line-height:1.9;margin:0;padding:10px 12px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff08}
+.chord-page-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e8c879;font-size:11px;font-weight:700}
+.chord-back-button{border:1px solid #e0bd7270;background:#352541;color:#f3dda2;border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer}
+.chord-page-intro{font-size:11px;line-height:1.9;color:#d7cbdc;margin:0}
+.chord-search{width:100%;border:1px solid #ffffff25;border-radius:12px;padding:11px 12px;background:#ffffff0b;color:#fff;font:inherit;font-size:12px;outline:none}
+.chord-search:focus{border-color:#e0bd72;box-shadow:0 0 0 3px #e0bd7222}
+.chord-section-label{font-size:12px;font-weight:800;color:#e8c879;margin:2px 0 -7px}
+.chord-root-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.chord-root-chip{border:1px solid #ffffff24;background:#31213d;color:#fff;border-radius:10px;padding:10px 3px;font-size:12px;font-weight:800;cursor:pointer}
+.chord-root-chip.is-active{background:#e0bd72;color:#241632;border-color:#f5dc9a}
+.chord-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.chord-library-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:10px 8px;border:1px solid #ffffff1e;border-radius:11px;background:#2c1f37;color:#fff;text-align:right;cursor:pointer}
+.chord-library-card[hidden]{display:none}
+.chord-library-card.is-selected{border-color:#e0bd72;background:#4a3655;box-shadow:inset 0 0 0 1px #e0bd7255}
+.chord-card-name{font-size:15px;font-weight:900;color:#f2d99c}
+.chord-card-label{font-size:10px;color:#e8deeb}
+.chord-library-card small{font-size:9px;color:#b9a8c3}
+.chord-detail-panel{border:1px solid #d9b66d66;border-radius:16px;padding:12px;background:linear-gradient(160deg,#392847,#21162d);display:grid;gap:10px}
+.chord-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chord-detail-heading h3{margin:2px 0;color:#f5d992;font-size:24px}
+.chord-detail-heading p{margin:0;color:#d5c7dc;font-size:10px;line-height:1.8}
+.chord-detail-kicker{font-size:9px;color:#c8b3d2}
+.chord-save-button{border:1px solid #dfbe74;border-radius:999px;background:#3b2b48;color:#f3d996;padding:8px 10px;font-size:10px;white-space:nowrap;cursor:pointer}
+.chord-save-button.is-saved{background:#e0bd72;color:#241632}
+.chord-diagram-wrap{display:grid;place-items:center;min-height:184px;border-radius:12px;background:#1b1324;padding:5px}
+.chord-diagram-svg{width:min(100%,250px);height:auto;max-height:190px}
+.chord-string{stroke:#c8bfd1;stroke-width:1.25}
+.chord-fret{stroke:#9b8ba5;stroke-width:1.2}
+.chord-nut{stroke:#f3e8d1;stroke-width:4}
+.chord-string-name,.chord-diagram-meta{fill:#cdbed6;font-size:9px}
+.chord-open-mark{fill:#f1d48b;font-size:17px;font-weight:800}
+.chord-open-circle{fill:none;stroke:#e8d08f;stroke-width:1.8}
+.chord-finger-dot{fill:#e2bf72;stroke:#fff1c8;stroke-width:1}
+.chord-finger-number{fill:#241632;font-size:10px;font-weight:900}
+.chord-detail-foot{display:flex;justify-content:space-between;gap:8px;color:#bdaec9;font-size:9px}
+.chord-source-note{margin-top:0}
+.chord-live-status{border:1px solid #ffffff21;border-radius:12px;padding:11px;background:#ffffff0a;color:#e7dce9;font-size:11px;line-height:1.8}
+.chord-live-actions{display:flex;gap:8px}
+.chord-primary-button,.chord-secondary-button{flex:1;border:0;border-radius:12px;padding:12px 10px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.chord-primary-button{background:#e0bd72;color:#241632}
+.chord-secondary-button{background:#3a2a46;color:#f0d99c;border:1px solid #e0bd7255}
+.chord-primary-button:disabled,.chord-secondary-button:disabled{opacity:.42;cursor:not-allowed}
+.chord-live-result{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #d7b56b55;border-radius:14px;padding:12px;background:#2b1d37}
+.chord-live-result strong{font-size:28px;color:#f5d992}
+.chord-live-result span{font-size:10px;color:#d8cadf;line-height:1.7;text-align:left}
+.chord-file-picker{display:grid;gap:7px;padding:13px;border:1px dashed #d6b66e88;border-radius:13px;color:#f2d99a;font-size:11px}
+.chord-file-picker input{max-width:100%;color:#e8deeb;font-size:10px}
+.chord-file-audio{width:100%;height:38px}
+.chord-timeline-list,.chord-book-list{display:grid;gap:7px}
+.chord-file-event,.chord-book-row{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #ffffff20;border-radius:11px;background:#2b1e36;color:#fff}
+.chord-file-event time{font-size:10px;color:#e4ca86;direction:ltr}
+.chord-file-event strong{font-size:15px;color:#f3d99b}
+.chord-file-event small{font-size:9px;color:#cbbbd3}
+.chord-file-event button{margin-inline-start:auto;border:0;background:#493653;color:#f2dea6;border-radius:8px;padding:6px 8px;font-size:9px}
+.chord-book-row{width:100%;text-align:right;cursor:pointer}
+.chord-book-row>span:first-child{display:grid;gap:3px}
+.chord-book-row strong{color:#f2d99b;font-size:15px}
+.chord-book-row small{color:#cbbbd3;font-size:9px}
+.chord-book-open{margin-inline-start:auto;color:#ddc987;font-size:9px}
+.chord-book-remove{border:0;border-radius:8px;background:#553343;color:#ffd2c9;font-size:17px;width:28px;height:28px;cursor:pointer}
+.chord-book-library{width:100%}
+.chord-empty{padding:18px;border:1px dashed #ffffff2d;border-radius:12px;text-align:center;color:#cbbbd3;font-size:10px;line-height:1.9}
+@media(max-width:390px){.chord-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chord-service-card{min-height:173px;padding:10px}.chord-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chord-root-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.chord-detail-heading{align-items:flex-start;flex-direction:column}}
+
+.music-chord-entry{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px;border:1px solid #d6b66e66;border-radius:15px;background:linear-gradient(135deg,#493252,#25192f)}
+.music-chord-entry .music-tuner-entry-copy,.music-chord-entry .music-studio-entry-copy{flex:1;min-width:0}
+.music-chord-entry strong{display:block;color:#f1d99c;font-size:13px;margin-bottom:3px}
+.music-chord-entry small{display:block;color:#d4c6dc;font-size:10px;line-height:1.8}
+.music-chord-open{flex:0 0 auto;border:1px solid #e0bd72;border-radius:10px;background:#e0bd72;color:#241632;padding:9px 10px;font-size:10px;font-weight:800;cursor:pointer}
+.chord-book-view{display:flex;align-items:center;gap:9px;min-width:0;flex:1;border:0;background:transparent;color:inherit;text-align:right;font:inherit;cursor:pointer}
+.chord-book-view>span:first-child{display:grid;gap:3px}

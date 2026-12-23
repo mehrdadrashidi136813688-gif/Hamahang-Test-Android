@@ -694,7 +694,152 @@ button{cursor:pointer}
 
 
 
+
+
+/* تیونر کروماتیک ساز؛ پردازش صدای ورودی فقط روی دستگاه */
+.music-tuner-card{display:grid;gap:12px;padding:12px;border:1px solid #dcb96b66;border-radius:17px;background:linear-gradient(145deg,#241632,#191121);color:#fff3d4}
+.music-tuner-intro{margin:0;color:#d9c9e2;font-size:10px;line-height:1.9}
+.music-tuner-entry{display:flex;align-items:center;gap:10px;margin:12px 0;padding:12px;border:1px solid #d9b96c66;border-radius:15px;background:linear-gradient(130deg,#372442,#21152f)}
+.music-tuner-entry-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:#d7ad6220;color:#f5d28e;font-size:22px}
+.music-tuner-entry-copy{flex:1;min-width:0}
+.music-tuner-entry-copy strong{display:block;color:#ffebbe;font-size:12px}
+.music-tuner-entry-copy small{display:block;margin-top:3px;color:#cdbbd6;font-size:9px;line-height:1.6}
+.music-tuner-open{border:1px solid #e6ca82;border-radius:11px;background:linear-gradient(135deg,#795739,#493057);color:#fff0c7;padding:9px 11px;font-size:10px;font-weight:900;white-space:nowrap}
+.music-tuner-status{display:flex;align-items:center;gap:7px;padding:9px 10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff08;color:#d9c9e2;font-size:10px;line-height:1.7}
+.music-tuner-status::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#a88db9}
+.music-tuner-status.is-active::before{background:#70d7b2;box-shadow:0 0 9px #70d7b2}
+.music-tuner-readout{display:grid;justify-items:center;gap:3px;padding:10px 0 2px}
+.music-tuner-note{font-size:clamp(54px,17vw,76px);line-height:1.05;font-weight:900;letter-spacing:-3px;color:#ffedc5;text-shadow:0 4px 24px #d5ad6730}
+.music-tuner-note-info{font-size:11px;color:#d7c6df}
+.music-tuner-result{min-height:20px;font-size:12px;font-weight:900;color:#e8c77d}
+.music-tuner-meter{padding:9px 4px 2px}
+.music-tuner-meter-labels{display:flex;justify-content:space-between;color:#cbbbd5;font-size:9px;margin-bottom:9px}
+.music-tuner-track{height:34px;position:relative;border-radius:9px;border:1px solid #ffffff20;background:linear-gradient(90deg,#7f5050 0%,#a78357 28%,#4e946d 50%,#a78357 72%,#7f5050 100%);overflow:visible}
+.music-tuner-track::before{content:"";position:absolute;inset:0;border-radius:9px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#f8eaca55 calc(10% - 1px),#f8eaca55 10%)}
+.music-tuner-center{position:absolute;left:50%;top:-5px;height:44px;width:2px;transform:translateX(-50%);background:#fff4d1;box-shadow:0 0 7px #fff}
+.music-tuner-needle{position:absolute;left:50%;top:-7px;height:48px;width:4px;transform:translateX(-50%);border-radius:4px;background:#fff2cb;box-shadow:0 0 10px #ffe4a0;transition:left .08s linear}
+.music-tuner-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.music-tuner-value{padding:9px 10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff08}
+.music-tuner-value small{display:block;color:#c9b8d5;font-size:9px}
+.music-tuner-value strong{display:block;margin-top:4px;color:#ffedc5;font-size:15px;font-variant-numeric:tabular-nums}
+.music-tuner-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.music-tuner-options label{display:grid;gap:5px;color:#e5d6e8;font-size:10px}
+.music-tuner-options select{width:100%;min-width:0;border:1px solid #d8b96d66;border-radius:10px;background:#21152f;color:#fff0cc;padding:9px 7px;font:inherit}
+.music-tuner-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.music-tuner-start,.music-tuner-stop{min-height:44px;border:1px solid #e8ca80;border-radius:12px;background:linear-gradient(135deg,#725337,#50345f);color:#fff0c7;font-weight:900;font-size:11px}
+.music-tuner-stop{padding:0 16px;background:#ffffff0b;border-color:#ffffff30;color:#eadcf0}
+.music-tuner-start:disabled,.music-tuner-stop:disabled{opacity:.42;cursor:not-allowed}
+.music-tuner-target{padding:9px 10px;border:1px solid #d8b96d44;border-radius:11px;background:#d6b36d0d;color:#ddcfe5;font-size:10px;line-height:1.7}
+.music-tuner-target strong{color:#ffe8b1}
+.music-tuner-privacy{margin:0;color:#bfaecb;font-size:9px;line-height:1.9}
+@media(min-width:420px){.music-tuner-card{padding:15px}.music-tuner-note{font-size:76px}}
+
+
+/* دفتر اجرای آهنگ: نگارش، آکوردها و اجرای دوخطی */
+.music-studio-entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:12px;border:1px solid #d9b96c66;border-radius:15px;background:linear-gradient(130deg,#372442,#21152f)}
+.music-studio-entry-copy{flex:1;min-width:170px}.music-studio-entry-copy strong{display:block;color:#ffebbe;font-size:12px}.music-studio-entry-copy small{display:block;color:#cdbbd6;font-size:9px;line-height:1.7;margin-top:3px}
+.music-studio-open{border:1px solid #e6ca82;border-radius:11px;background:linear-gradient(135deg,#795739,#493057);color:#fff0c7;padding:10px 13px;font-size:10px;font-weight:900;white-space:nowrap}
+.ms-hub{display:grid;gap:12px}.ms-hub-actions{display:flex;gap:8px;flex-wrap:wrap}.ms-song-row{display:grid;grid-template-columns:1fr auto auto;gap:7px;align-items:center}.ms-song-meta{font-size:10px;color:#cdbbd6}
+.ms-form-help{padding:10px 12px;border:1px solid #d8b96d44;border-radius:12px;background:#d6b36d0d;color:#ddcfe5;font-size:10px;line-height:2}.ms-form-help code{direction:ltr;unicode-bidi:isolate;color:#ffe8b1}
+.ms-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ms-editor-grid .wide{grid-column:1/-1}.ms-editor-grid input,.ms-editor-grid select,.ms-editor-grid textarea{width:100%;border:1px solid #ffffff28;border-radius:11px;background:#ffffff0d;color:#fff;padding:11px;font:inherit}.ms-editor-grid textarea{min-height:180px;resize:vertical;line-height:2;direction:rtl}.ms-editor-grid input[type=file]{font-size:10px}
+.ms-editor-section{margin:12px 0;padding:14px;border:1px solid #d8b96d55;border-radius:16px;background:#ffffff08}.ms-editor-section h3{margin:0 0 10px;color:#ffe7a5;font-size:15px}.ms-auto-sync{display:flex;align-items:flex-start;gap:9px;padding:11px;margin:10px 0;border-radius:11px;background:#e0bd7217;color:#fff0c8;font-size:12px;line-height:1.8}.ms-auto-sync input{width:18px;height:18px;flex:0 0 auto;accent-color:#e0bd72;margin-top:1px}.ms-first-use-guide{padding:14px;border:1px solid #e0bd72;border-radius:15px;background:#e0bd7217;line-height:1.9}.ms-first-use-guide strong{color:#ffe7a5}.ms-first-use-guide p,.ms-section-intro,.ms-field-help{font-size:12px;line-height:1.9;color:#e3d6e8;margin:6px 0}.ms-wide-label{display:flex;flex-direction:column;gap:7px;color:#fff}.ms-wide-label small,.ms-intro-time-grid small{font-size:10px;color:#cdbbd6}.ms-audio-preview audio{width:100%;height:42px}.ms-intro-time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-intro-time-grid label,.ms-chord-toolbar label{display:flex;flex-direction:column;gap:7px;padding:12px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff20}.ms-intro-time-grid label span{font-size:10px;color:#e0bd72}.ms-intro-time-grid input,.ms-wide-label input,.ms-chord-toolbar select,.ms-wide-label textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #d8b96d88;background:#fff9ef;color:#291b35;font:inherit;font-size:15px}.ms-capture-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.ms-capture-actions small{font-size:10px;color:#cdbbd6;line-height:1.8}.ms-intro-chord-builder{display:grid;grid-template-columns:minmax(150px,1fr) auto;gap:10px;align-items:end;margin:12px 0;padding:13px;border:1px solid #d8b96d66;border-radius:14px;background:#ffffff08}.ms-intro-chord-builder>label{display:flex;flex-direction:column;gap:7px;color:#ffe7a5;font-size:12px}.ms-intro-chord-builder select{width:100%;padding:12px;border:1px solid #d8b96d88;border-radius:10px;background:#fff9ef;color:#291b35;font:inherit}.ms-intro-chord-builder>small{grid-column:1/-1;color:#cdbbd6;font-size:10px;line-height:1.8}.ms-intro-chord-list{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;min-height:42px;padding:8px;border:1px dashed #d8b96d66;border-radius:11px;background:#120d1a66}.ms-intro-chord-empty{color:#cdbbd6;font-size:11px;align-self:center}.ms-intro-chord-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 7px;border:1px solid #e0bd7277;border-radius:10px;background:#35233f;color:#ffe7a5;font-family:Arial,sans-serif;font-weight:800}.ms-intro-chord-chip button{min-width:25px;height:25px;border:0;border-radius:7px;background:#ffffff12;color:#fff4d8;font:inherit;cursor:pointer}.ms-intro-chord-chip .ms-intro-remove{color:#ffc1b5}.ms-chord-toolbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin:10px 0}.ms-chord-toolbar label{flex:1;min-width:170px}.ms-lyrics-input{width:100%;min-height:260px!important;padding:16px!important;border:2px solid #e0bd72!important;border-radius:14px!important;background:#fff9ef!important;color:#291b35!important;font-size:16px!important;line-height:2.1!important;direction:rtl;resize:vertical}.ms-lyrics-input::placeholder{color:#887b90;opacity:1}.ms-lyrics-example{display:flex;flex-direction:column;gap:5px;margin-top:10px;padding:12px;border:1px dashed #d8b96d88;border-radius:12px;background:#e0bd7210}.ms-lyrics-example strong{font-size:12px;color:#ffe7a5}.ms-lyrics-example code{direction:ltr;unicode-bidi:isolate;color:#ffe7a5;font-size:14px}.ms-lyrics-example small{font-size:10px;color:#d7cadd;line-height:1.8}
+.ms-lyric-cue-builder{margin-top:12px;padding:13px;border:1px solid #d8b96d88;border-radius:14px;background:#ffffff08}.ms-lyric-cue-builder>button{width:100%}.ms-lyric-cue-builder>div[hidden]{display:none}.ms-lyric-cue-builder p{font-size:11px;line-height:1.9;color:#eee0ed}.ms-lyric-cue-lines{display:grid;gap:6px;max-height:300px;overflow:auto;padding:5px}.ms-lyric-cue-line{display:block;width:100%;text-align:right;padding:10px;border:1px solid #ffffff24;border-radius:10px;background:#ffffff0b;color:#fff4df;font:inherit;font-size:12px;line-height:1.8}.ms-lyric-cue-line.is-start,.ms-lyric-cue-line.is-end,.ms-lyric-cue-line.is-in-range{border-color:#e0bd72;background:#e0bd7224}.ms-lyric-cue-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.ms-lyric-cue-ranges{display:grid;gap:7px}.ms-lyric-cue-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border-radius:9px;background:#e0bd7215;color:#ffedc4;font-size:11px}.ms-lyric-cue-item button{border:0;background:transparent;color:#ffc1b5;font-size:18px}.ms-intro-mark{display:grid;gap:7px;padding:12px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b}.ms-intro-mark strong{color:#ffe7a5;font-size:12px}.ms-intro-mark span{color:#d7cadd;font-size:10px}.ms-intro-mark button{font-size:10px}
+.ms-editor-actions{display:flex;gap:8px;flex-wrap:wrap}.ms-editor-actions>*{flex:1;min-width:130px}
+.ms-player{position:fixed;inset:0;z-index:120;background:radial-gradient(ellipse at 50% 0%,#3a2948,#130d1c 72%);color:#fff6e2;display:flex;flex-direction:column;overflow:auto;padding:clamp(12px,2vw,26px);gap:14px}
+.ms-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff20;padding-bottom:10px}.ms-player-head h2{margin:0;color:#ffe7a5;font-size:clamp(17px,2vw,24px)}.ms-player-head small{color:#cdbbd6;font-size:10px}
+.ms-player-head button,.ms-player-btn{border:1px solid #d8b96d66;border-radius:11px;background:#ffffff0b;color:#ffe9b5;padding:9px 13px;font-size:11px}
+.ms-player-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;min-height:260px;align-items:stretch}
+.ms-lyrics-stage{position:relative;overflow:hidden;border:1px solid #d8b96d55;border-radius:20px;background:linear-gradient(145deg,#241632,#191121);padding:clamp(14px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0}
+.ms-full-lyrics-scroll{position:absolute;z-index:0;inset:12px 16px;overflow-y:auto;scrollbar-width:none;pointer-events:none;mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);scroll-behavior:smooth}
+.ms-full-lyrics-scroll::-webkit-scrollbar{display:none}
+.ms-full-lyrics-backdrop{display:flex;flex-direction:column;gap:8px;padding:22px 10px 45px;opacity:.68}
+.ms-backdrop-row{padding:4px 8px;border-radius:12px;cursor:pointer;transition:background .3s,opacity .3s}.ms-backdrop-row.is-selected{background:#e0bd7240;box-shadow:inset 0 0 0 2px #e0bd72}
+.ms-backdrop-row .ms-player-line{min-height:45px;font-size:clamp(14px,1.8vw,23px);font-weight:800;line-height:1.7;color:#fff0d6}
+.ms-backdrop-row .ms-lyric-chord{font-size:.52em}
+.ms-backdrop-row.is-current{opacity:1;background:#e0bd7222;box-shadow:inset 0 0 0 1px #e0bd7240}
+.ms-active-pair{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:24px;width:100%;min-width:0;padding:14px 4px;background:radial-gradient(ellipse at center,#1d1329e8 0%,#1d1329d9 62%,#1d1329a8 100%);border-radius:16px;pointer-events:none}
+.ms-player-line{min-height:105px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;text-align:center;direction:rtl;font-size:clamp(25px,4.1vw,54px);font-weight:900;line-height:1.85;color:#fff8e9}
+.ms-player-line.next{font-size:clamp(20px,3.1vw,39px);color:#fff0c8;opacity:1}
+.ms-player-line.ms-player-block{display:flex;flex-direction:column;gap:8px;align-items:stretch;justify-content:center;max-height:100%;overflow:auto}.ms-player-line.ms-player-block .ms-block-line{min-height:52px;font-size:clamp(19px,2.8vw,38px);line-height:1.55}.ms-lyric-cue-builder{user-select:none}
+.ms-lyric-token{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;vertical-align:bottom;min-width:.45em;padding:0 .04em}
+.ms-lyric-chord{min-height:1.15em;font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:.43em;line-height:1.2;color:#f4cf79;font-weight:900}
+.ms-lyric-words{white-space:pre-wrap}
+.ms-lyrics-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#c9b9d1;font-size:10px}
+.ms-chord-panel{border:1px solid #d8b96d55;border-radius:20px;background:linear-gradient(145deg,#30203d,#171020);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:100%}
+.ms-chord-name{color:#ffe7a5;font-size:clamp(30px,5vw,58px);font-weight:900;font-family:Arial,sans-serif;direction:ltr}
+.ms-chord-diagram{width:min(100%,190px);height:auto;max-height:225px}
+.ms-chord-caption{color:#d7cadd;font-size:11px;text-align:center}
+.ms-analysis-status{min-height:34px;padding:8px 10px;border-radius:10px;background:#ffffff0b;color:#d9c9df;font-size:10px;text-align:center;line-height:1.7}
+.ms-player-controls{display:grid;gap:10px;border-top:1px solid #ffffff20;padding-top:12px}
+.ms-player-audio{width:100%;height:40px;accent-color:#e0bd72}
+.ms-player-control-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ms-player-control-row label{display:flex;align-items:center;gap:8px;color:#e6d9e8;font-size:10px}
+.ms-player-control-row input[type=range]{accent-color:#e0bd72;min-width:110px}
+.ms-player-control-row input[type=checkbox]{accent-color:#e0bd72;width:17px;height:17px}
+.ms-player-hint{margin:0;color:#bfaecb;font-size:9px;line-height:1.8}
+.ms-player-no-audio{padding:8px 10px;border:1px dashed #d8b96d55;border-radius:10px;color:#e4d7e8;font-size:10px}
+.ms-instrumental-badge{display:inline-block;padding:5px 9px;border-radius:9px;background:#e0bd7222;color:#ffe8ad;font-size:10px}
+@media(max-width:760px){.ms-player-main{grid-template-columns:1fr;grid-template-rows:minmax(230px,1fr) minmax(230px,1fr)}.ms-chord-panel{display:flex;min-height:230px}.ms-chord-diagram{width:min(100%,165px)}.ms-player-line{min-height:80px}.ms-editor-grid{grid-template-columns:1fr}.ms-editor-grid .wide{grid-column:auto}.ms-intro-time-grid{grid-template-columns:1fr}.ms-chord-toolbar{align-items:stretch}.ms-chord-toolbar>*{width:100%}.ms-intro-chord-builder{grid-template-columns:1fr}.ms-intro-chord-builder>small,.ms-intro-chord-list{grid-column:1}.ms-song-row{grid-template-columns:1fr 1fr}.ms-song-row .ms-song-title{grid-column:1/-1}}
+@media(min-width:761px){.ms-player{min-height:100vh}.ms-player-main{min-height:0}.ms-lyrics-stage{min-height:320px}}
+
+/* کنترل‌های روشن و سریع برای ثبت آهنگ */
+.ms-chord-builder-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-column:1/-1}
+.ms-chord-builder-fields label{display:flex;flex-direction:column;gap:6px;color:#ffe7a5;font-size:11px;min-width:0}
+.ms-chord-builder-fields select{width:100%;min-width:0;padding:11px 8px;border:1px solid #d8b96d88;border-radius:10px;background:#fff9ef;color:#291b35;font:inherit;font-size:14px}
+.ms-intro-chord-builder .ms-chord-builder-fields{grid-column:1/-1}
+.ms-lyrics-section .ms-chord-builder-fields{flex:1;min-width:250px}
+.ms-timing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.ms-timing-grid label{display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid #d8b96d66;border-radius:12px;background:#ffffff0b;color:#ffe7a5;font-size:11px}
+.ms-timing-grid input{width:100%;padding:11px;border:1px solid #d8b96d88;border-radius:10px;background:#fff9ef;color:#291b35;font:inherit;font-size:15px}
+.ms-timing-grid small{color:#cdbbd6;font-size:10px;line-height:1.8}
+.ms-advanced-settings{margin-top:10px;padding:11px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff06}
+.ms-advanced-settings summary{color:#ffe7a5;font-size:12px;font-weight:800;cursor:pointer}
+.ms-active-pair.is-waiting{padding:24px;background:radial-gradient(ellipse at center,#241a31ef,#1d1329d9 72%)}
+.ms-active-pair.is-waiting .ms-player-line{min-height:70px;color:#e4d7e9;font-size:clamp(18px,3vw,34px)}
+.ms-performance-cue{color:#ffe7a5;text-align:center;font-size:11px;font-weight:800;line-height:1.8}
+.ms-player-sync-tools{display:grid;gap:10px;padding:12px;border:1px solid #d8b96d55;border-radius:14px;background:#ffffff08}.ms-player-sync-tools>strong{color:#ffe7a5;font-size:13px}.ms-player-sync-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ms-player-sync-grid label{display:grid;gap:5px;color:#f1e4ce;font-size:10px;min-width:0}.ms-player-sync-grid input{width:100%;accent-color:#e0bd72}.ms-player-sync-grid output{color:#ffe7a5;font-size:12px;font-weight:900}.ms-player-sync-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ms-player-sync-actions button{border:1px solid #d8b96d88;border-radius:10px;padding:9px 11px;background:#ffffff0b;color:#ffe9b5;font-size:10px}.ms-player-sync-status{color:#e8d8ae;font-size:10px;line-height:1.8}.ms-player-sync-help{color:#cdbbd6;font-size:9px;line-height:1.8}@media(max-width:600px){.ms-player-sync-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.ms-timing-grid{grid-template-columns:1fr}.ms-chord-builder-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.ms-chord-builder-fields select{font-size:12px;padding:10px 5px}}
+
+/* اجرای یکپارچه؛ متن و آکوردها در یک مسیر عمودی */
+.ms-simple-editor .ms-editor-section h3{margin-bottom:12px}
+.ms-simple-editor .ms-flow-upload,.ms-simple-editor .ms-flow-lyrics{border-color:#d8b96d77}
+.ms-simple-editor .ms-lyrics-input{width:100%;min-height:260px;padding:14px;border:1px solid #d8b96d88;border-radius:13px;background:#fff9ef;color:#291b35;font:inherit;font-size:14px;line-height:2.1;direction:rtl;resize:vertical}
+.ms-flow-format-help{margin-top:10px;padding:12px;border:1px solid #d8b96d55;border-radius:12px;background:#e0bd7210;color:#eadfed;font-size:11px;line-height:2}
+.ms-flow-format-help strong{color:#ffe7a5}
+.ms-flow-format-help p{margin:5px 0 0}
+.ms-flow-format-help code{direction:ltr;unicode-bidi:isolate;color:#ffe7a5;font-weight:900}
+.ms-flow-player{height:100dvh;min-height:0;overflow:hidden;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.ms-flow-head{flex:0 0 auto;padding:7px 2px 10px}
+.ms-flow-head h2{font-size:clamp(16px,4vw,22px)}
+.ms-flow-stage{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#80648c transparent;border:1px solid #d8b96d66;border-radius:18px;background:linear-gradient(180deg,#21152f,#180f23);padding:10px 12px;scroll-behavior:smooth}
+.ms-flow-stage::-webkit-scrollbar{width:4px}
+.ms-flow-stage::-webkit-scrollbar-thumb{background:#80648c;border-radius:9px}
+.ms-flow-lyrics{display:flex;flex-direction:column;gap:12px;padding:25vh 4px 42vh;opacity:1}
+.ms-flow-row{position:relative;padding-inline-start:42px}.ms-flow-number{position:absolute;inset-inline-start:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#49345a;color:#f1d99b;font-size:11px;font-weight:800}.ms-numbered-lyrics{margin-top:10px;display:grid;gap:5px}.ms-numbered-title{font-size:11px;color:#e0bd72}.ms-numbered-row{display:flex;align-items:center;gap:9px;padding:6px 8px;border:1px solid #ffffff18;border-radius:9px;font-size:11px}.ms-numbered-row>span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:7px;background:#49345a;color:#f1d99b;font-weight:800}.ms-numbered-row>div{min-width:0;overflow-wrap:anywhere}.ms-flow-row{cursor:pointer;touch-action:manipulation}.ms-flow-row:focus-visible{outline:2px solid #e0bd72;outline-offset:3px}display:block;min-height:68px;padding:13px 10px;border:1px solid transparent;border-radius:14px;opacity:.67;transition:opacity .35s,background .35s,border-color .35s,transform .35s}
+.ms-flow-row.is-current{opacity:1;background:linear-gradient(135deg,#e0bd7224,#ffffff08);border-color:#e0bd7270;box-shadow:0 8px 22px #0003;transform:scale(1.015)}
+.ms-flow-row.is-next{opacity:.9}
+.ms-flow-row .ms-player-line{min-height:50px;justify-content:center;gap:0 7px;font-size:clamp(23px,5.8vw,40px);line-height:1.9}
+.ms-flow-row .ms-lyric-token{padding:0 .06em}
+.ms-flow-row .ms-lyric-chord{font-size:.46em;color:#ffd77e}
+.ms-flow-row .ms-lyric-words{white-space:pre-wrap}
+.ms-instrumental-line{flex-direction:column;gap:8px;color:#ffe6a1}
+.ms-instrumental-label{font-size:10px;letter-spacing:.3px;color:#ceb985}
+.ms-instrumental-chords{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;direction:ltr}
+.ms-flow-chord-chip{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:8px 12px;border:1px solid #e0bd72a8;border-radius:12px;background:#e0bd7218;color:#ffe7a5;font-family:Arial,sans-serif;font-size:clamp(20px,4.8vw,30px);font-weight:900}
+.ms-flow-footer{flex:0 0 auto;display:grid;gap:8px;border-top:1px solid #ffffff20;padding-top:9px}
+.ms-flow-current{display:flex;align-items:center;gap:8px;min-height:39px;padding:5px 10px;border-radius:12px;background:#ffffff0a}
+.ms-flow-current span{color:#cdbbd6;font-size:10px}
+.ms-flow-current strong{color:#ffe7a5;font-family:Arial,sans-serif;font-size:22px;direction:ltr}
+.ms-flow-current small{margin-right:auto;color:#e3d6e8;font-size:9px}
+.ms-flow-footer .ms-player-audio{width:100%;height:38px;flex:0 0 auto}
+.ms-flow-control-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ms-flow-control-row label{display:flex;align-items:center;gap:7px;color:#e6d9e8;font-size:10px}
+.ms-flow-control-row select{padding:8px 10px;border:1px solid #d8b96d66;border-radius:9px;background:#2c2038;color:#fff0c7;font:inherit}
+.ms-flow-footer .ms-player-hint{margin:0;color:#bfaecb;font-size:9px;line-height:1.7}
+@media(min-width:761px){.ms-flow-player{width:min(100%,900px);margin:0 auto}.ms-flow-row .ms-player-line{font-size:38px}}
+
 </style>
+<link rel="stylesheet" href="assets/music-chords/chord-finder.css">
 </head>
 <body>
 <div id="app">
@@ -819,11 +964,11 @@ button{cursor:pointer}
           <button type="button" data-dj-service="انتخاب آهنگ محبوب و برنامه‌ریزی موسیقی" aria-label="انتخاب آهنگ محبوب و برنامه‌ریزی موسیقی"></button>
         </div>
         <div class="dj-bottom-nav" aria-label="منوی پایین صفحه موسیقی">
-          <button type="button" data-dj-nav="home" aria-label="خانه"></button>
+          <button type="button" data-dj-nav="profile" aria-label="پروفایل"></button>
           <button type="button" data-dj-nav="categories" aria-label="دسته‌بندی"></button>
           <button type="button" data-dj-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
           <button type="button" data-dj-nav="requests" aria-label="رزروها"></button>
-          <button type="button" data-dj-nav="profile" aria-label="پروفایل"></button>
+          <button type="button" data-dj-nav="home" aria-label="خانه"></button>
         </div>
 <div class="salon-services-hotspots" aria-label="انتخاب خدمات آرایش و زیبایی">
   <button type="button" data-salon-service="آرایش داماد" aria-label="رزرو آرایش داماد"></button>
@@ -971,7 +1116,7 @@ const slides=[
 ];
 const $=id=>document.getElementById(id);
 const intro=$("introScreen"),home=$("homeScreen"),artwork=$("homeArtworkScreen"),detail=$("categoryScreen");
-const STORE={profile:"hamahang_profile_v2",requests:"hamahang_requests_v2",favorites:"hamahang_favorites_v2",projects:"hamahang_photo_projects_v2",settings:"hamahang_settings_v2"};
+const STORE={profile:"hamahang_profile_v2",requests:"hamahang_requests_v2",favorites:"hamahang_favorites_v2",projects:"hamahang_photo_projects_v2",settings:"hamahang_settings_v2",musicSongs:"hamahang_music_songbook_v1"};
 // One-time migration from the earlier file:// WebView origin to WebViewAssetLoader.
 window.hamahangImportLegacyStorage=function(serialized){
   try{
@@ -998,7 +1143,7 @@ const categories=[
  {name:"عکاسی و فیلم‌برداری",emoji:"📸",desc:"عکاسی مجالس، عروس و داماد، پرتره، فیلم‌برداری و تدوین",image:"assets/photography.jpg"},
  {name:"گل‌آرایی و ماشین عروس",emoji:"💐",desc:"دسته‌گل، گل‌آرایی خودرو، تزئینات و ماشین عروس",image:"assets/gol-arayi.png"},
 
- {name:"موسیقی، خواننده و دی‌جی",emoji:"🎧",desc:"دی‌جی، خواننده، نوازنده و گروه موسیقی",image:"assets/dj.jpg"},
+ {name:"موسیقی، خواننده و دی‌جی",emoji:"🎧",desc:"دی‌جی، خواننده، نوازنده و گروه موسیقی",image:"assets/music.png"},
  {name:"تشریفات و پذیرایی",emoji:"🍽️",desc:"پذیرایی، خدمات مجالس و مدیریت مراسم",image:null},
  {name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"},
  {name:"آموزش موسیقی",emoji:"🎼",desc:"آموزش ساز، آواز و مهارت‌های موسیقی",image:null},
@@ -1015,7 +1160,7 @@ const categories=[
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
 const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/rap-meeting.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/music.png","خدمات رایگان":"assets/rap-meeting.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
@@ -1058,15 +1203,1074 @@ function renderCategoryPicker(query=""){
 }
 
 $("detailImage")?.addEventListener("click",()=>{if(currentCategory?.name==="خدمات رایگان")servicePanel(currentCategory)});
-function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی"||c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
+function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");const categoryImage=c.name==="موسیقی، خواننده و دی‌جی"?"assets/music-wellcome.png":c.image;if(categoryImage){img.src=categoryImage;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی"||c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
 const featurePanelHistory=[];
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
-function backPanel(){stopScanner();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
+function backPanel(){stopScanner();if(typeof stopMusicTuner==="function")stopMusicTuner(false);if(typeof musicStudioStopPlayer==="function")musicStudioStopPlayer();if(typeof window.musicChordFinderStop==="function")window.musicChordFinderStop();const previous=featurePanelHistory.pop();if(previous){$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").hidden=true}}
 function contactPanel(){openPanel("ارتباط با هماهنگ",`<p>برای پیگیری یا ارسال پیام، اطلاعات زیر را تکمیل کن. پیام فعلاً روی همین دستگاه ذخیره می‌شود و به‌صورت اینترنتی ارسال نخواهد شد.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="پیام به هماهنگ"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>موضوع و پیام<textarea name="note" required placeholder="پیامت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره پیام</button></form>`)}
 function partnerPanel(){openPanel("جذب همکار در هماهنگ",`<p>اگر ارائه‌دهنده خدمات، صاحب کسب‌وکار یا برگزارکننده رویداد هستی، درخواست همکاری خودت را ثبت کن. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="درخواست همکاری"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>نام کسب‌وکار یا تخصص<input name="business" placeholder="نام مجموعه یا تخصص"></label><label>توضیحات<textarea name="note" placeholder="زمینه همکاری و توضیحات..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست همکاری</button></form>`)}
-function closePanel(){stopScanner();featurePanelHistory.length=0;$("featurePanel").hidden=true}
+function closePanel(){stopScanner();if(typeof stopMusicTuner==="function")stopMusicTuner(false);if(typeof musicStudioStopPlayer==="function")musicStudioStopPlayer();if(typeof window.musicChordFinderStop==="function")window.musicChordFinderStop();featurePanelHistory.length=0;$("featurePanel").hidden=true}
 $("featureClose").addEventListener("click",backPanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
-function servicePanel(category=currentCategory){if(!category)return;const list=services[category.name]||[],saved=read(STORE.favorites,[]);const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p><div class="feature-list">${cards}</div>`)}
+function servicePanel(category=currentCategory){
+ if(!category)return;
+ const list=services[category.name]||[],saved=read(STORE.favorites,[]);
+ const musicCategory=["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(category.name);
+ const chordFinderShortcut=musicCategory?'<div class="music-chord-entry"><div class="music-tuner-entry-icon">♬</div><div class="music-studio-entry-copy"><strong>آکوردیاب</strong><small>کتابخانه گیتار، تشخیص زنده، تحلیل فایل آهنگ و دفترچه شخصی آکورد</small></div><button type="button" class="music-chord-open" data-open-chord-finder>ورود به آکوردیاب</button></div>':"";
+ const tunerShortcut=musicCategory?'<div class="music-tuner-entry"><div class="music-tuner-entry-icon">♩</div><div class="music-tuner-entry-copy"><strong>تیونر دیجیتال ساز</strong><small>کوک دقیق و لحظه‌ای با میکروفون گوشی</small></div><button type="button" class="music-tuner-open" data-open-tuner>باز کردن تیونر</button></div>':"";
+ const studioShortcut=musicCategory?'<div class="music-studio-entry"><div class="music-tuner-entry-icon">♫</div><div class="music-studio-entry-copy"><strong>ابزارهای تمرین موسیقی</strong><small>دفتر آهنگ، جای‌گذاری متن، آکوردگذاری روی واژه‌ها و اجرای همراه پخش</small></div><button type="button" class="music-studio-open" data-open-song-studio>ورود به ابزارهای تمرین</button></div>':"";
+ const cards=list.map(x=>{const on=saved.includes(x);return '<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="'+escapeAttr(x)+'">'+escapeHtml(x)+'<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="'+escapeAttr(x)+'">'+(on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها")+'</button></div>'}).join("");
+ openPanel(category.name,'<p>'+escapeHtml(category.desc)+'. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>'+chordFinderShortcut+tunerShortcut+studioShortcut+'<div class="feature-list">'+cards+'</div>');
+}
+
+/* تیونر کروماتیک: تحلیل فرکانس روی دستگاه، بدون ضبط یا ارسال صدا */
+let musicTunerStream=null,musicTunerContext=null,musicTunerSource=null,musicTunerAnalyser=null,musicTunerBuffer=null,musicTunerFrame=null,musicTunerActive=false,musicTunerLastUpdate=0,musicTunerGeneration=0;
+const musicTunerNotes=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const musicTunerPersianNotes=["دو","دو دیز","ر","ر دیز","می","فا","فا دیز","سل","سل دیز","لا","لا دیز","سی"];
+const musicTunerStrings={
+ guitar:[{midi:40,name:"E2"},{midi:45,name:"A2"},{midi:50,name:"D3"},{midi:55,name:"G3"},{midi:59,name:"B3"},{midi:64,name:"E4"}],
+ bass:[{midi:28,name:"E1"},{midi:33,name:"A1"},{midi:38,name:"D2"},{midi:43,name:"G2"}],
+ violin:[{midi:55,name:"G3"},{midi:62,name:"D4"},{midi:69,name:"A4"},{midi:76,name:"E5"}],
+ ukulele:[{midi:67,name:"G4"},{midi:60,name:"C4"},{midi:64,name:"E4"},{midi:69,name:"A4"}]
+};
+function musicTunerSetStatus(message,active=false){
+ const el=$("musicTunerStatus");
+ if(el){el.textContent=message;el.classList.toggle("is-active",active)}
+ const start=$("musicTunerStart"),stop=$("musicTunerStop");
+ if(start)start.disabled=active;
+ if(stop)stop.disabled=!active;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicTunerActive)stopMusicTuner(false)});
+window.addEventListener("pagehide",()=>stopMusicTuner(false));
+function musicTunerPanel(){
+ stopMusicTuner(false);
+ const markup=
+ '<div class="music-tuner-card">'+
+ '<p class="music-tuner-intro">ساز را نزدیک میکروفون گوشی بنواز. تیونر نت را به‌صورت زنده تشخیص می‌دهد و اختلاف کوک را بر حسب سنت نشان می‌دهد.</p>'+
+ '<div class="music-tuner-status" id="musicTunerStatus" role="status" aria-live="polite">برای شروع، میکروفون را فعال کن.</div>'+
+ '<div class="music-tuner-readout"><div class="music-tuner-note" id="musicTunerNote">--</div><div class="music-tuner-note-info" id="musicTunerNoteInfo">در انتظار دریافت صدا</div><div class="music-tuner-result" id="musicTunerResult">نت هنوز تشخیص داده نشده</div></div>'+
+ '<div class="music-tuner-meter"><div class="music-tuner-meter-labels"><span>بم‌تر −۵۰</span><span>کوک دقیق</span><span>زیرتر +۵۰</span></div><div class="music-tuner-track"><div class="music-tuner-center"></div><div class="music-tuner-needle" id="musicTunerNeedle"></div></div></div>'+
+ '<div class="music-tuner-values"><div class="music-tuner-value"><small>فرکانس دریافتی</small><strong id="musicTunerFrequency">— Hz</strong></div><div class="music-tuner-value"><small>اختلاف از نت هدف</small><strong id="musicTunerCents">— سنت</strong></div></div>'+
+ '<div class="music-tuner-options">'+
+ '<label>نوع ساز<select id="musicTunerInstrument"><option value="chromatic">کروماتیک · همه سازها</option><option value="guitar">گیتار استاندارد</option><option value="bass">گیتار باس</option><option value="violin">ویولن</option><option value="ukulele">یوکللی</option></select></label>'+
+ '<label>فرکانس مرجع لا4<select id="musicTunerReference"><option value="440">۴۴۰ هرتز</option><option value="432">۴۳۲ هرتز</option><option value="442">۴۴۲ هرتز</option></select></label>'+
+ '</div>'+
+ '<div class="music-tuner-target" id="musicTunerTarget">حالت کروماتیک: نزدیک‌ترین نت به صدای ورودی نمایش داده می‌شود.</div>'+
+ '<div class="music-tuner-actions"><button type="button" class="music-tuner-start" id="musicTunerStart">فعال‌کردن میکروفون</button><button type="button" class="music-tuner-stop" id="musicTunerStop" disabled>توقف</button></div>'+
+ '<p class="music-tuner-privacy">حریم خصوصی: صدا فقط در حافظه موقت دستگاه تحلیل می‌شود؛ هیچ صدایی ضبط، ذخیره یا به سرور ارسال نمی‌شود. برای استفاده، اجازه میکروفون لازم است.</p>'+
+ '</div>';
+ openPanel("تیونر دیجیتال ساز",markup);
+ $("musicTunerStart")?.addEventListener("click",startMusicTuner);
+ $("musicTunerStop")?.addEventListener("click",()=>stopMusicTuner());
+ $("musicTunerInstrument")?.addEventListener("change",musicTunerUpdateTarget);
+ $("musicTunerReference")?.addEventListener("change",musicTunerUpdateTarget);
+ musicTunerUpdateTarget();
+}
+function musicTunerUpdateTarget(){
+ const box=$("musicTunerTarget");
+ if(!box)return;
+ const instrument=$("musicTunerInstrument")?.value||"chromatic";
+ const ref=Number($("musicTunerReference")?.value||440);
+ if(instrument==="chromatic"){box.textContent="حالت کروماتیک: نزدیک‌ترین نت به صدای ورودی نمایش داده می‌شود.";return}
+ const names={guitar:"گیتار استاندارد: E2 · A2 · D3 · G3 · B3 · E4",bass:"گیتار باس: E1 · A1 · D2 · G2",violin:"ویولن: G3 · D4 · A4 · E5",ukulele:"یوکللی: G4 · C4 · E4 · A4"};
+ box.innerHTML="<strong>"+escapeHtml(names[instrument]||"")+"</strong> · مرجع A4 = "+ref+" Hz";
+}
+function musicTunerDetectPitch(buffer,sampleRate){
+ const length=buffer.length;
+ let mean=0;
+ for(let i=0;i<length;i++)mean+=buffer[i];
+ mean/=length;
+ let square=0;
+ for(let i=0;i<length;i++){const value=buffer[i]-mean;square+=value*value}
+ const rms=Math.sqrt(square/length);
+ if(rms<0.006)return null;
+ const minLag=Math.max(2,Math.floor(sampleRate/1200));
+ const maxLag=Math.min(Math.floor(sampleRate/50),Math.floor(length/2)-1);
+ const difference=new Float32Array(maxLag+1);
+ let cumulative=0;
+ const windowLength=length-maxLag;
+ for(let lag=1;lag<=maxLag;lag++){
+   let total=0;
+   for(let i=0;i<windowLength;i+=2){
+     const delta=(buffer[i]-mean)-(buffer[i+lag]-mean);
+     total+=delta*delta;
+   }
+   cumulative+=total;
+   difference[lag]=cumulative>0?(total*lag/cumulative):1;
+ }
+ let tau=-1;
+ for(let lag=minLag;lag<maxLag;lag++){
+   if(difference[lag]<0.16){tau=lag;while(tau+1<maxLag&&difference[tau+1]<difference[tau])tau++;break}
+ }
+ if(tau<0){
+   let best=minLag;
+   for(let lag=minLag+1;lag<maxLag;lag++)if(difference[lag]<difference[best])best=lag;
+   tau=best;
+   if(difference[tau]>0.28)return null;
+ }
+ const confidence=1-difference[tau];
+ if(confidence<0.55)return null;
+ const before=difference[Math.max(1,tau-1)],center=difference[tau],after=difference[Math.min(maxLag,tau+1)];
+ const denominator=before-2*center+after;
+ const adjustment=Math.abs(denominator)>0.000001?0.5*(before-after)/denominator:0;
+ const period=tau+Math.max(-1,Math.min(1,adjustment));
+ const frequency=sampleRate/period;
+ if(!Number.isFinite(frequency)||frequency<45||frequency>1200)return null;
+ return {frequency,confidence,rms};
+}
+function musicTunerUpdatePitch(frequency){
+ const reference=Number($("musicTunerReference")?.value||440);
+ const midiValue=69+12*Math.log2(frequency/reference);
+ const nearestMidi=Math.round(midiValue);
+ const cents=(midiValue-nearestMidi)*100;
+ const noteIndex=(nearestMidi%12+12)%12;
+ const octave=Math.floor(nearestMidi/12)-1;
+ const note=musicTunerNotes[noteIndex]+octave;
+ const tuned=Math.abs(cents)<5;
+ const noteEl=$("musicTunerNote"),infoEl=$("musicTunerNoteInfo"),resultEl=$("musicTunerResult"),freqEl=$("musicTunerFrequency"),centsEl=$("musicTunerCents"),needle=$("musicTunerNeedle");
+ if(noteEl)noteEl.textContent=note;
+ if(infoEl)infoEl.textContent=musicTunerPersianNotes[noteIndex]+" · اکتاو "+octave;
+ if(resultEl){resultEl.textContent=tuned?"کوک دقیق ✓":(cents<0?"بم‌تر از کوک":"زیرتر از کوک");resultEl.style.color=tuned?"#8fe0bc":"#f2ce86"}
+ if(freqEl)freqEl.textContent=frequency.toFixed(1)+" Hz";
+ if(centsEl)centsEl.textContent=(cents>0?"+":"")+cents.toFixed(1)+" سنت";
+ if(needle)needle.style.left=(50+Math.max(-50,Math.min(50,cents)))+"%";
+ const instrument=$("musicTunerInstrument")?.value||"chromatic";
+ const target=$("musicTunerTarget");
+ if(target){
+   if(instrument==="chromatic"){target.textContent="نت هدف: "+note+" · "+musicTunerPersianNotes[noteIndex];}
+   else{
+     const refShift=12*Math.log2(reference/440);
+     const strings=musicTunerStrings[instrument]||[];
+     const nearest=strings.map(item=>({...item,cents:(midiValue-(item.midi+refShift))*100})).sort((a,b)=>Math.abs(a.cents)-Math.abs(b.cents))[0];
+     if(nearest){
+       const difference=nearest.cents;
+       target.innerHTML="نزدیک‌ترین سیم: <strong>"+nearest.name+"</strong> · "+(Math.abs(difference)<5?"کوک دقیق":(difference<0?"بم‌تر":"زیرتر"))+" ("+(difference>0?"+":"")+difference.toFixed(1)+" سنت)";
+     }
+   }
+ }
+}
+async function startMusicTuner(){
+ if(musicTunerActive)return;
+ if(!navigator.mediaDevices?.getUserMedia){
+   musicTunerSetStatus("دسترسی میکروفون در این پیش‌نمایش فراهم نیست. برنامه را از HTTPS یا APK اجرا کن.");
+   return;
+ }
+ const generation=++musicTunerGeneration;
+ musicTunerSetStatus("در حال درخواست اجازه میکروفون...");
+ try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+   if(generation!==musicTunerGeneration){stream.getTracks().forEach(track=>track.stop());return}
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass){stream.getTracks().forEach(track=>track.stop());musicTunerSetStatus("پردازش صوت در این مرورگر پشتیبانی نمی‌شود.");return}
+   musicTunerStream=stream;
+   musicTunerContext=new AudioContextClass();
+   await musicTunerContext.resume();
+   musicTunerAnalyser=musicTunerContext.createAnalyser();
+   musicTunerAnalyser.fftSize=4096;
+   musicTunerAnalyser.smoothingTimeConstant=0;
+   musicTunerSource=musicTunerContext.createMediaStreamSource(stream);
+   musicTunerSource.connect(musicTunerAnalyser);
+   musicTunerBuffer=new Float32Array(musicTunerAnalyser.fftSize);
+   musicTunerActive=true;
+   musicTunerLastUpdate=0;
+   musicTunerSetStatus("میکروفون فعال است؛ یک سیم یا نت را واضح و کشیده بنواز.",true);
+   musicTunerFrame=requestAnimationFrame(musicTunerTick);
+ }catch(error){
+   stopMusicTuner(false);
+   const message=error?.name==="NotAllowedError"?"اجازه میکروفون داده نشد. مجوز میکروفون برنامه را بررسی کن.":error?.name==="NotFoundError"?"میکروفونی روی دستگاه پیدا نشد.":"راه‌اندازی میکروفون ناموفق بود.";
+   musicTunerSetStatus(message);
+ }
+}
+function musicTunerTick(timestamp){
+ if(!musicTunerActive||!musicTunerAnalyser||!musicTunerBuffer)return;
+ if(timestamp-musicTunerLastUpdate>70){
+   musicTunerLastUpdate=timestamp;
+   musicTunerAnalyser.getFloatTimeDomainData(musicTunerBuffer);
+   const detected=musicTunerDetectPitch(musicTunerBuffer,musicTunerContext.sampleRate);
+   if(detected)musicTunerUpdatePitch(detected.frequency);
+   else{
+     const note=$("musicTunerNote"),info=$("musicTunerNoteInfo"),result=$("musicTunerResult"),freq=$("musicTunerFrequency"),cents=$("musicTunerCents"),needle=$("musicTunerNeedle");
+     if(note)note.textContent="--";
+     if(info)info.textContent="در انتظار نت واضح";
+     if(result){result.textContent="ساز را واضح‌تر و کشیده‌تر بنواز";result.style.color="#e8c77d"}
+     if(freq)freq.textContent="— Hz";
+     if(cents)cents.textContent="— سنت";
+     if(needle)needle.style.left="50%";
+   }
+ }
+ musicTunerFrame=requestAnimationFrame(musicTunerTick);
+}
+function stopMusicTuner(showStatus=true){
+ musicTunerGeneration++;
+ musicTunerActive=false;
+ if(musicTunerFrame!==null){cancelAnimationFrame(musicTunerFrame);musicTunerFrame=null}
+ try{musicTunerSource?.disconnect()}catch(error){}
+ musicTunerSource=null;
+ if(musicTunerStream){musicTunerStream.getTracks().forEach(track=>track.stop());musicTunerStream=null}
+ if(musicTunerContext){const context=musicTunerContext;musicTunerContext=null;context.close().catch(()=>{})}
+ musicTunerAnalyser=null;musicTunerBuffer=null;
+ if(showStatus&&$("musicTunerStatus"))musicTunerSetStatus("تیونر متوقف شد. برای ادامه دوباره میکروفون را فعال کن.");
+ else{
+   const start=$("musicTunerStart"),stop=$("musicTunerStop");
+   if(start)start.disabled=false;
+   if(stop)stop.disabled=true;
+ }
+}
+$("featureBody").addEventListener("click",event=>{
+ if(event.target.closest("[data-open-tuner]")){musicTunerPanel();return}
+});
+
+
+/* دفتر اجرای موسیقی؛ متن و فایل صوتی روی همین دستگاه نگهداری می‌شوند */
+const MUSIC_STUDIO_KEY=STORE.musicSongs;
+let musicStudioCurrentId="",musicStudioPendingAudioName="",musicStudioDbPromise=null,musicStudioEditorAudioUrl="";
+let musicStudioActiveSong=null,musicStudioPlayerLines=[],musicStudioPlayerLineTimes=[],musicStudioPlayerSections=[],musicStudioCurrentLineIndex=0,musicStudioSelectedLineIndex=0,musicStudioCurrentCueIndex=-1,musicStudioEditorCueRanges=[],musicStudioEditorCueStart=-1,musicStudioEditorCueEnd=-1,musicStudioPerformanceDirty=false,musicStudioCurrentChord="",musicStudioSilentTimer=null,musicStudioSilentIndex=0,musicStudioAudioUrl="",musicStudioAudioContext=null,musicStudioAudioSource=null,musicStudioAnalyser=null,musicStudioAnalyserData=null,musicStudioAnalysisFrame=null,musicStudioAnalysisEnabled=false,musicStudioDetectedChord="",musicStudioLastAnalysisTime=0;
+const musicStudioChordShapes={
+ C:[-1,3,2,0,1,0],Cm:[-1,3,5,5,4,3],C7:[-1,3,2,3,1,0],
+ D:[-1,-1,0,2,3,2],Dm:[-1,-1,0,2,3,1],D7:[-1,-1,0,2,1,2],
+ E:[0,2,2,1,0,0],Em:[0,2,2,0,0,0],E7:[0,2,0,1,0,0],
+ F:[1,3,3,2,1,1],Fm:[1,3,3,1,1,1],Fmaj7:[-1,-1,3,2,1,0],
+ G:[3,2,0,0,0,3],Gm:[3,5,5,3,3,3],G7:[3,2,0,0,0,1],
+ A:[-1,0,2,2,2,0],Am:[-1,0,2,2,1,0],A7:[-1,0,2,0,2,0],
+ B:[-1,2,4,4,4,2],Bm:[-1,2,4,4,3,2],B7:[-1,2,1,2,0,2],
+ "F#":[2,4,4,3,2,2],"F#m":[2,4,4,2,2,2],"C#":[-1,4,6,6,6,4],"C#m":[-1,4,6,6,5,4],
+ "G#":[4,6,6,5,4,4],"G#m":[4,6,6,4,4,4],"D#":[-1,6,8,8,8,6],"D#m":[-1,6,8,8,7,6]
+};
+const musicStudioNoteMap={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
+function musicStudioSongs(){return read(MUSIC_STUDIO_KEY,[])}
+function musicStudioId(){return "song-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+function musicStudioAudioDb(){
+ if(musicStudioDbPromise)return musicStudioDbPromise;
+ musicStudioDbPromise=new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error("ذخیره‌سازی صوت در این مرورگر پشتیبانی نمی‌شود."));return}
+  const request=indexedDB.open("hamahang_music_library_v1",1);
+  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains("tracks"))db.createObjectStore("tracks")};
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error("بازکردن کتابخانه صوتی ناموفق بود."));
+ });
+ return musicStudioDbPromise;
+}
+function musicStudioStoreAudio(id,file){
+ return musicStudioAudioDb().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction("tracks","readwrite");tx.objectStore("tracks").put(file,id);
+  tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error("ذخیره فایل موسیقی ناموفق بود."));
+ }));
+}
+function musicStudioLoadAudio(id){
+ return musicStudioAudioDb().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction("tracks","readonly"),request=tx.objectStore("tracks").get(id);
+  request.onsuccess=()=>resolve(request.result||null);request.onerror=()=>reject(request.error||new Error("خواندن فایل موسیقی ناموفق بود."));
+ }));
+}
+function musicStudioDeleteAudio(id){
+ return musicStudioAudioDb().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction("tracks","readwrite");tx.objectStore("tracks").delete(id);
+  tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error);
+ }));
+}
+function musicStudioHome(replaceCurrent=false){
+ if(replaceCurrent)featurePanelHistory.pop();
+ musicStudioStopPlayer();musicStudioClearEditorAudio();
+ const songs=musicStudioSongs();
+ const rows=songs.map(song=>'<div class="feature-row ms-song-row"><div class="ms-song-title"><strong>'+escapeHtml(song.title||"آهنگ بدون عنوان")+'</strong><div class="ms-song-meta">'+escapeHtml(song.artist||"بدون نام هنرمند")+' · '+(song.audioName?"فایل صوتی ثبت شده":"بدون فایل صوتی")+'</div></div><button class="feature-secondary" type="button" data-music-song-edit="'+escapeAttr(song.id)+'">ویرایش</button><button class="feature-primary" type="button" data-music-song-play="'+escapeAttr(song.id)+'">اجرا</button></div>').join("");
+ openPanel("دفتر اجرای آهنگ و آکورد",'<div class="ms-hub"><p>برای هر آهنگ فقط فایل موسیقی و متن کامل را وارد کن. متن و آکوردها هنگام پخش، به‌صورت پیوسته از بالا به پایین حرکت می‌کنند و بخش‌های بی‌کلام هم در همان مسیر دیده می‌شوند.</p><div class="ms-hub-actions"><button type="button" class="feature-primary" data-music-song-new>افزودن آهنگ و متن</button></div><div class="ms-form-help">آکوردها را داخل کروشه کنار واژه‌ها بنویس؛ برای بخش بی‌کلام یک خط جدا شامل آکوردها بگذار، مانند [Am] [F] [C] [G]. فایل‌ها فقط روی همین دستگاه نگهداری می‌شوند؛ نسخهٔ اصلی آهنگ را جداگانه نگه دار.</div><div class="feature-list">'+(rows||'<div class="feature-empty">هنوز آهنگی ثبت نشده است. اولین قطعه را اضافه کن.</div>')+'</div></div>');
+ if(replaceCurrent)featurePanelHistory.pop();
+}
+
+function musicStudioClearEditorAudio(){const audio=$("musicStudioEditorAudio");if(audio){audio.pause();audio.removeAttribute("src");audio.load()}if(musicStudioEditorAudioUrl){URL.revokeObjectURL(musicStudioEditorAudioUrl);musicStudioEditorAudioUrl="";}}
+async function musicStudioAttachEditorAudio(id){const audio=$("musicStudioEditorAudio");if(!audio)return;try{const blob=await musicStudioLoadAudio(id);if(blob&&$("musicStudioEditorAudio")===audio){musicStudioEditorAudioUrl=URL.createObjectURL(blob);audio.src=musicStudioEditorAudioUrl;audio.load();}}catch(error){const status=$("musicStudioAudioStatus");if(status)status.textContent=error?.message||"پیش‌شنوی فایل در دسترس نیست.";}}
+function musicStudioEditor(id){
+ musicStudioStopPlayer();musicStudioClearEditorAudio();
+ const existing=musicStudioSongs().find(x=>x.id===id)||null;
+ musicStudioCurrentId=existing?.id||musicStudioId();
+ musicStudioPendingAudioName=existing?.audioName||"";
+ const song=existing||{title:"",artist:"",bpm:100,meter:"4/4",rhythm:"",lyrics:"",instrumental:"",introChords:"",introStartSeconds:0,introEndSeconds:0,playIntroChords:false,audioName:""};
+ musicStudioEditorCueRanges=[];musicStudioEditorCueStart=-1;musicStudioEditorCueEnd=-1;
+ const audioStatus=song.audioName?("فایل ثبت‌شده: "+song.audioName):"هنوز فایلی انتخاب نشده است.";
+ const markup='<div class="ms-hub ms-simple-editor">'+
+  '<div class="ms-first-use-guide"><strong>فقط دو چیز لازم است</strong><p>فایل موسیقی را انتخاب کن و متن کامل آهنگ را اینجا جای‌گذاری کن. بعد از پخش، متن و آکوردها در یک صفحه و از بالا به پایین همراه آهنگ حرکت می‌کنند؛ لازم نیست بین صفحه‌ها جابه‌جا شوی.</p></div>'+
+  '<form id="musicSongForm" class="feature-form">'+
+   '<section class="ms-editor-section"><h3>نام آهنگ</h3><div class="ms-editor-grid">'+
+    '<label>عنوان آهنگ<input name="title" required maxlength="100" value="'+escapeAttr(song.title||"")+'" placeholder="نام قطعه"></label>'+
+    '<label>خواننده / هنرمند<input name="artist" value="'+escapeAttr(song.artist||"")+'" placeholder="نام هنرمند"></label>'+
+   '</div></section>'+
+   '<section class="ms-editor-section ms-flow-upload"><h3>۱) ارسال فایل موسیقی</h3><label class="ms-wide-label"><span>انتخاب آهنگ از گوشی یا لپ‌تاپ</span><input type="file" id="musicStudioAudioFile" accept="audio/*"><small id="musicStudioAudioStatus" class="ms-song-meta">'+escapeHtml(audioStatus)+'</small></label><div class="ms-audio-preview"><audio id="musicStudioEditorAudio" controls preload="metadata"></audio></div><p class="ms-field-help">فایل موسیقی روی همین دستگاه نگهداری می‌شود.</p></section>'+
+   '<section class="ms-editor-section ms-flow-lyrics"><h3>۲) ارسال متن آهنگ</h3><label class="ms-wide-label"><span>بارگذاری فایل متنی یا جای‌گذاری مستقیم متن</span><input type="file" id="musicStudioLyricsFile" accept=".txt,text/plain"><small>می‌توانی فایل متنی انتخاب کنی یا متن را در کادر پایین بچسبانی.</small></label>'+
+    '<textarea class="ms-lyrics-input" name="lyrics" id="musicSongLyrics" required spellcheck="false" placeholder="متن آهنگ را اینجا جای‌گذاری کن…&#10;برای نمونه:&#10;[G]متن این قسمت [D]ادامهٔ متن&#10;[Em]خط بعدی ترانه&#10;[Am] [F] [C] [G]">'+escapeHtml(song.lyrics||"")+'</textarea><div id="msNumberedLyrics" class="ms-numbered-lyrics" aria-live="polite"></div>'+
+    '<div class="ms-flow-format-help"><strong>آکوردگذاری خیلی ساده است</strong><p>آکورد را داخل کروشه، درست قبل از واژه بنویس؛ مثل <code>[G]متن</code>. برای قسمت بی‌کلام، فقط آکوردها را در یک خط جداگانه بنویس؛ مثل <code>[Am] [F] [C] [G]</code>. آن خط هم در همان مسیر متن نمایش داده می‌شود.</p></div>'+
+   '</section>'+
+   '<input type="hidden" name="bpm" value="'+escapeAttr(song.bpm||100)+'"><input type="hidden" name="meter" value="'+escapeAttr(song.meter||"4/4")+'"><input type="hidden" name="rhythm" value="'+escapeAttr(song.rhythm||"")+'">'+
+   '<input type="hidden" name="introStartSeconds" value="'+escapeAttr(song.introStartSeconds||0)+'"><input type="hidden" name="introEndSeconds" value="'+escapeAttr(song.introEndSeconds||0)+'"><input type="hidden" name="introChords" value="'+escapeAttr(song.introChords||"")+'"><input type="hidden" name="playIntroChords" value="'+(song.playIntroChords?"yes":"no")+'"><input type="hidden" name="instrumental" value="'+escapeAttr(song.instrumental||"")+'">'+
+   '<div class="ms-editor-actions"><button type="submit" class="feature-primary">ذخیره و آماده‌سازی صفحه اجرا</button><button type="button" class="feature-secondary" data-music-studio-home>بازگشت به دفتر آهنگ</button></div>'+
+  '</form></div>';
+ openPanel(existing?"ویرایش آهنگ":"ثبت آهنگ جدید",markup);
+ musicStudioRefreshNumberedLyrics();
+ const lyricsInput=$("musicSongLyrics");
+ if(lyricsInput)lyricsInput.addEventListener("input",musicStudioRefreshNumberedLyrics);
+ musicStudioAttachEditorAudio(musicStudioCurrentId);
+}
+
+function musicStudioRefreshNumberedLyrics(){
+ const input=$("musicSongLyrics"),host=$("msNumberedLyrics");if(!input||!host)return;
+ const lines=String(input.value||"").split(/\r?\n/).filter(line=>line.trim());
+ host.innerHTML='<div class="ms-numbered-title">شماره‌گذاری خودکار خطوط · حداکثر ۵۰ خط</div>'+lines.slice(0,50).map((line,index)=>'<div class="ms-numbered-row"><span>'+String(index+1)+'</span><div>'+escapeHtml(line)+'</div></div>').join("")+(lines.length>50?'<small>برای این نسخه، ۵۰ خط اول شماره‌گذاری می‌شوند.</small>':"");
+}
+function musicStudioRecordLineEnd(index){
+ const audio=$("musicStudioAudio"),song=musicStudioActiveSong;
+ if(!audio?.src||!song||!Number.isFinite(audio.currentTime))return;
+ const anchors=Array.isArray(song.lineStartTimes)?song.lineStartTimes.slice():[];
+ if(!anchors.length)anchors[0]=0;
+ const nextIndex=index+1;
+ if(nextIndex<musicStudioPlayerLines.length){
+  anchors[nextIndex]=Number(audio.currentTime.toFixed(3));
+  song.lineStartTimes=anchors;song.lineSyncComplete=false;
+  musicStudioBuildTimeline(audio.duration||0);musicStudioSaveLineSync();musicStudioUpdateFlowLine(nextIndex);
+  const status=$("msFlowStatus");
+  if(status)status.textContent="پایان خط "+(index+1)+" ثبت شد؛ خط "+(nextIndex+1)+" از همین لحظه شروع می‌شود.";
+ }else{
+  song.lineStartTimes=anchors;song.lineSyncComplete=true;
+  musicStudioSaveLineSync();musicStudioUpdateFlowLine(index);
+  const status=$("msFlowStatus");
+  if(status)status.textContent="همگام‌سازی کامل شد و برای دفعات بعد ذخیره شد. از این به بعد پخش خودکار است.";
+ }
+}
+function musicStudioSaveLineSync(){
+ const song=musicStudioActiveSong;if(!song)return false;
+ const list=musicStudioSongs(),index=list.findIndex(item=>item.id===song.id);if(index<0)return false;
+ list[index]={...list[index],lineStartTimes:Array.isArray(song.lineStartTimes)?song.lineStartTimes.slice():[],lineSyncComplete:!!song.lineSyncComplete,updatedAt:new Date().toISOString()};
+ write(MUSIC_STUDIO_KEY,list);musicStudioActiveSong={...song};return true;
+}
+function musicStudioParseLyrics(text){
+ return String(text||"").split(/\r?\n/).map(raw=>raw.trim()).filter(Boolean).map(raw=>{
+  const match=raw.match(/^(\d{1,2}):([0-5]\d)(?:\.(\d{1,2}))?\s*\|\s*(.*)$/);
+  return match?{time:Number(match[1])*60+Number(match[2])+(Number(match[3]||0)/100),text:match[4]}:{time:null,text:raw};
+ });
+}
+
+function musicStudioRenderLyricCueBuilder(){
+ const host=$("musicLyricCueLines"),rangesHost=$("musicLyricCueRanges"),status=$("musicLyricCueStatus"),field=$("musicSongLyrics");
+ if(!host||!field)return;
+ const lines=musicStudioParseLyrics(field.value);
+ host.innerHTML=lines.map((line,index)=>{
+  const selected=index===musicStudioEditorCueStart||index===musicStudioEditorCueEnd;
+  const inRange=musicStudioEditorCueStart>=0&&musicStudioEditorCueEnd>=musicStudioEditorCueStart&&index>=musicStudioEditorCueStart&&index<=musicStudioEditorCueEnd;
+  return '<button type="button" class="ms-lyric-cue-line '+(selected?(index===musicStudioEditorCueStart?'is-start':'is-end'):(inRange?'is-in-range':''))+'" data-music-cue-line="'+index+'">'+escapeHtml(line.text)+'</button>';
+ }).join("");
+ if(rangesHost){
+  rangesHost.innerHTML=musicStudioEditorCueRanges.map((cue,index)=>{
+   const first=lines[cue.from]?.text||"خط انتخابی";
+   const last=lines[cue.to]?.text||"";
+   const next=lines[cue.to+1]?.text||"";
+   return '<div class="ms-lyric-cue-item"><span><strong>بخش ثبت‌شده</strong><br>'+escapeHtml(first)+(cue.to>cue.from?' … '+escapeHtml(last):'')+(next?' <small>بعدی: '+escapeHtml(next)+'</small>':'')+'</span><button type="button" data-music-remove-cue="'+index+'" aria-label="حذف بخش">×</button></div>';
+  }).join("");
+ }
+ if(status){
+  if(!lines.length)status.textContent="ابتدا متن ترانه را وارد کن.";
+  else if(musicStudioEditorCueStart<0)status.textContent=musicStudioEditorCueRanges.length?"بخش‌های ثبت‌شده آماده‌اند. برای افزودن بخش بعدی، خط شروع و پایان را لمس کن.":"اولین خط و آخرین خطی را که باید با هم دیده شوند انتخاب کن.";
+  else if(musicStudioEditorCueEnd<0)status.textContent="خط شروع انتخاب شد؛ حالا آخرین خط این بخش را لمس کن.";
+  else status.textContent="بازه انتخاب شد؛ خط بعدی هم در اجرا به‌عنوان پیش‌نمایش نشان داده می‌شود.";
+ }
+}
+function musicStudioSelectCueLine(index){
+ const field=$("musicSongLyrics"),lines=field?musicStudioParseLyrics(field.value):[];
+ if(!Number.isInteger(index)||index<0||index>=lines.length)return;
+ if(musicStudioEditorCueStart<0||musicStudioEditorCueEnd>=0){musicStudioEditorCueStart=index;musicStudioEditorCueEnd=-1;}
+ else{
+  musicStudioEditorCueEnd=index;
+  if(musicStudioEditorCueEnd<musicStudioEditorCueStart)[musicStudioEditorCueStart,musicStudioEditorCueEnd]=[musicStudioEditorCueEnd,musicStudioEditorCueStart];
+ }
+ musicStudioRenderLyricCueBuilder();
+}
+function musicStudioRecordLyricCue(){
+ const audio=$("musicStudioEditorAudio"),field=$("musicSongLyrics"),lines=field?musicStudioParseLyrics(field.value):[];
+ const status=$("musicLyricCueStatus");
+ if(!audio?.src||!Number.isFinite(audio.currentTime)){if(status)status.textContent="اول فایل آهنگ را انتخاب و پخش کن.";return}
+ if(musicStudioEditorCueStart<0||musicStudioEditorCueEnd<0){if(status)status.textContent="ابتدا خط شروع و خط پایان این بخش را انتخاب کن.";return}
+ if(musicStudioEditorCueEnd>=lines.length){if(status)status.textContent="متن تغییر کرده؛ دوباره بازه را انتخاب کن.";return}
+ const last=musicStudioEditorCueRanges[musicStudioEditorCueRanges.length-1];
+ if(last&&audio.currentTime<=last.time){if(status)status.textContent="این بخش باید بعد از بخش قبلی در آهنگ قرار بگیرد.";return}
+ if(last&&musicStudioEditorCueStart<=last.to){if(status)status.textContent="بخش تازه باید از ادامهٔ متن شروع شود، نه از خط‌های بخش قبلی.";return}
+ musicStudioEditorCueRanges.push({time:audio.currentTime,from:musicStudioEditorCueStart,to:musicStudioEditorCueEnd});
+ musicStudioEditorCueStart=-1;musicStudioEditorCueEnd=-1;
+ musicStudioRenderLyricCueBuilder();
+ if(status)status.textContent="این بخش به همین لحظه از آهنگ وصل شد؛ خط بعدی هم در پیش‌نمایش اجرا می‌آید.";
+}
+function musicStudioRemoveLyricCue(index){
+ if(!Number.isInteger(index)||index<0||index>=musicStudioEditorCueRanges.length)return;
+ musicStudioEditorCueRanges.splice(index,1);
+ musicStudioRenderLyricCueBuilder();
+}
+function musicStudioParseSections(text){
+ return String(text||"").split(/\r?\n/).map(raw=>raw.trim()).filter(Boolean).map(raw=>{
+  const match=raw.match(/^(\d{1,2}):([0-5]\d)\s*-\s*(\d{1,2}):([0-5]\d)\s*\|\s*(.+)$/);
+  if(!match)return null;
+  const start=Number(match[1])*60+Number(match[2]),end=Number(match[3])*60+Number(match[4]);
+  const chords=match[5].trim().split(/\s+/).filter(x=>musicStudioChordValid(x));
+  return end>start&&chords.length?{start,end,chords}:null;
+ }).filter(Boolean);
+}
+function musicStudioChordMatches(text){
+ return String(text||"").match(/\[([A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?)\]/g)||[];
+}
+function musicStudioChordNameFromToken(token){return String(token||"").replace(/^\[/,"").replace(/\]$/,"")}
+function musicStudioChordValid(chord){return /^([A-G])([#b]?)(maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?$/.test(String(chord||""))}
+function musicStudioFormatSeconds(seconds){
+ const value=Math.max(0,Math.floor(Number(seconds)||0));
+ return String(Math.floor(value/60)).padStart(2,"0")+":"+String(value%60).padStart(2,"0");
+}
+function musicStudioFormatPreciseTimestamp(seconds){
+ const value=Math.max(0,Number(seconds)||0),whole=Math.floor(value),fraction=Math.floor((value-whole)*100+0.0001);
+ return String(Math.floor(whole/60)).padStart(2,"0")+":"+String(whole%60).padStart(2,"0")+"."+String(fraction).padStart(2,"0");
+}
+function musicStudioSaveSong(form){
+ const data=Object.fromEntries(new FormData(form).entries());
+ const lyrics=String(data.lyrics||"").trim();
+ if(!lyrics){alert("متن آهنگ را در کادر جای‌گذاری کن.");return}
+ const parsed=musicStudioParseLyrics(lyrics);
+ if(!parsed.length){alert("حداقل یک خط متن لازم است.");return}
+ const list=musicStudioSongs(),index=list.findIndex(x=>x.id===musicStudioCurrentId);
+ const old=index>=0?list[index]:{};
+ const introStart=Math.max(0,Number(data.introStartSeconds)||0),introEnd=Math.max(0,Number(data.introEndSeconds)||0);
+ const introChords=String(data.introChords||"").trim(),instrumental=String(data.instrumental||"").trim();
+ const keepLineSync=old.lyrics===lyrics&&old.lineSyncComplete===true;
+ const song={...old,id:musicStudioCurrentId,lineStartTimes:keepLineSync?(old.lineStartTimes||[]):[],lineSyncComplete:keepLineSync,title:String(data.title||"").trim(),artist:String(data.artist||"").trim(),bpm:Math.max(40,Math.min(240,Number(data.bpm)||Number(old.bpm)||100)),meter:String(data.meter||old.meter||"4/4"),rhythm:String(data.rhythm||old.rhythm||""),lyrics,instrumental,introStartSeconds:introStart,introEndSeconds:introEnd,introChords,lyricCues:[],lyricLeadSeconds:0,chordLeadSeconds:0,chordSpeed:Math.max(0.5,Math.min(2,Number(old.chordSpeed??1)||1)),playIntroChords:data.playIntroChords==="yes",syncFirstLyricToIntroEnd:false,audioName:musicStudioPendingAudioName||old.audioName||"",updatedAt:new Date().toISOString()};
+ if(index>=0)list[index]=song;else list.unshift(song);
+ write(MUSIC_STUDIO_KEY,list);musicStudioPendingAudioName="";musicStudioHome(true);
+}
+
+function musicStudioRenderLyricLine(line){
+ if(!line)return '<div class="ms-player-line">—</div>';
+ const raw=String(line.text||"");
+ const re=/\[([A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?)\]/g;
+ const matches=[...raw.matchAll(re)];
+ const wordsOnly=raw.replace(re,"").replace(/[♫♪🎵]/g,"").trim();
+ if(matches.length&&!wordsOnly){
+  const chips=matches.map(match=>'<span class="ms-flow-chord-chip">'+escapeHtml(match[1])+'</span>').join("");
+  return '<div class="ms-player-line ms-instrumental-line"><span class="ms-instrumental-label">بخش بی‌کلام</span><div class="ms-instrumental-chords">'+chips+'</div></div>';
+ }
+ let html="",cursor=0,current="",match;
+ while((match=re.exec(raw))!==null){
+  const words=raw.slice(cursor,match.index);
+  if(words)html+='<span class="ms-lyric-token"><span class="ms-lyric-chord">'+(current?escapeHtml(current):"&nbsp;")+'</span><span class="ms-lyric-words">'+escapeHtml(words)+'</span></span>';
+  current=match[1];cursor=re.lastIndex;
+ }
+ const tail=raw.slice(cursor);
+ if(tail)html+='<span class="ms-lyric-token"><span class="ms-lyric-chord">'+(current?escapeHtml(current):"&nbsp;")+'</span><span class="ms-lyric-words">'+escapeHtml(tail)+'</span></span>';
+ return '<div class="ms-player-line">'+(html||escapeHtml(raw))+'</div>';
+}
+
+function musicStudioLineChord(line){
+  const match=musicStudioChordMatches(line?.text||"");
+  return match.length?musicStudioChordNameFromToken(match[0]):"";
+}
+function musicStudioChordEvents(){
+ const events=[],pattern=/\[([A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?)\]/g;
+ const audio=$("musicStudioAudio"),duration=Number(audio?.duration)||0;
+ const bpm=Number(musicStudioActiveSong?.bpm)||100,beats=Number((musicStudioActiveSong?.meter||"4/4").split("/")[0])||4;
+ const fallbackDuration=Math.max(1,60/bpm*beats*2),chordSpeed=Math.max(0.5,Math.min(2,Number(musicStudioActiveSong?.chordSpeed??1)));
+ musicStudioPlayerLines.forEach((line,index)=>{
+  const raw=String(line.text||""),matches=[...raw.matchAll(pattern)];if(!matches.length)return;
+  const start=Number(musicStudioPlayerLineTimes[index])||0;
+  let end=Number(musicStudioPlayerLineTimes[index+1]);if(!(end>start))end=duration>start?duration:start+fallbackDuration;
+  const plain=raw.replace(pattern,"").replace(/[♫♪🎵]/g,"").trim(),plainLength=Math.max(1,plain.length),chordOnly=!plain.length;
+  matches.forEach((match,matchIndex)=>{
+   const beforeLength=raw.slice(0,match.index).replace(pattern,"").replace(/[♫♪🎵]/g,"").length;
+   const position=chordOnly?(matchIndex+0.35)/matches.length:Math.max(0,Math.min(1,beforeLength/plainLength));
+   events.push({time:start+(end-start)*Math.pow(position,chordSpeed),chord:match[1]});
+  });
+ });
+ return events.sort((a,b)=>a.time-b.time);
+}
+
+function musicStudioChordAtTime(time){
+  let chord="";
+  for(const event of musicStudioChordEvents()){
+    if(event.time<=time)chord=event.chord;else break;
+  }
+  return chord;
+}
+
+function musicStudioAllChords(song){
+ const set=[];
+ const add=name=>{if(name&&musicStudioChordValid(name)&&!set.includes(name))set.push(name)};
+ musicStudioParseLyrics(song.lyrics).forEach(line=>musicStudioChordMatches(line.text).forEach(x=>add(musicStudioChordNameFromToken(x))));
+ musicStudioParseSections(song.instrumental).forEach(section=>section.chords.forEach(add));
+ return set;
+}
+function musicStudioFretboard(chord){
+ const shape=musicStudioChordShapes[chord];
+ if(!shape)return '<div class="ms-analysis-status">شکل تصویری این آکورد هنوز به کتابخانه اضافه نشده است.</div>';
+ let svg='<svg class="ms-chord-diagram" viewBox="0 0 170 190" role="img" aria-label="شکل آکورد '+escapeAttr(chord)+'"><text x="85" y="13" text-anchor="middle" fill="#e8d8ae" font-size="9">E  A  D  G  B  E</text>';
+ for(let string=0;string<6;string++){
+  const x=25+string*24;
+  svg+='<line x1="'+x+'" y1="29" x2="'+x+'" y2="145" stroke="#e9dcc0" stroke-width="1.5"/>';
+  const fret=shape[string];
+  if(fret===-1)svg+='<text x="'+x+'" y="24" text-anchor="middle" fill="#efb6a2" font-size="13">×</text>';
+  else if(fret===0)svg+='<circle cx="'+x+'" cy="21" r="4.5" fill="none" stroke="#d9c8a9" stroke-width="1.5"/>';
+ }
+ for(let fret=0;fret<=5;fret++){
+  const y=29+fret*23;
+  svg+='<line x1="25" y1="'+y+'" x2="145" y2="'+y+'" stroke="#bfaecb" stroke-width="'+(fret===0?3:1)+'"/>';
+ }
+ for(let string=0;string<6;string++){
+  const fret=shape[string];if(fret>0&&fret<=5)svg+='<circle cx="'+(25+string*24)+'" cy="'+(29+(fret-.5)*23)+'" r="7" fill="#e0bd72" stroke="#fff0c7" stroke-width="1"/>';
+ }
+ svg+='</svg>';return svg;
+}
+function musicStudioRenderChord(chord,section,captionOverride=""){
+  const name=$("msChordName"),diagram=$("msChordDiagram"),caption=$("msChordCaption"),badge=$("msInstrumentalBadge");
+  if(!name||!diagram)return;
+  name.textContent=chord||"—";
+  diagram.innerHTML=chord?musicStudioFretboard(chord):'<div class="ms-analysis-status">هنوز آکوردی ثبت نشده است.</div>';
+  if(caption)caption.textContent=captionOverride||(chord?"شکل انگشت‌گذاری آکورد · گیتار":"آکورد خط را در ویرایشگر ثبت کن.");
+  if(badge){badge.hidden=!section;badge.textContent=section?"بخش بی‌کلام":""}
+  musicStudioCurrentChord=chord||"";
+}
+
+function musicStudioFindSection(time){
+ return musicStudioPlayerSections.find(section=>time>=section.start&&time<section.end)||null;
+}
+function musicStudioSectionChord(section,time){
+ if(!section||!section.chords.length)return "";
+ const beats=Number((musicStudioActiveSong?.meter||"4/4").split("/")[0])||4;
+ const chordSpeed=Math.max(0.5,Math.min(2,Number(musicStudioActiveSong?.chordSpeed??1)));
+ const barSeconds=60/(Number(musicStudioActiveSong?.bpm)||100)*beats/chordSpeed;
+ const index=Math.floor(Math.max(0,time-section.start)/barSeconds)%section.chords.length;
+ return section.chords[index];
+}
+function musicStudioBuildTimeline(duration=0){
+ const lines=musicStudioPlayerLines||[],count=lines.length;
+ musicStudioPlayerLineTimes=[];
+ if(!count)return musicStudioPlayerLineTimes;
+ const bpm=Number(musicStudioActiveSong?.bpm)||100;
+ const beats=Number((musicStudioActiveSong?.meter||"4/4").split("/")[0])||4;
+ const barSeconds=60/bpm*beats;
+ const weights=lines.map(line=>{
+  const raw=String(line.text||"");
+  const plain=raw.replace(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g,"").replace(/[♫♪🎵]/g,"").trim();
+  const words=plain.split(/\s+/).filter(Boolean).length;
+  const chords=(raw.match(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g)||[]).length;
+  return plain?Math.max(1,words*.85+plain.length/35):Math.max(2,chords*1.8);
+ });
+ const totalWeight=weights.reduce((sum,value)=>sum+value,0)||count;
+ const audioDuration=Number.isFinite(Number(duration))&&Number(duration)>0?Number(duration):0;
+ const savedLineTimes=Array.isArray(musicStudioActiveSong?.lineStartTimes)?musicStudioActiveSong.lineStartTimes:[];
+ const savedAnchors=savedLineTimes.map((time,index)=>({index,time:Number(time)}))
+  .filter(item=>savedLineTimes[item.index]!==null&&savedLineTimes[item.index]!==""&&Number.isFinite(item.time)&&item.time>=0&&item.index<count)
+  .sort((a,b)=>a.index-b.index);
+ const times=Array(count).fill(null);
+ let anchors=[];
+ if(savedAnchors.length){
+  // Once the user starts tap-calibrating this song, tap times take precedence
+  // over legacy mm:ss lyric prefixes and any earlier cue-based timing.
+  const byIndex=new Map();
+  savedAnchors.forEach(anchor=>byIndex.set(anchor.index,anchor.time));
+  anchors=Array.from(byIndex,([index,time])=>({index,time:audioDuration?Math.min(time,audioDuration):time}))
+   .sort((a,b)=>a.index-b.index);
+ }else{
+  const cueRanges=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
+  if(cueRanges.length){
+   const cueTimes=Array(count).fill(null);
+   const distribute=(from,to,startTime,endTime)=>{
+    if(to<from)return;
+    const total=weights.slice(from,to+1).reduce((sum,value)=>sum+value,0)||1;
+    let accumulated=0;
+    for(let i=from;i<=to;i++){cueTimes[i]=startTime+(endTime-startTime)*(accumulated/total);accumulated+=weights[i];}
+   };
+   cueRanges.forEach((cue,index)=>{
+    const from=Math.max(0,Math.min(count-1,Number(cue.from)||0));
+    const to=Math.max(from,Math.min(count-1,Number(cue.to)||from));
+    const next=cueRanges[index+1],startTime=Math.max(0,Number(cue.time)||0);
+    let endTime=next?Math.max(startTime,Number(next.time)||startTime):(audioDuration>startTime?audioDuration:startTime+Math.max(1,(to-from+1)*barSeconds*1.35));
+    if(endTime<=startTime)endTime=startTime+Math.max(1,(to-from+1)*barSeconds);
+    distribute(from,to,startTime,endTime);
+    if(to+1<count&&cueTimes[to+1]===null)cueTimes[to+1]=endTime;
+   });
+   const known=[];for(let i=0;i<count;i++)if(cueTimes[i]!==null)known.push(i);
+   if(known.length){
+    const fill=(from,to,startTime,endTime)=>{
+     if(to<=from)return;
+     const span=weights.slice(from+1,to+1).reduce((sum,value)=>sum+value,0)||1;
+     let accumulated=0;
+     for(let i=from+1;i<=to;i++){accumulated+=weights[i];cueTimes[i]=startTime+(endTime-startTime)*(accumulated/span);}
+    };
+    const first=known[0];if(first>0)fill(0,first,0,cueTimes[first]);
+    for(let i=0;i<known.length-1;i++){const a=known[i],b=known[i+1];if(b>a+1)fill(a,b,cueTimes[a],cueTimes[b]);}
+    const last=known[known.length-1];
+    if(last<count-1){
+     const tailWeight=weights.slice(last+1).reduce((sum,value)=>sum+value,0);
+     fill(last,count-1,cueTimes[last],audioDuration>cueTimes[last]?audioDuration:cueTimes[last]+tailWeight*barSeconds*1.35);
+    }
+   }
+   musicStudioPlayerLineTimes=cueTimes.map((value,index)=>Number.isFinite(value)?value:(index?cueTimes[index-1]||0:0));
+   return musicStudioPlayerLineTimes;
+  }
+  lines.forEach((line,index)=>{
+   if(line.time!==null&&Number.isFinite(Number(line.time))){
+    const value=Math.max(0,Number(line.time));
+    anchors.push({index,time:audioDuration?Math.min(value,audioDuration):value});
+   }
+  });
+  anchors.sort((a,b)=>a.index-b.index);
+ }
+ if(!anchors.length){
+  const totalDuration=audioDuration||Math.max(totalWeight*barSeconds*1.35,count*2.5);
+  let cumulative=0;
+  for(let i=0;i<count;i++){times[i]=totalDuration*cumulative/totalWeight;cumulative+=weights[i];}
+  musicStudioPlayerLineTimes=times;
+  return times;
+ }
+ // Enforce chronological order after sorting by line number.
+ for(let i=1;i<anchors.length;i++)anchors[i].time=Math.max(anchors[i-1].time,anchors[i].time);
+ const fillRange=(from,to,startTime,endTime)=>{
+  times[from]=startTime;
+  if(to<=from)return;
+  const spanWeight=weights.slice(from+1,to+1).reduce((sum,value)=>sum+value,0)||1;
+  let accumulated=0;
+  for(let i=from+1;i<=to;i++){accumulated+=weights[i];times[i]=startTime+(endTime-startTime)*(accumulated/spanWeight);}
+ };
+ const first=anchors[0];
+ if(first.index>0)fillRange(0,first.index,0,first.time);
+ else times[first.index]=first.time;
+ for(let i=0;i<anchors.length-1;i++){
+  const a=anchors[i],b=anchors[i+1];
+  if(b.index>a.index)fillRange(a.index,b.index,a.time,b.time);
+ }
+ const last=anchors[anchors.length-1];
+ if(last.index<count-1){
+  const remainingWeight=weights.slice(last.index+1).reduce((sum,value)=>sum+value,0);
+  const endTime=audioDuration>last.time?audioDuration:last.time+remainingWeight*barSeconds*1.35;
+  fillRange(last.index,count-1,last.time,endTime);
+ }
+ musicStudioPlayerLineTimes=times.map((value,index)=>Number.isFinite(value)?value:(times[index-1]||0));
+ return musicStudioPlayerLineTimes;
+}
+function musicStudioPairIndexAtTime(time){
+  if(!musicStudioPlayerLineTimes.length)return -1;
+  const lead=Math.max(0,Math.min(5,Number(musicStudioActiveSong?.lyricLeadSeconds??3)));
+  const displayTime=time+lead;
+  if(displayTime<musicStudioPlayerLineTimes[0])return -1;
+  let index=0;
+  for(let i=0;i<musicStudioPlayerLineTimes.length;i++){
+   if(musicStudioPlayerLineTimes[i]<=displayTime)index=i;
+   else break;
+  }
+  return Math.floor(index/2)*2;
+}
+
+
+function musicStudioCueIndexAtTime(time){
+ const cues=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
+ if(!cues.length)return -1;
+ let index=-1;
+ for(let i=0;i<cues.length;i++){if(Number(cues[i].time)<=time)index=i;else break;}
+ return index;
+}
+function musicStudioUpdateCueRange(index){
+ const cues=musicStudioActiveSong?.lyricCues||[],cue=cues[index];
+ if(!cue)return;
+ musicStudioCurrentCueIndex=index;
+ musicStudioCurrentLineIndex=cue.from;musicStudioSelectedLineIndex=-1;
+ const pair=document.querySelector(".ms-active-pair");pair?.classList.remove("is-waiting");
+ const first=$("msCurrentLine"),second=$("msNextLine"),counter=$("msLineCounter"),status=$("msPerformanceCue");
+ if(first){
+  const block=musicStudioPlayerLines.slice(cue.from,cue.to+1).map(line=>musicStudioRenderLyricLine(line).replace('class="ms-player-line"','class="ms-player-line ms-block-line"')).join("");
+  first.classList.add("ms-player-block");first.innerHTML=block||"—";
+ }
+ const next=musicStudioPlayerLines[cue.to+1];
+ if(second)second.outerHTML=musicStudioRenderLyricLine(next).replace('class="ms-player-line"','id="msNextLine" class="ms-player-line next"');
+ if(counter)counter.textContent="بخش در حال اجرا";
+ if(status)status.textContent="خط بعدی برای آمادگی نمایش داده شده است.";
+ musicStudioHighlightFullLyrics();
+}
+function musicStudioRenderFullLyrics(){
+ const host=$("msFullLyricsBackdrop");if(!host)return;
+ host.innerHTML=musicStudioPlayerLines.map((line,index)=>{
+  const raw=String(line.text||""),plain=raw.replace(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g,"").replace(/[♫♪🎵]/g,"").trim();
+  const instrumental=!plain&&musicStudioChordMatches(raw).length>0;
+  return '<article class="ms-backdrop-row ms-flow-row '+(instrumental?'is-instrumental':'')+'" data-flow-index="'+index+'" role="button" tabindex="0" aria-label="ثبت پایان خط '+(index+1)+'"><span class="ms-flow-number">'+(index+1)+'</span>'+musicStudioRenderLyricLine(line)+'</article>';
+ }).join("");
+ host.onclick=e=>{const row=e.target.closest("[data-flow-index]");if(row)musicStudioRecordLineEnd(Number(row.dataset.flowIndex));};
+ host.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const row=e.target.closest("[data-flow-index]");if(row){e.preventDefault();musicStudioRecordLineEnd(Number(row.dataset.flowIndex));}}};
+ musicStudioHighlightFullLyrics();
+}
+function musicStudioHighlightFullLyrics(){
+ const host=$("msFullLyricsBackdrop"),scroller=$("msFullLyricsScroll");if(!host||!scroller)return;
+ const activeIndex=musicStudioCurrentLineIndex;
+ host.querySelectorAll("[data-flow-index]").forEach(row=>{
+  const index=Number(row.dataset.flowIndex);
+  row.classList.toggle("is-current",index===activeIndex);
+  row.classList.toggle("is-next",index===activeIndex+1);
+ });
+ const active=host.querySelector('[data-flow-index="'+activeIndex+'"]');
+ if(active){const activeTop=active.getBoundingClientRect().top-scroller.getBoundingClientRect().top;const target=Math.max(0,scroller.scrollTop+activeTop-scroller.clientHeight*.38);scroller.scrollTo({top:target,behavior:"smooth"});}
+}
+function musicStudioFlowIndexAtTime(time){
+ const times=musicStudioPlayerLineTimes||[];if(!times.length)return 0;
+ let index=0;for(let i=0;i<times.length;i++){if(Number(times[i])<=time+0.001)index=i;else break}
+ return Math.max(0,Math.min(index,musicStudioPlayerLines.length-1));
+}
+function musicStudioUpdateFlowLine(index){
+ if(!musicStudioPlayerLines.length)return;
+ const next=Math.max(0,Math.min(musicStudioPlayerLines.length-1,Math.floor(Number(index)||0)));
+ if(next===musicStudioCurrentLineIndex)return;
+ musicStudioCurrentLineIndex=next;musicStudioSelectedLineIndex=-1;musicStudioCurrentCueIndex=-1;
+ const raw=String(musicStudioPlayerLines[next]?.text||"");
+ const plain=raw.replace(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g,"").replace(/[♫♪🎵]/g,"").trim();
+ const status=$("msFlowStatus"),counter=$("msLineCounter");
+ if(counter)counter.textContent="متن و آکورد همراه موسیقی";
+ if(status)status.textContent=plain?"متن و آکورد":"بخش بی‌کلام · توالی آکورد";
+ musicStudioHighlightFullLyrics();
+}
+
+function musicStudioUpdateLines(index){
+  const maxStart=Math.floor(Math.max(0,musicStudioPlayerLines.length-1)/2)*2;
+  musicStudioCurrentLineIndex=Math.max(0,Math.min(Math.floor(Math.max(0,index)/2)*2,maxStart));musicStudioSelectedLineIndex=musicStudioCurrentLineIndex;musicStudioCurrentCueIndex=-1;
+  const pair=document.querySelector(".ms-active-pair");pair?.classList.remove("is-waiting");
+  const first=$("msCurrentLine"),second=$("msNextLine"),counter=$("msLineCounter");
+  if(first){first.classList.remove("ms-player-block");first.outerHTML=musicStudioRenderLyricLine(musicStudioPlayerLines[musicStudioCurrentLineIndex]).replace('class="ms-player-line"','id="msCurrentLine" class="ms-player-line"');}
+  if(second)second.outerHTML=musicStudioRenderLyricLine(musicStudioPlayerLines[musicStudioCurrentLineIndex+1]).replace('class="ms-player-line"','id="msNextLine" class="ms-player-line next"');
+  if(counter)counter.textContent="متن در حال اجرا";
+  musicStudioHighlightFullLyrics();
+}
+function musicStudioShowWaitingLyrics(){
+  musicStudioCurrentLineIndex=-1;musicStudioSelectedLineIndex=-1;musicStudioCurrentCueIndex=-1;
+  const pair=document.querySelector(".ms-active-pair");pair?.classList.add("is-waiting");
+  const first=$("msCurrentLine"),second=$("msNextLine"),counter=$("msLineCounter"),cue=$("msPerformanceCue");
+  if(first){first.classList.remove("ms-player-block");first.textContent="مقدمهٔ آهنگ در حال پخش است";}
+  if(second)second.textContent="بخش شعر با شروع قسمت ثبت‌شده نمایش داده می‌شود.";
+  if(counter)counter.textContent="در انتظار شروع بخش ثبت‌شده";
+  if(cue)cue.textContent="آماده‌باش";
+  const host=$("msFullLyricsBackdrop");
+  host?.querySelectorAll("[data-lyric-index]").forEach(row=>row.classList.remove("is-current"));
+}
+
+function musicStudioMarkPerformanceDirty(message="تغییرات ذخیره نشده است"){
+ musicStudioPerformanceDirty=true;const status=$("msPerformanceSaveStatus");if(status)status.textContent=message;
+}
+function musicStudioSavePerformanceEdits(){
+ const song=musicStudioActiveSong;if(!song)return false;
+ const list=musicStudioSongs(),index=list.findIndex(item=>item.id===song.id);if(index<0)return false;
+ const saved={...list[index],lyrics:song.lyrics,lineStartTimes:Array.isArray(song.lineStartTimes)?song.lineStartTimes.slice():[],lineSyncComplete:!!song.lineSyncComplete,lyricLeadSeconds:song.lyricLeadSeconds,chordLeadSeconds:song.chordLeadSeconds,chordSpeed:song.chordSpeed??1,syncFirstLyricToIntroEnd:song.syncFirstLyricToIntroEnd,updatedAt:new Date().toISOString()};
+ list[index]=saved;write(MUSIC_STUDIO_KEY,list);musicStudioActiveSong=saved;musicStudioPerformanceDirty=false;
+ const status=$("msPerformanceSaveStatus");if(status)status.textContent="آهنگ و تنظیمات اجرا روی همین دستگاه ذخیره شد.";
+ return true;
+}
+function musicStudioSyncSelectedLineToAudio(){
+ const song=musicStudioActiveSong,audio=$("musicStudioAudio"),index=musicStudioSelectedLineIndex;
+ if(!song||!audio?.src||!Number.isFinite(audio.currentTime)){musicStudioMarkPerformanceDirty("برای همگام‌سازی، فایل صوتی را باز کن.");return}
+ if(index<0||index>=musicStudioPlayerLines.length){musicStudioMarkPerformanceDirty("ابتدا یکی از خط‌های متن را انتخاب کن.");return}
+ const time=Math.max(0,audio.currentTime),parsed=musicStudioParseLyrics(song.lyrics);
+ const previous=parsed.slice(0,index).reverse().find(line=>line.time!==null),next=parsed.slice(index+1).find(line=>line.time!==null);
+ if(previous&&time<previous.time-0.01){musicStudioMarkPerformanceDirty("این زمان از خط قبلی زودتر است؛ خط‌ها را به ترتیب آهنگ هماهنگ کن.");return}
+ if(next&&time>next.time+0.01){musicStudioMarkPerformanceDirty("این زمان از خط بعدی دیرتر است؛ خط‌ها را به ترتیب آهنگ هماهنگ کن.");return}
+ const rows=String(song.lyrics||"").split(/\r?\n/),nonEmpty=rows.map((row,rowIndex)=>row.trim()?rowIndex:-1).filter(rowIndex=>rowIndex>=0),rowIndex=nonEmpty[index];
+ if(rowIndex===undefined){musicStudioMarkPerformanceDirty("خط انتخاب‌شده در متن ذخیره‌شده پیدا نشد.");return}
+ const text=rows[rowIndex].trim().replace(/^\d{1,2}:[0-5]\d(?:\.\d{1,2})?\s*\|\s*/,"");
+ rows[rowIndex]=musicStudioFormatPreciseTimestamp(time)+" | "+text;song.lyrics=rows.join("\n");
+ if(index===0)song.syncFirstLyricToIntroEnd=false;
+ musicStudioPlayerLines=musicStudioParseLyrics(song.lyrics);musicStudioBuildTimeline(audio.duration||0);
+ musicStudioRenderFullLyrics();musicStudioUpdateLines(Math.floor(index/2)*2);musicStudioSelectedLineIndex=index;musicStudioHighlightFullLyrics();
+ const cue=$("msPerformanceCue");if(cue)cue.textContent="زمان خط "+(index+1)+" روی "+musicStudioFormatPreciseTimestamp(time)+" ثبت شد.";
+ musicStudioMarkPerformanceDirty("زمان این خط تنظیم شد؛ برای نگهداری دائمی «ذخیره آهنگ» را بزن.");
+}
+function musicStudioJumpToSelectedLine(){
+ const audio=$("musicStudioAudio"),index=musicStudioSelectedLineIndex;
+ if(!audio?.src){musicStudioMarkPerformanceDirty("فایل صوتی برای پرش در دسترس نیست.");return}
+ const time=Number(musicStudioPlayerLineTimes[index]);if(index<0||!Number.isFinite(time)){musicStudioMarkPerformanceDirty("ابتدا یک خط از متن را انتخاب کن.");return}
+ audio.pause();audio.currentTime=Math.max(0,time);
+ musicStudioCurrentLineIndex=Math.floor(index/2)*2;musicStudioUpdateLines(musicStudioCurrentLineIndex);musicStudioSelectedLineIndex=index;musicStudioHighlightFullLyrics();musicStudioSyncFromAudio();
+ const cue=$("msPerformanceCue");if(cue)cue.textContent="موسیقی روی زمان خط "+(index+1)+" قرار گرفت.";
+}
+function musicStudioUpdatePerformanceCue(time){
+  const cue=$("msPerformanceCue");
+  if(!cue||musicStudioCurrentLineIndex<0)return;
+  const start=Number(musicStudioPlayerLineTimes[musicStudioCurrentLineIndex])||0;
+  const remaining=start-time;
+  cue.textContent=remaining>0.05?"آماده‌باش · خط بعدی نزدیک است":"اکنون بخوان و بنواز";
+}
+
+function musicStudioSyncFromAudio(){
+ const audio=$("musicStudioAudio"),time=audio?.currentTime||0,hasAudio=!!(audio&&audio.src&&audio.style.display!=="none");
+ if(musicStudioPlayerLines.length){
+  const calibrated=!!musicStudioActiveSong?.lineSyncComplete;
+  const target=hasAudio&&calibrated?musicStudioFlowIndexAtTime(time+Math.max(0,Number(musicStudioActiveSong?.lyricLeadSeconds)||0)):Math.max(0,musicStudioCurrentLineIndex);
+  musicStudioUpdateFlowLine(target);
+ }
+ const chord=hasAudio?musicStudioChordAtTime(time):(musicStudioLineChord(musicStudioPlayerLines[musicStudioCurrentLineIndex])||"");
+ const chordName=$("msFlowCurrentChord");if(chordName)chordName.textContent=chord||"—";
+ const status=$("msFlowStatus");if(status&&hasAudio&&audio.paused)status.textContent="آهنگ متوقف است؛ با ادامه پخش، متن حرکت می‌کند.";
+}
+
+function musicStudioChordIntervals(chord){
+ const match=String(chord||"").match(/^([A-G])([#b]?)(.*)$/);if(!match)return null;
+ const root=musicStudioNoteMap[match[1]+match[2]];if(root===undefined)return null;
+ const suffix=match[3];let intervals=[0,4,7];
+ if(suffix.startsWith("m7b5"))intervals=[0,3,6,10];
+ else if(suffix.startsWith("maj7"))intervals=[0,4,7,11];
+ else if(suffix.startsWith("m7"))intervals=[0,3,7,10];
+ else if(suffix.startsWith("dim7"))intervals=[0,3,6,9];
+ else if(suffix.startsWith("m")||suffix.startsWith("min"))intervals=[0,3,7];
+ else if(suffix.startsWith("dim"))intervals=[0,3,6];
+ else if(suffix.startsWith("aug"))intervals=[0,4,8];
+ else if(suffix.startsWith("sus2"))intervals=[0,2,7];
+ else if(suffix.startsWith("sus4"))intervals=[0,5,7];
+ else if(suffix.startsWith("7"))intervals=[0,4,7,10];
+ else if(suffix.startsWith("6"))intervals=[0,4,7,9];
+ else if(suffix.startsWith("add9"))intervals=[0,2,4,7];
+ return intervals.map(value=>(root+value)%12);
+}
+async function musicStudioStartAnalysis(){
+ const audio=$("musicStudioAudio"),status=$("msAnalysisStatus");
+ if(!audio||!audio.src){if(status)status.textContent="ابتدا فایل موسیقی را به این آهنگ اضافه کن.";return}
+ try{
+  if(!musicStudioAudioContext){
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass)throw new Error("تحلیل صوت در این مرورگر پشتیبانی نمی‌شود.");
+   musicStudioAudioContext=new AudioContextClass();
+   musicStudioAnalyser=musicStudioAudioContext.createAnalyser();
+   musicStudioAnalyser.fftSize=8192;musicStudioAnalyser.smoothingTimeConstant=.72;
+   musicStudioAnalyserData=new Uint8Array(musicStudioAnalyser.frequencyBinCount);
+   musicStudioAudioSource=musicStudioAudioContext.createMediaElementSource(audio);
+   musicStudioAudioSource.connect(musicStudioAnalyser);
+   musicStudioAnalyser.connect(musicStudioAudioContext.destination);
+  }
+  await musicStudioAudioContext.resume();
+  musicStudioAnalysisEnabled=true;musicStudioDetectedChord="";musicStudioLastAnalysisTime=0;
+  if(status)status.textContent="شنود روشن شد؛ در بخش‌های بی‌کلام، آکوردهای ثبت‌شده با طیف صدا مقایسه می‌شوند.";
+  if(!musicStudioAnalysisFrame)musicStudioAnalysisFrame=requestAnimationFrame(musicStudioAnalysisTick);
+ }catch(error){if(status)status.textContent=error?.message||"راه‌اندازی تحلیل صوت ناموفق بود."}
+}
+function musicStudioDetectRegisteredChord(){
+ if(!musicStudioAnalyser||!musicStudioAnalyserData||!musicStudioActiveSong)return null;
+ musicStudioAnalyser.getByteFrequencyData(musicStudioAnalyserData);
+ const chroma=new Array(12).fill(0),fft=musicStudioAnalyser.fftSize,sampleRate=musicStudioAudioContext.sampleRate;
+ for(let bin=1;bin<musicStudioAnalyserData.length;bin++){
+  const hz=bin*sampleRate/fft;if(hz<70||hz>1000)continue;
+  const magnitude=musicStudioAnalyserData[bin]/255;if(magnitude<.025)continue;
+  const midi=Math.round(69+12*Math.log2(hz/440)),note=(midi%12+12)%12;
+  chroma[note]+=magnitude;
+ }
+ const total=chroma.reduce((sum,value)=>sum+value,0);
+ if(total<.25)return null;
+ for(let i=0;i<12;i++)chroma[i]/=total;
+ const candidates=musicStudioAllChords(musicStudioActiveSong);
+ const ranked=candidates.map(chord=>{
+  const tones=musicStudioChordIntervals(chord);if(!tones)return null;
+  const toneScore=tones.reduce((sum,note)=>sum+chroma[note],0)/tones.length;
+  const outside=chroma.reduce((sum,value,note)=>sum+(tones.includes(note)?0:value),0)/(12-tones.length);
+  return {chord,score:toneScore-.28*outside};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score);
+ if(!ranked.length||ranked[0].score<.035)return null;
+ const margin=ranked.length>1?ranked[0].score-ranked[1].score:ranked[0].score;
+ return {...ranked[0],margin};
+}
+function musicStudioAnalysisTick(timestamp){
+ musicStudioAnalysisFrame=null;
+ if(!musicStudioAnalysisEnabled||!musicStudioAnalyser)return;
+ const audio=$("musicStudioAudio"),time=audio?.currentTime||0,section=musicStudioFindSection(time);
+ const introStart=Number(musicStudioActiveSong?.introStartSeconds)||0,introEnd=Number(musicStudioActiveSong?.introEndSeconds)||0;
+ const mutedIntro=time>=introStart&&time<introEnd&&musicStudioActiveSong?.playIntroChords===false;
+ if(section&&!mutedIntro&&timestamp-musicStudioLastAnalysisTime>=160){
+  musicStudioLastAnalysisTime=timestamp;
+  const found=musicStudioDetectRegisteredChord();
+  if(found&&found.margin>.004){
+   musicStudioDetectedChord=found.chord;
+   const status=$("msAnalysisStatus");
+   if(status)status.textContent="پیشنهاد شنیداری از میان آکوردهای ثبت‌شده: "+found.chord+" · برای راهنمایی اجرا، نه تشخیص قطعی.";
+   musicStudioRenderChord(found.chord,true);
+  }
+ }else{
+  musicStudioDetectedChord="";
+ }
+ musicStudioSyncFromAudio();
+ musicStudioAnalysisFrame=requestAnimationFrame(musicStudioAnalysisTick);
+}
+function musicStudioToggleAnalysis(enabled){
+ if(enabled){musicStudioStartAnalysis();return}
+ musicStudioAnalysisEnabled=false;musicStudioDetectedChord="";
+ if(musicStudioAnalysisFrame){cancelAnimationFrame(musicStudioAnalysisFrame);musicStudioAnalysisFrame=null}
+ const status=$("msAnalysisStatus");if(status)status.textContent="شنود خاموش است؛ آکوردهای ثبت‌شده طبق زمان‌بندی نمایش داده می‌شوند.";
+ musicStudioSyncFromAudio();
+}
+function musicStudioStopPlayer(){
+ const playerLayer=$("musicStudioPlayerLayer");
+ if(musicStudioSilentTimer){clearInterval(musicStudioSilentTimer);musicStudioSilentTimer=null}
+ musicStudioAnalysisEnabled=false;musicStudioDetectedChord="";
+ if(musicStudioAnalysisFrame){cancelAnimationFrame(musicStudioAnalysisFrame);musicStudioAnalysisFrame=null}
+ const audio=$("musicStudioAudio");if(audio){audio.pause();audio.removeAttribute("src");audio.load()}
+ if(musicStudioAudioContext){const ctx=musicStudioAudioContext;musicStudioAudioContext=null;musicStudioAudioSource=null;musicStudioAnalyser=null;musicStudioAnalyserData=null;ctx.close().catch(()=>{})}
+ if(musicStudioAudioUrl){URL.revokeObjectURL(musicStudioAudioUrl);musicStudioAudioUrl=""}
+ if(playerLayer)playerLayer.remove();
+ musicStudioActiveSong=null;musicStudioPlayerLines=[];musicStudioPlayerLineTimes=[];musicStudioPlayerSections=[];musicStudioCurrentLineIndex=0;musicStudioSelectedLineIndex=0;musicStudioCurrentCueIndex=-1;musicStudioCurrentChord="";
+}
+async function musicStudioPlayer(id){
+ const song=musicStudioSongs().find(x=>x.id===id);if(!song)return;
+ musicStudioStopPlayer();musicStudioPerformanceDirty=false;musicStudioActiveSong={...song,lyricCues:[]};
+ const lyricLines=musicStudioParseLyrics(song.lyrics),introLine=String(song.introChords||"").trim();
+ const legacyInstrumental=musicStudioParseSections(song.instrumental||"").map(section=>({time:null,text:section.chords.map(chord=>"["+chord+"]").join(" ")})).filter(line=>line.text);
+ musicStudioPlayerLines=[...(introLine?[{time:null,text:introLine.split(/\s+/).map(chord=>"["+chord.replace(/^\[|\]$/g,"")+"]").join(" ")}]:[]),...lyricLines,...legacyInstrumental];
+ musicStudioPlayerSections=[];musicStudioCurrentLineIndex=-1;musicStudioSelectedLineIndex=-1;musicStudioCurrentCueIndex=-1;musicStudioSilentIndex=0;musicStudioBuildTimeline(0);
+ const markup='<section class="ms-player ms-flow-player" aria-label="اجرای پیوسته آهنگ">'+
+  '<header class="ms-player-head ms-flow-head"><div><h2>'+escapeHtml(song.title||"اجرای آهنگ")+'</h2><small>'+escapeHtml(song.artist||"")+'</small></div><button type="button" data-music-player-close>بازگشت</button></header>'+
+  '<main class="ms-flow-stage" id="msFullLyricsScroll" aria-label="متن و آکوردهای آهنگ"><div class="ms-full-lyrics-backdrop ms-flow-lyrics" id="msFullLyricsBackdrop"></div></main>'+
+  '<footer class="ms-flow-footer"><div class="ms-flow-current"><span>آکورد در حال اجرا</span><strong id="msFlowCurrentChord">—</strong><small id="msFlowStatus">'+(song.lineSyncComplete?"الگوی این آهنگ ذخیره شده است؛ پخش کن تا متن خودکار هماهنگ جلو برود.":"اجرای اول: با پایان هر خط روی همان خط بزن تا الگوی آهنگ ذخیره شود.")+'</small></div>'+
+  '<audio id="musicStudioAudio" class="ms-player-audio" controls preload="metadata"></audio>'+
+  '<div class="ms-flow-control-row"><label>سرعت پخش آهنگ <select id="msSpeed"><option value="0.85">آهسته</option><option value="1" selected>معمولی</option><option value="1.15">کمی سریع‌تر</option></select></label><button type="button" class="ms-player-btn" data-music-flow-top>رفتن به ابتدای متن</button></div>'+
+  '<p class="ms-player-hint">برای همگام‌سازی اولیه، وقتی خواندن هر خط تمام شد روی همان خط بزن؛ زمان شروع خط بعدی خودکار ذخیره می‌شود. بعد از یک بار تنظیم، پخش‌های بعدی خودکار هماهنگ‌اند.</p></footer></section>';
+ openPanel("اجرای آهنگ",'<p>نمایش اجرای پیوسته آماده است.</p>');
+ const playerHost=document.createElement("div");playerHost.innerHTML=markup;
+ const playerRoot=playerHost.firstElementChild;if(playerRoot){playerRoot.id="musicStudioPlayerLayer";document.body.appendChild(playerRoot);}
+ musicStudioRenderFullLyrics();
+ const audio=$("musicStudioAudio");
+ if(audio){
+  audio.preservesPitch=true;audio.webkitPreservesPitch=true;
+  audio.addEventListener("timeupdate",musicStudioSyncFromAudio);audio.addEventListener("seeked",musicStudioSyncFromAudio);
+  audio.addEventListener("play",musicStudioSyncFromAudio);audio.addEventListener("pause",musicStudioSyncFromAudio);
+  audio.addEventListener("ended",()=>{const status=$("msFlowStatus");if(status)status.textContent="پخش آهنگ تمام شد.";});
+  audio.addEventListener("loadedmetadata",()=>{musicStudioBuildTimeline(audio.duration);musicStudioSyncFromAudio();});
+ }
+ try{
+  const blob=await musicStudioLoadAudio(song.id);
+  if(blob&&audio){musicStudioAudioUrl=URL.createObjectURL(blob);audio.src=musicStudioAudioUrl;audio.load();}
+  else if(audio){audio.style.display="none";const status=$("msFlowStatus");if(status)status.textContent="فایل موسیقی ثبت نشده است؛ متن و آکوردها قابل مشاهده‌اند.";}
+ }catch(error){if(audio)audio.style.display="none";const status=$("msFlowStatus");if(status)status.textContent=error?.message||"فایل موسیقی در دسترس نیست.";}
+ musicStudioBuildTimeline(audio?.duration||0);musicStudioUpdateFlowLine(0);musicStudioSyncFromAudio();
+}
+
+function musicStudioToggleSilent(){
+ if(musicStudioSilentTimer){clearInterval(musicStudioSilentTimer);musicStudioSilentTimer=null;const b=document.querySelector("[data-music-player-silent]");if(b)b.textContent="تمرین بی‌صدا";return}
+ const song=musicStudioActiveSong;if(!song)return;
+ const chords=musicStudioAllChords(song);if(!chords.length){const status=$("msAnalysisStatus");if(status)status.textContent="ابتدا چند آکورد در متن یا بخش بی‌کلام ثبت کن.";return}
+ const beats=Number((song.meter||"4/4").split("/")[0])||4,chordSpeed=Math.max(0.5,Math.min(2,Number(song.chordSpeed??1))),barMs=(60/(Number(song.bpm)||100))*beats*1000/chordSpeed;
+ musicStudioSilentIndex=Math.max(0,chords.indexOf(musicStudioCurrentChord));
+ const b=document.querySelector("[data-music-player-silent]");if(b)b.textContent="توقف تمرین بی‌صدا";
+ const status=$("msAnalysisStatus");if(status)status.textContent="تمرین بی‌صدا روشن است؛ هر میزان آکورد بعدی نمایش داده می‌شود.";
+ musicStudioSilentTimer=setInterval(()=>{
+  musicStudioSilentIndex=(musicStudioSilentIndex+1)%chords.length;
+  musicStudioRenderChord(chords[musicStudioSilentIndex],false);
+  const beat=$("msBeatCounter");if(beat)beat.textContent="تمرین بی‌صدا · توالی آکورد";
+ },barMs);
+}
+
+function musicStudioIntroChordValues(){
+ const field=$("musicSongIntroChords");
+ return field?String(field.value||"").trim().split(/\s+/).filter(Boolean):[];
+}
+function musicStudioRenderIntroChordBuilder(){
+ const field=$("musicSongIntroChords"),host=$("musicIntroChordList");
+ if(!field||!host)return;
+ const chords=musicStudioIntroChordValues();
+ field.value=chords.join(" ");
+ if(!chords.length){host.innerHTML='<span class="ms-intro-chord-empty">هنوز آکوردی اضافه نشده است؛ نت پایه، دیز و نوع آکورد را از انتخاب‌گرهای بالا تعیین کن و «افزودن آکورد» را بزن.</span>';return}
+ host.innerHTML=chords.map((chord,index)=>{
+  const up=index===0,down=index===chords.length-1;
+  return '<span class="ms-intro-chord-chip"><strong>'+escapeHtml(chord)+'</strong><button type="button" data-music-intro-chord-action="move-up" data-index="'+index+'" aria-label="انتقال آکورد '+escapeAttr(chord)+' به قبل" '+(up?'disabled':'')+'>↑</button><button type="button" data-music-intro-chord-action="move-down" data-index="'+index+'" aria-label="انتقال آکورد '+escapeAttr(chord)+' به بعد" '+(down?'disabled':'')+'>↓</button><button type="button" class="ms-intro-remove" data-music-intro-chord-action="remove" data-index="'+index+'" aria-label="حذف آکورد '+escapeAttr(chord)+'">×</button></span>';
+ }).join("");
+}
+function musicStudioReadChord(prefix){
+  const root=$(prefix+"ChordRoot")?.value||"C";
+  const accidental=$(prefix+"ChordAccidental")?.value||"";
+  const quality=$(prefix+"ChordQuality")?.value||"";
+  return root+accidental+quality;
+}
+function musicStudioAddIntroChord(){
+  const chord=musicStudioReadChord("musicIntro");
+  if(!musicStudioChordValid(chord)){alert("نت پایه و نوع آکورد را بررسی کن.");return}
+  const chords=musicStudioIntroChordValues();chords.push(chord);
+  const field=$("musicSongIntroChords");if(field)field.value=chords.join(" ");
+  musicStudioRenderIntroChordBuilder();
+}
+
+function musicStudioChangeIntroChord(index,action){
+ const chords=musicStudioIntroChordValues();
+ if(!Number.isInteger(index)||index<0||index>=chords.length)return;
+ if(action==="remove")chords.splice(index,1);
+ else if(action==="move-up"&&index>0)[chords[index-1],chords[index]]=[chords[index],chords[index-1]];
+ else if(action==="move-down"&&index<chords.length-1)[chords[index+1],chords[index]]=[chords[index],chords[index+1]];
+ else return;
+ const field=$("musicSongIntroChords");if(field)field.value=chords.join(" ");
+ musicStudioRenderIntroChordBuilder();
+}
+
+function musicStudioCaptureIntroTime(which){
+ const audio=$("musicStudioEditorAudio");
+ const field=$(which==="start"?"musicIntroStartSeconds":"musicIntroEndSeconds");
+ if(!audio||!audio.src||!Number.isFinite(audio.currentTime)){alert("ابتدا فایل موسیقی را انتخاب کن و پخش آن را شروع کن.");return}
+ if(field){field.value=String(Math.round(audio.currentTime));field.dispatchEvent(new Event("input",{bubbles:true}));const status=$(which==="start"?"musicIntroStartStatus":"musicIntroEndStatus");if(status)status.textContent="نقطه ثبت شد و هنگام ذخیره نگهداری می‌شود."; }
+}
+function musicStudioInsertTimestamp(){
+ const audio=$("musicStudioEditorAudio"),field=$("musicSongLyrics");
+ if(!audio||!audio.src||!field){alert("ابتدا فایل صوتی را انتخاب کن و سپس پخش آن را شروع کن.");return}
+ const caret=field.selectionStart??field.value.length,lineStart=field.value.lastIndexOf("\n",Math.max(0,caret-1))+1;
+ const found=field.value.indexOf("\n",lineStart),lineEnd=found<0?field.value.length:found;
+ const oldLine=field.value.slice(lineStart,lineEnd),cleanLine=oldLine.replace(/^\d{1,2}:[0-5]\d(?:\.\d{1,2})?\s*\|\s*/,"");
+ const prefix=musicStudioFormatPreciseTimestamp(audio.currentTime)+" | ";
+ field.value=field.value.slice(0,lineStart)+prefix+cleanLine+field.value.slice(lineEnd);
+ const nextCaret=lineStart+prefix.length+Math.max(0,caret-lineStart);field.focus();field.setSelectionRange(nextCaret,nextCaret);
+ musicStudioRenderLyricCueBuilder();
+}
+function musicStudioInsertChord(){
+  const field=$("musicSongLyrics"),chord=musicStudioReadChord("musicSong");
+  if(!musicStudioChordValid(chord)||!field){alert("نت پایه و نوع آکورد را انتخاب کن.");return}
+  const token="["+chord+"]",start=field.selectionStart??field.value.length,end=field.selectionEnd??start;
+  const selected=field.value.slice(start,end);
+  field.value=field.value.slice(0,start)+token+field.value.slice(start);
+  const next=start+token.length;field.focus();
+  if(selected)field.setSelectionRange(next,next+selected.length);
+  else field.setSelectionRange(next,next);
+  musicStudioRenderLyricCueBuilder();
+}
+
+function musicStudioHandleClick(event){if(event.target.closest("[data-music-flow-top]")){const scroller=$("msFullLyricsScroll");if(scroller)scroller.scrollTo({top:0,behavior:"smooth"});return}const cueLine=event.target.closest("[data-music-cue-line]");if(cueLine&&$("musicSongLyrics")){musicStudioSelectCueLine(Number(cueLine.dataset.musicCueLine));return}if(event.target.closest("[data-music-open-cue-builder]")){const panel=$("musicLyricCueBuilder");if(panel){panel.hidden=!panel.hidden;if(!panel.hidden)musicStudioRenderLyricCueBuilder();}return}if(event.target.closest("[data-music-record-cue]")){musicStudioRecordLyricCue();return}if(event.target.closest("[data-music-clear-cue-selection]")){musicStudioEditorCueStart=-1;musicStudioEditorCueEnd=-1;musicStudioRenderLyricCueBuilder();return}if(event.target.closest("[data-music-remove-last-cue]")){musicStudioEditorCueRanges.pop();musicStudioRenderLyricCueBuilder();return}const removeCue=event.target.closest("[data-music-remove-cue]");if(removeCue){musicStudioRemoveLyricCue(Number(removeCue.dataset.musicRemoveCue));return}const lyricRow=event.target.closest("[data-lyric-index]");if(lyricRow&&$("musicStudioPlayerLayer")){const index=Number(lyricRow.dataset.lyricIndex);if(Number.isInteger(index)&&index>=0&&index<musicStudioPlayerLines.length){const audio=$("musicStudioAudio");if(audio)audio.pause();musicStudioUpdateLines(Math.floor(index/2)*2);musicStudioSelectedLineIndex=index;musicStudioHighlightFullLyrics();const cue=$("msPerformanceCue");if(cue)cue.textContent="خط "+(index+1)+" انتخاب شد؛ زمان آهنگ را تنظیم و همگام‌سازی کن.";musicStudioMarkPerformanceDirty("متن انتخاب شد؛ برای ثبت زمان از دکمهٔ همگام‌سازی استفاده کن.");}return}if(event.target.closest("[data-music-player-sync-line]")){musicStudioSyncSelectedLineToAudio();return}if(event.target.closest("[data-music-player-jump-line]")){musicStudioJumpToSelectedLine();return}if(event.target.closest("[data-music-player-save]")){musicStudioSavePerformanceEdits();return}
+ if(event.target.closest("[data-music-intro-chord-add]")){musicStudioAddIntroChord();return}
+ const introChordAction=event.target.closest("[data-music-intro-chord-action]");if(introChordAction){musicStudioChangeIntroChord(Number(introChordAction.dataset.index),introChordAction.dataset.musicIntroChordAction);return}
+ const introCapture=event.target.closest("[data-music-capture-intro-time]");if(introCapture){musicStudioCaptureIntroTime(introCapture.dataset.musicCaptureIntroTime);return}
+ if(event.target.closest("[data-music-insert-chord]")){musicStudioInsertChord();return}
+ if(event.target.closest("[data-music-insert-time]")){musicStudioInsertTimestamp();return}
+ const open=event.target.closest("[data-open-song-studio]");if(open){musicStudioHome();return}
+ const create=event.target.closest("[data-music-song-new]");if(create){musicStudioEditor("");return}
+ const edit=event.target.closest("[data-music-song-edit]");if(edit){musicStudioEditor(edit.dataset.musicSongEdit);return}
+ const play=event.target.closest("[data-music-song-play]");if(play){musicStudioPlayer(play.dataset.musicSongPlay);return}
+ if(event.target.closest("[data-music-studio-home]")){musicStudioHome(true);return}
+ if(event.target.closest("[data-music-player-close]")){if(musicStudioPerformanceDirty&&!confirm("تغییرات اجرا هنوز ذخیره نشده‌اند. بدون ذخیره خارج می‌شوی؟"))return;musicStudioStopPlayer();backPanel();return}
+ if(event.target.closest("[data-music-player-prev]")){const cues=musicStudioActiveSong?.lyricCues||[];if(cues.length){const target=Math.max(0,musicStudioCurrentCueIndex<0?0:musicStudioCurrentCueIndex-1),audio=$("musicStudioAudio");if(audio?.src){audio.pause();audio.currentTime=cues[target].time;musicStudioSyncFromAudio();}return}musicStudioUpdateLines(musicStudioCurrentLineIndex-2);musicStudioRenderChord(musicStudioLineChord(musicStudioPlayerLines[musicStudioCurrentLineIndex])||musicStudioLineChord(musicStudioPlayerLines[musicStudioCurrentLineIndex+1]),false);return}
+ if(event.target.closest("[data-music-player-next]")){const cues=musicStudioActiveSong?.lyricCues||[];if(cues.length){const target=Math.min(cues.length-1,Math.max(0,musicStudioCurrentCueIndex+1)),audio=$("musicStudioAudio");if(audio?.src){audio.pause();audio.currentTime=cues[target].time;musicStudioSyncFromAudio();}return}musicStudioUpdateLines(musicStudioCurrentLineIndex+2);musicStudioRenderChord(musicStudioLineChord(musicStudioPlayerLines[musicStudioCurrentLineIndex])||musicStudioLineChord(musicStudioPlayerLines[musicStudioCurrentLineIndex+1]),false);return}
+ if(event.target.closest("[data-music-player-silent]")){musicStudioToggleSilent();return}
+}
+function musicStudioHandleChange(event){
+ const target=event.target;
+ if(target.id==="musicSongLyrics"){musicStudioRenderLyricCueBuilder();return}
+ if(target.id==="musicStudioLyricsFile"){
+  if(event.type!=="change")return;
+  const file=target.files?.[0],field=$("musicSongLyrics");if(!file||!field)return;
+  const reader=new FileReader();
+  reader.onload=()=>{field.value=String(reader.result||"").replace(/^\uFEFF/,"");musicStudioRenderLyricCueBuilder();};
+  reader.onerror=()=>alert("خواندن فایل متن ممکن نشد.");
+  reader.readAsText(file,"UTF-8");return;
+ }
+ if(target.id==="musicStudioAudioFile"){
+  if(event.type!=="change")return;
+  const file=target.files?.[0];if(!file)return;
+  const status=$("musicStudioAudioStatus");if(status)status.textContent="در حال ذخیره فایل روی همین دستگاه…";
+  musicStudioStoreAudio(musicStudioCurrentId,file).then(()=>{
+   musicStudioPendingAudioName=file.name;
+   const preview=$("musicStudioEditorAudio");
+   if(preview){if(musicStudioEditorAudioUrl)URL.revokeObjectURL(musicStudioEditorAudioUrl);musicStudioEditorAudioUrl=URL.createObjectURL(file);preview.src=musicStudioEditorAudioUrl;preview.load();}
+   if(status)status.textContent="فایل ذخیره شد: "+file.name;
+  }).catch(error=>{if(status)status.textContent=error?.message||"ذخیره فایل ممکن نشد.";});
+  return;
+ }
+ if(target.id==="msSpeed"){
+  const audio=$("musicStudioAudio"),speed=Number(target.value)||1;
+  if(audio){audio.playbackRate=speed;audio.preservesPitch=true;audio.webkitPreservesPitch=true}
+ }
+}
+
+document.addEventListener("click",musicStudioHandleClick);
+document.addEventListener("input",musicStudioHandleChange);document.addEventListener("change",musicStudioHandleChange);
+$("featureBody").addEventListener("submit",event=>{if(event.target.id==="musicSongForm"){event.preventDefault();musicStudioSaveSong(event.target)}});
+
+
 function toggleFavorite(name){const list=read(STORE.favorites,[]),i=list.indexOf(name);if(i>=0)list.splice(i,1);else list.push(name);write(STORE.favorites,list);return i<0}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(v){return escapeHtml(v)}
 function bookingForm(service,category=currentCategory){currentService=service;const profile=read(STORE.profile,{});openPanel("ثبت درخواست · "+service,`<p>این فرم درخواست شما را روی همین دستگاه ذخیره می‌کند؛ ثبت درخواست به‌معنی تأیید رزرو نیست و برای هماهنگی نهایی باید با ارائه‌دهنده خدمت ارتباط برقرار شود.</p><form id="bookingForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" required value="${escapeAttr(profile.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" value="${escapeAttr(profile.phone||"")}" placeholder="شماره تماس"></label><div class="feature-inline"><label>تاریخ مراسم<input name="date" type="date"></label><label>ساعت پیشنهادی<input name="time" type="time"></label></div><label>تعداد مهمانان (در صورت نیاز)<input name="guests" type="number" min="1" placeholder="مثلاً ۱۰۰"></label><label>بودجه تقریبی (اختیاری)<input name="budget" placeholder="مثلاً ۲۰ تا ۳۰ میلیون تومان"></label><label>توضیحات و خواسته‌ها<textarea name="note" placeholder="جزئیات موردنظرت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست روی دستگاه</button></form>`)}
@@ -1240,5 +2444,7 @@ window.hamahangHandleBack=function(){
 };
 renderSlide();
 </script>
+<script src="assets/music-chords/guitar-library.js" defer></script>
+<script src="assets/music-chords/chord-finder.js" defer></script>
 </body>
 </html>
