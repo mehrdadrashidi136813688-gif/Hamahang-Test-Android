@@ -1630,13 +1630,14 @@ function musicStudioToggleAnalysis(enabled){
  musicStudioSyncFromAudio();
 }
 function musicStudioStopPlayer(){
- const playerLayer=$("musicStudioPlayerLayer");if(playerLayer)playerLayer.remove();
+ const playerLayer=$("musicStudioPlayerLayer");
  if(musicStudioSilentTimer){clearInterval(musicStudioSilentTimer);musicStudioSilentTimer=null}
  musicStudioAnalysisEnabled=false;musicStudioDetectedChord="";
  if(musicStudioAnalysisFrame){cancelAnimationFrame(musicStudioAnalysisFrame);musicStudioAnalysisFrame=null}
  const audio=$("musicStudioAudio");if(audio){audio.pause();audio.removeAttribute("src");audio.load()}
  if(musicStudioAudioContext){const ctx=musicStudioAudioContext;musicStudioAudioContext=null;musicStudioAudioSource=null;musicStudioAnalyser=null;musicStudioAnalyserData=null;ctx.close().catch(()=>{})}
  if(musicStudioAudioUrl){URL.revokeObjectURL(musicStudioAudioUrl);musicStudioAudioUrl=""}
+ if(playerLayer)playerLayer.remove();
  musicStudioActiveSong=null;musicStudioPlayerLines=[];musicStudioPlayerSections=[];musicStudioCurrentLineIndex=0;musicStudioCurrentChord="";
 }
 async function musicStudioPlayer(id){
