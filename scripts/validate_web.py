@@ -54,6 +54,10 @@ required.update({
     "chord picker": 'id="musicSongChordPicker"',
     "insert chord at cursor": "function musicStudioInsertChord(",
     "clear lyric writing area": 'class="ms-lyrics-input"',
+    "intro progression selector": 'id="musicIntroChordPicker"',
+    "add intro chord button": "data-music-intro-chord-add",
+    "ordered intro chord chips": 'id="musicIntroChordList"',
+    "intro chord reordering": "function musicStudioChangeIntroChord(",
 })
 
 missing = [label for label, token in required.items() if token not in source]
