@@ -1497,6 +1497,60 @@ function musicStudioParseLyrics(text){
   return match?{time:Number(match[1])*60+Number(match[2])+(Number(match[3]||0)/100),text:match[4]}:{time:null,text:raw};
  });
 }
+
+function musicStudioRenderLyricCueBuilder(){
+ const host=$("musicLyricCueLines"),rangesHost=$("musicLyricCueRanges"),status=$("musicLyricCueStatus"),field=$("musicSongLyrics");
+ if(!host||!field)return;
+ const lines=musicStudioParseLyrics(field.value);
+ host.innerHTML=lines.map((line,index)=>{
+  const selected=index===musicStudioEditorCueStart||index===musicStudioEditorCueEnd;
+  const inRange=musicStudioEditorCueStart>=0&&musicStudioEditorCueEnd>=musicStudioEditorCueStart&&index>=musicStudioEditorCueStart&&index<=musicStudioEditorCueEnd;
+  return '<button type="button" class="ms-lyric-cue-line '+(selected?(index===musicStudioEditorCueStart?'is-start':'is-end'):(inRange?'is-in-range':''))+'" data-music-cue-line="'+index+'">'+escapeHtml(line.text)+'</button>';
+ }).join("");
+ if(rangesHost){
+  rangesHost.innerHTML=musicStudioEditorCueRanges.map((cue,index)=>{
+   const first=lines[cue.from]?.text||"خط انتخابی";
+   const last=lines[cue.to]?.text||"";
+   const next=lines[cue.to+1]?.text||"";
+   return '<div class="ms-lyric-cue-item"><span><strong>بخش '+(index+1)+'</strong><br>'+escapeHtml(first)+(cue.to>cue.from?' … '+escapeHtml(last):'')+(next?' <small>بعدی: '+escapeHtml(next)+'</small>':'')+'</span><button type="button" data-music-remove-cue="'+index+'" aria-label="حذف بخش">×</button></div>';
+  }).join("");
+ }
+ if(status){
+  if(!lines.length)status.textContent="ابتدا متن ترانه را وارد کن.";
+  else if(musicStudioEditorCueStart<0)status.textContent=musicStudioEditorCueRanges.length?"بخش‌های ثبت‌شده آماده‌اند. برای افزودن بخش بعدی، خط شروع و پایان را لمس کن.":"اولین خط و آخرین خطی را که باید با هم دیده شوند انتخاب کن.";
+  else if(musicStudioEditorCueEnd<0)status.textContent="خط شروع انتخاب شد؛ حالا آخرین خط این بخش را لمس کن.";
+  else status.textContent="بازه انتخاب شد؛ خط بعدی هم در اجرا به‌عنوان پیش‌نمایش نشان داده می‌شود.";
+ }
+}
+function musicStudioSelectCueLine(index){
+ const field=$("musicSongLyrics"),lines=field?musicStudioParseLyrics(field.value):[];
+ if(!Number.isInteger(index)||index<0||index>=lines.length)return;
+ if(musicStudioEditorCueStart<0||musicStudioEditorCueEnd>=0){musicStudioEditorCueStart=index;musicStudioEditorCueEnd=-1;}
+ else{
+  musicStudioEditorCueEnd=index;
+  if(musicStudioEditorCueEnd<musicStudioEditorCueStart)[musicStudioEditorCueStart,musicStudioEditorCueEnd]=[musicStudioEditorCueEnd,musicStudioEditorCueStart];
+ }
+ musicStudioRenderLyricCueBuilder();
+}
+function musicStudioRecordLyricCue(){
+ const audio=$("musicStudioEditorAudio"),field=$("musicSongLyrics"),lines=field?musicStudioParseLyrics(field.value):[];
+ const status=$("musicLyricCueStatus");
+ if(!audio?.src||!Number.isFinite(audio.currentTime)){if(status)status.textContent="اول فایل آهنگ را انتخاب و پخش کن.";return}
+ if(musicStudioEditorCueStart<0||musicStudioEditorCueEnd<0){if(status)status.textContent="ابتدا خط شروع و خط پایان این بخش را انتخاب کن.";return}
+ if(musicStudioEditorCueEnd>=lines.length){if(status)status.textContent="متن تغییر کرده؛ دوباره بازه را انتخاب کن.";return}
+ const last=musicStudioEditorCueRanges[musicStudioEditorCueRanges.length-1];
+ if(last&&audio.currentTime<=last.time){if(status)status.textContent="این بخش باید بعد از بخش قبلی در آهنگ قرار بگیرد.";return}
+ if(last&&musicStudioEditorCueStart<=last.to){if(status)status.textContent="بخش تازه باید از ادامهٔ متن شروع شود، نه از خط‌های بخش قبلی.";return}
+ musicStudioEditorCueRanges.push({time:audio.currentTime,from:musicStudioEditorCueStart,to:musicStudioEditorCueEnd});
+ musicStudioEditorCueStart=-1;musicStudioEditorCueEnd=-1;
+ musicStudioRenderLyricCueBuilder();
+ if(status)status.textContent="این بخش به همین لحظه از آهنگ وصل شد؛ خط بعدی هم در پیش‌نمایش اجرا می‌آید.";
+}
+function musicStudioRemoveLyricCue(index){
+ if(!Number.isInteger(index)||index<0||index>=musicStudioEditorCueRanges.length)return;
+ musicStudioEditorCueRanges.splice(index,1);
+ musicStudioRenderLyricCueBuilder();
+}
 function musicStudioParseSections(text){
  return String(text||"").split(/\r?\n/).map(raw=>raw.trim()).filter(Boolean).map(raw=>{
   const match=raw.match(/^(\d{1,2}):([0-5]\d)\s*-\s*(\d{1,2}):([0-5]\d)\s*\|\s*(.+)$/);
@@ -1529,22 +1583,13 @@ function musicStudioSaveSong(form){
   const lyricLeadSeconds=Math.max(0,Math.min(5,Number.isFinite(Number(data.lyricLeadSeconds))?Number(data.lyricLeadSeconds):3));
   const chordLeadSeconds=Math.max(0,Math.min(2,Number.isFinite(Number(data.chordLeadSeconds))?Number(data.chordLeadSeconds):0.5));
   const playIntroChords=data.playIntroChords==="yes";
- if(!Number.isFinite(introEnd)||introEnd<=introStart){alert("زمان پایان مقدمه باید از زمان شروع آن بیشتر باشد.");return}
  const introChords=String(data.introChords||"").trim().split(/\s+/).filter(Boolean);
+ if((introChords.length||introEnd>0)&&introEnd<=introStart){alert("اگر برای مقدمه آکورد ثبت می‌کنی، نقطهٔ شروع و پایان آن را با پخش آهنگ مشخص کن.");return}
  const invalidIntroChords=introChords.filter(chord=>!musicStudioChordValid(chord));
  if(invalidIntroChords.length){alert("این آکوردها قابل تشخیص نیستند: "+invalidIntroChords.join(", ")+". نام آکوردها را مانند G#m یا F# وارد کن.");return}
- const lyricRows=lyrics.split(/\r?\n/);
- const firstLineIndex=lyricRows.findIndex(line=>line.trim());
- const syncFirstLyric=data.syncFirstLyricToIntroEnd==="yes";
- if(firstLineIndex>=0){
-  const firstText=lyricRows[firstLineIndex].trim().replace(/^\d{1,2}:[0-5]\d(?:\.\d{1,2})?\s*\|\s*/,"");
-  if(syncFirstLyric||!/^\d{1,2}:[0-5]\d(?:\.\d{1,2})?\s*\|/.test(lyricRows[firstLineIndex].trim())){
-   lyricRows[firstLineIndex]=musicStudioFormatSeconds(introEnd)+" | "+firstText;
-   lyrics=lyricRows.join("\n");
-  }
- }
+ const syncFirstLyric=false;
  const instrumentalParts=[];
- if(introChords.length)instrumentalParts.push(musicStudioFormatSeconds(introStart)+"-"+musicStudioFormatSeconds(introEnd)+" | "+introChords.join(" "));
+ if(introChords.length&&introEnd>introStart)instrumentalParts.push(musicStudioFormatSeconds(introStart)+"-"+musicStudioFormatSeconds(introEnd)+" | "+introChords.join(" "));
  const otherInstrumental=String(data.instrumental||"").trim();
  if(otherInstrumental)instrumentalParts.push(otherInstrumental);
  const instrumental=instrumentalParts.join("\n");
@@ -1552,7 +1597,9 @@ function musicStudioSaveSong(form){
  if(!parsed.length){alert("حداقل یک خط متن لازم است.");return}
  const list=musicStudioSongs(),index=list.findIndex(x=>x.id===musicStudioCurrentId);
  const old=index>=0?list[index]:{};
- const song={...old,id:musicStudioCurrentId,title:String(data.title||"").trim(),artist:String(data.artist||"").trim(),bpm,meter:String(data.meter||"4/4"),rhythm:String(data.rhythm||"").trim(),lyrics,instrumental,introStartSeconds:introStart,introEndSeconds:introEnd,introChords:introChords.join(" "),lyricLeadSeconds,chordLeadSeconds,chordSpeed:Math.max(0.5,Math.min(2,Number(old.chordSpeed??1)||1)),playIntroChords,syncFirstLyricToIntroEnd:syncFirstLyric,audioName:musicStudioPendingAudioName||old.audioName||"",updatedAt:new Date().toISOString()};
+ const cueLines=musicStudioParseLyrics(lyrics);
+ const lyricCues=musicStudioEditorCueRanges.filter(cue=>cue.from>=0&&cue.to>=cue.from&&cue.to<cueLines.length).map(cue=>({time:cue.time,from:cue.from,to:cue.to}));
+ const song={...old,id:musicStudioCurrentId,title:String(data.title||"").trim(),artist:String(data.artist||"").trim(),bpm,meter:String(data.meter||"4/4"),rhythm:String(data.rhythm||"").trim(),lyrics,instrumental,introStartSeconds:introStart,introEndSeconds:introEnd,introChords:introChords.join(" "),lyricCues,lyricLeadSeconds,chordLeadSeconds,chordSpeed:Math.max(0.5,Math.min(2,Number(old.chordSpeed??1)||1)),playIntroChords,syncFirstLyricToIntroEnd:false,audioName:musicStudioPendingAudioName||old.audioName||"",updatedAt:new Date().toISOString()};
  if(index>=0)list[index]=song;else list.unshift(song);
  write(MUSIC_STUDIO_KEY,list);
  musicStudioPendingAudioName="";
@@ -2036,7 +2083,7 @@ function musicStudioCaptureIntroTime(which){
  const audio=$("musicStudioEditorAudio");
  const field=$(which==="start"?"musicIntroStartSeconds":"musicIntroEndSeconds");
  if(!audio||!audio.src||!Number.isFinite(audio.currentTime)){alert("ابتدا فایل موسیقی را انتخاب کن و پخش آن را شروع کن.");return}
- if(field){field.value=String(Math.round(audio.currentTime));field.dispatchEvent(new Event("input",{bubbles:true}));}
+ if(field){field.value=String(Math.round(audio.currentTime));field.dispatchEvent(new Event("input",{bubbles:true}));const status=$(which==="start"?"musicIntroStartStatus":"musicIntroEndStatus");if(status)status.textContent="نقطه ثبت شد و هنگام ذخیره نگهداری می‌شود."; }
 }
 function musicStudioInsertTimestamp(){
  const audio=$("musicStudioEditorAudio"),field=$("musicSongLyrics");
@@ -2047,6 +2094,7 @@ function musicStudioInsertTimestamp(){
  const prefix=musicStudioFormatPreciseTimestamp(audio.currentTime)+" | ";
  field.value=field.value.slice(0,lineStart)+prefix+cleanLine+field.value.slice(lineEnd);
  const nextCaret=lineStart+prefix.length+Math.max(0,caret-lineStart);field.focus();field.setSelectionRange(nextCaret,nextCaret);
+ musicStudioRenderLyricCueBuilder();
 }
 function musicStudioInsertChord(){
   const field=$("musicSongLyrics"),chord=musicStudioReadChord("musicSong");
@@ -2057,6 +2105,7 @@ function musicStudioInsertChord(){
   const next=start+token.length;field.focus();
   if(selected)field.setSelectionRange(next,next+selected.length);
   else field.setSelectionRange(next,next);
+  musicStudioRenderLyricCueBuilder();
 }
 
 function musicStudioHandleClick(event){const lyricRow=event.target.closest("[data-lyric-index]");if(lyricRow&&$("musicStudioPlayerLayer")){const index=Number(lyricRow.dataset.lyricIndex);if(Number.isInteger(index)&&index>=0&&index<musicStudioPlayerLines.length){const audio=$("musicStudioAudio");if(audio)audio.pause();musicStudioUpdateLines(Math.floor(index/2)*2);musicStudioSelectedLineIndex=index;musicStudioHighlightFullLyrics();const cue=$("msPerformanceCue");if(cue)cue.textContent="خط "+(index+1)+" انتخاب شد؛ زمان آهنگ را تنظیم و همگام‌سازی کن.";musicStudioMarkPerformanceDirty("متن انتخاب شد؛ برای ثبت زمان از دکمهٔ همگام‌سازی استفاده کن.");}return}if(event.target.closest("[data-music-player-sync-line]")){musicStudioSyncSelectedLineToAudio();return}if(event.target.closest("[data-music-player-jump-line]")){musicStudioJumpToSelectedLine();return}if(event.target.closest("[data-music-player-save]")){musicStudioSavePerformanceEdits();return}
