@@ -56,7 +56,6 @@ required.update({
     "tap anchors sorted by text line": '.sort((a,b)=>a.index-b.index)',
     "tap-to-sync lyric rows": 'role="button" tabindex="0"',
     "dedicated chord finder entry": "data-open-chord-finder",
-    "four chord finder services": 'data-chord-service="library"',
     "chord finder cleanup bridge": "window.musicChordFinderStop",
 
 })
@@ -104,6 +103,10 @@ if any(len(item.get("frets", [])) != 6 or len(item.get("fingers", [])) != 6 for 
     raise SystemExit("ERROR: every chord voicing must define six strings and finger positions")
 chord_finder_checks = {
     "chord finder home page": "function homePanel()",
+    "chord library service card": 'data-chord-service="library"',
+    "live chord service card": 'data-chord-service="live"',
+    "file chord service card": 'data-chord-service="file"',
+    "personal chordbook service card": 'data-chord-service="book"',
     "guitar chord library": "function libraryPanel()",
     "live chord recognition": "function startLive()",
     "audio-file chord analysis": "function startFileAnalysis()",
