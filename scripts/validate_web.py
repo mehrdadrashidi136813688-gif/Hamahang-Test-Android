@@ -44,8 +44,13 @@ if missing:
 music_nav = re.search(r'<div class="dj-bottom-nav"[^>]*>([\s\S]*?)</div>', source)
 expected_music_nav = ["profile", "categories", "favorites", "requests", "home"]
 actual_music_nav = re.findall(r'data-dj-nav="([^"]+)"', music_nav.group(1)) if music_nav else []
-if actual_music_nav != expected_music_nav:
-    raise SystemExit("ERROR: music bottom-navigation actions do not match the artwork hit areas")
+expected_music_nav_labels = [
+    ("profile", "پروفایل"), ("categories", "دسته‌بندی"),
+    ("favorites", "علاقه‌مندی‌ها"), ("requests", "رزروها"), ("home", "خانه"),
+]
+actual_music_nav_labels = re.findall(r'data-dj-nav="([^"]+)" aria-label="([^"]+)"', music_nav.group(1)) if music_nav else []
+if actual_music_nav != expected_music_nav or actual_music_nav_labels != expected_music_nav_labels:
+    raise SystemExit("ERROR: music bottom-navigation actions/labels do not match the artwork hit areas")
 
 # The native WebView must request Android microphone permission and grant the audio-capture resource.
 manifest_path = ROOT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
