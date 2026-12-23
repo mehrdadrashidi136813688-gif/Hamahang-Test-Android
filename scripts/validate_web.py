@@ -40,6 +40,7 @@ required.update({
     "silent chord progression": "function musicStudioToggleSilent(",
     "instrumental chord analysis": "function musicStudioDetectRegisteredChord(",
     "lyric timestamp capture": "data-music-insert-time",
+    "guitar rhythm pattern": 'name="rhythm"',
 })
 
 missing = [label for label, token in required.items() if token not in source]
