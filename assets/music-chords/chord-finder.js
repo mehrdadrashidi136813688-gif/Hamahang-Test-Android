@@ -72,7 +72,21 @@ function renderLibrary(){
  if(search&&search.value)filterLibrary(search.value);
 }
 function filterLibrary(query){
- const q=String(query||"").trim().toLowerCase();
+ const raw=String(query||"").trim(),q=raw.toLowerCase();
+ const match=raw.match(/^([A-G](?:#|b)?)(.*)$/i);
+ if(match){
+  const rootToken=match[1].toUpperCase();
+  const foundRoot=ROOTS.find(item=>item.name.toUpperCase()===rootToken||(item.aliases||[]).some(alias=>alias.toUpperCase()===rootToken));
+  if(foundRoot){
+   activeRoot=foundRoot.name;
+   const suffix=match[2].trim().toLowerCase();
+   const foundQuality=QUALITIES.find(item=>item.suffix.toLowerCase()===suffix||item.id.toLowerCase()===suffix);
+   if(foundQuality)activeChordId=chordId(activeRoot,foundQuality.id);
+   else if(!suffix)activeChordId=chordId(activeRoot,"major");
+   renderLibrary();
+   return;
+  }
+ }
  document.querySelectorAll("[data-chord-choice]").forEach(card=>{
   const id=card.dataset.chordChoice||"",parts=parseChordId(id),root=getRoot(parts.root),quality=getQuality(parts.quality);
   const names=[chordName(parts.root,quality),quality.label,parts.root,...(root.aliases||[])].join(" ").toLowerCase();
@@ -121,6 +135,8 @@ function saveChord(id){
  else{values.push(id);saveChords(values);}
  const p=parseChordId(id),quality=getQuality(p.quality),detail=document.getElementById("musicChordDetail");
  if(detail&&p.root===activeRoot)detail.innerHTML=chordDetail(p.root,quality);
+ const button=document.querySelector('[data-chord-save="'+id.replace(/"/g,"\\\"")+'"]');
+ if(button){const active=savedChords().includes(id);button.textContent=active?"★ ذخیره‌شده":"☆ افزودن به دفترچه";button.classList.toggle("is-saved",active);}
 }
 function showBookChord(id){
  const p=parseChordId(id),root=getRoot(p.root),quality=getQuality(p.quality);
