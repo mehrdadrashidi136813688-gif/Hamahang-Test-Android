@@ -810,6 +810,42 @@ button{cursor:pointer}
 .music-tuner-privacy{margin:0;color:#bfaecb;font-size:9px;line-height:1.9}
 @media(min-width:420px){.music-tuner-card{padding:15px}.music-tuner-note{font-size:76px}}
 
+
+/* دفتر آهنگ؛ نمایش اجرای زنده و تنظیم نشان‌های متن/آکورد */
+.music-songbook{display:grid;gap:11px;padding:12px;border:1px solid #dfbd7266;border-radius:18px;background:linear-gradient(155deg,#21152f,#130d1d);color:#fff3d4}
+.music-songbook-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.music-songbook-head strong{font-size:14px;color:#ffe8b1}
+.music-songbook-head small{font-size:9px;color:#cbbbd5}
+.music-songbook-field{display:grid;gap:5px;color:#e8d9ed;font-size:10px}
+.music-songbook input[type=text],.music-songbook textarea{width:100%;min-width:0;border:1px solid #d8b96d55;border-radius:10px;background:#ffffff0b;color:#fff4db;padding:10px;font:inherit;line-height:1.8}
+.music-songbook textarea{min-height:112px;resize:vertical}
+.music-songbook input[type=file]{width:100%;font-size:10px;color:#d9c9e2}
+.music-songbook-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.music-songbook-btn{min-height:40px;padding:8px 10px;border:1px solid #d9b96d88;border-radius:11px;background:linear-gradient(135deg,#725337,#50345f);color:#fff0c7;font-size:10px;font-weight:800}
+.music-songbook-btn.secondary{background:#ffffff0b;border-color:#ffffff30;color:#eadcf0}
+.music-songbook-btn:disabled{opacity:.4}
+.music-songbook-player{display:grid;gap:8px;padding:10px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08}
+.music-songbook-player audio{width:100%;height:34px}
+.music-songbook-player-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.music-songbook-offset{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;color:#d7c6df;font-size:10px}
+.music-songbook-offset input{width:100%;accent-color:#e0bd72}
+.music-songbook-stage{position:relative;min-height:160px;max-height:34vh;overflow:auto;display:grid;align-content:start;gap:8px;padding:12px;border:1px solid #e0bd7266;border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#493252,#1a1125 75%)}
+.music-songbook-live-line{display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px;padding:8px;border-radius:10px;color:#f8edda;font-size:16px;line-height:1.9;text-align:center;transition:background .15s}
+.music-songbook-live-line.active{background:#e0bd7220;outline:1px solid #e0bd7277;color:#ffe6a3;font-size:19px;font-weight:900}
+.music-songbook-live-chord{flex:0 0 auto;min-width:36px;padding:3px 7px;border-radius:8px;background:#e0bd7220;color:#ffdc8c;font-size:12px;font-weight:900}
+.music-songbook-next{color:#cbbbd5!important;font-size:13px!important}
+.music-songbook-mini{max-height:115px;overflow:auto;padding:8px;border:1px solid #ffffff18;border-radius:11px;background:#08061066}
+.music-songbook-mini-line{display:flex;gap:7px;align-items:baseline;padding:2px 3px;color:#bbaec7;font-size:8px;line-height:1.8}
+.music-songbook-mini-line.active{color:#ffe5a0;background:#e0bd7218;border-radius:5px}
+.music-songbook-mini-line b{color:#e0bd72;font-size:8px;white-space:nowrap}
+.music-songbook-line-list{display:grid;gap:6px;max-height:180px;overflow:auto}
+.music-songbook-line-row{display:grid;grid-template-columns:28px 1fr 74px 76px;align-items:center;gap:5px;padding:6px;border:1px solid #ffffff16;border-radius:9px;background:#ffffff07}
+.music-songbook-line-row input{min-width:0;width:100%;padding:7px 5px;border:1px solid #ffffff20;border-radius:7px;background:#100b18;color:#fff0cc;font:inherit;font-size:9px}
+.music-songbook-line-row small{color:#cdbbd6;font-size:8px;text-align:center}
+.music-songbook-line-row button{border:1px solid #d8b96d66;border-radius:7px;background:#d8b96d18;color:#ffe6a5;padding:6px 2px;font-size:8px}
+.music-songbook-help{margin:0;color:#bfaecb;font-size:9px;line-height:1.8}
+@media(min-width:420px){.music-songbook{padding:15px}.music-songbook-live-line{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -1302,10 +1338,12 @@ function musicTunerPanel(){
  '</div>'+
  '<div class="music-tuner-target" id="musicTunerTarget">حالت کروماتیک: نزدیک‌ترین نت به صدای ورودی نمایش داده می‌شود.</div>'+
  '<div class="music-tuner-actions"><button type="button" class="music-tuner-start" id="musicTunerStart">فعال‌کردن میکروفون</button><button type="button" class="music-tuner-stop" id="musicTunerStop" disabled>توقف</button></div>'+
+ '<button type="button" class="music-songbook-btn" id="musicSongbookOpen">♫ دفتر آهنگ · متن، آکورد و هماهنگی با پخش</button>'+
  '<p class="music-tuner-privacy">حریم خصوصی: صدا فقط در حافظه موقت دستگاه تحلیل می‌شود؛ هیچ صدایی ضبط، ذخیره یا به سرور ارسال نمی‌شود. برای استفاده، اجازه میکروفون لازم است.</p>'+
  '</div>';
  openPanel("تیونر دیجیتال ساز",markup);
  $("musicTunerStart")?.addEventListener("click",startMusicTuner);
+ $("musicSongbookOpen")?.addEventListener("click",musicSongbookPanel);
  $("musicTunerStop")?.addEventListener("click",()=>stopMusicTuner());
  $("musicTunerInstrument")?.addEventListener("change",musicTunerUpdateTarget);
  $("musicTunerReference")?.addEventListener("change",musicTunerUpdateTarget);
@@ -1884,6 +1922,94 @@ $("featureBody").addEventListener("change",async e=>{
     finally{URL.revokeObjectURL(url);}
   }catch(err){output.textContent=err.name==="NotFoundException"?"هیچ QR یا بارکدی در تصویر پیدا نشد.":"خواندن تصویر ناموفق بود: "+(err.message||"");}
 });
+
+/* دفتر آهنگ هماهنگ: متن و آکورد هم‌ردیف، نشان زمانی دستی و پخش محلی */
+const MUSIC_SONGBOOK_KEY="hamahang.musicSongbook.v1";
+let musicSongbookAudioUrl=null,musicSongbookRows=[],musicSongbookCurrent=0,musicSongbookOffset=0;
+function musicSongbookRead(){try{return JSON.parse(localStorage.getItem(MUSIC_SONGBOOK_KEY)||"null")||{title:"",lyrics:"",chords:"",marks:[]}}catch(e){return{title:"",lyrics:"",chords:"",marks:[]}}}
+function musicSongbookSaveData(data){try{localStorage.setItem(MUSIC_SONGBOOK_KEY,JSON.stringify(data));return true}catch(e){return false}}
+function musicSongbookBuildRows(lyrics,chords,marks){
+ const a=String(lyrics||"").replace(/\r/g,"").split("\n"),b=String(chords||"").replace(/\r/g,"").split("\n");
+ return a.map((text,i)=>({text:text.trim(),chord:(b[i]||"").trim(),time:Number.isFinite(Number(marks?.[i]))?Number(marks[i]):(i===0?0:null)})).filter((x,i)=>x.text||x.chord);
+}
+function musicSongbookPanel(){
+ stopMusicTuner(false);
+ const saved=musicSongbookRead();
+ const markup='<div class="music-songbook" id="musicSongbook">'+
+ '<div class="music-songbook-head"><strong>دفتر آهنگ</strong><small>اجرای زنده · متن و آکورد</small></div>'+
+ '<label class="music-songbook-field">نام آهنگ<input type="text" id="musicSongTitle" placeholder="نام آهنگ" value="'+escapeAttr(saved.title||"")+'"></label>'+
+ '<label class="music-songbook-field">انتخاب فایل موسیقی از گوشی<input type="file" id="musicSongAudio" accept="audio/*"></label>'+
+ '<div class="music-songbook-player"><audio id="musicSongPlayer" controls preload="metadata"></audio><div class="music-songbook-player-actions"><button class="music-songbook-btn" id="musicSongPlay" type="button">▶ شروع / ادامه</button><button class="music-songbook-btn secondary" id="musicSongPause" type="button">Ⅱ استپ</button><button class="music-songbook-btn secondary" id="musicSongStop" type="button">■ توقف</button></div></div>'+
+ '<div class="music-songbook-offset"><label for="musicSongOffset">اصلاح کلی هم‌زمانی</label><button class="music-songbook-btn secondary" id="musicSongOffsetMinus" type="button">− ۰٫۲۵</button><button class="music-songbook-btn secondary" id="musicSongOffsetPlus" type="button">+ ۰٫۲۵</button></div>'+
+ '<div class="music-songbook-stage" id="musicSongStage"><div class="music-songbook-live-line active">متن آهنگ اینجا هنگام پخش از بالا به پایین نمایش داده می‌شود.</div><div class="music-songbook-live-line music-songbook-next">خط بعدی در این قسمت دیده می‌شود.</div></div>'+
+ '<div class="music-songbook-mini" id="musicSongMini" aria-label="نمای کوچک متن کامل و آکوردها"></div>'+
+ '<div class="music-songbook-grid"><label class="music-songbook-field">متن ترانه؛ هر خط جداگانه<textarea id="musicSongLyrics" placeholder="خط اول ترانه&#10;خط دوم ترانه">'+escapeHtml(saved.lyrics||"")+'</textarea></label><label class="music-songbook-field">آکورد هر خط؛ هم‌ردیف متن<textarea id="musicSongChords" placeholder="Am&#10;F   G">'+escapeHtml(saved.chords||"")+'</textarea></label></div>'+
+ '<div class="music-songbook-grid"><button class="music-songbook-btn" id="musicSongSave" type="button">ذخیره متن و آکوردها</button><button class="music-songbook-btn secondary" id="musicSongBuild" type="button">آماده‌سازی نشان‌ها</button></div>'+
+ '<div class="music-songbook-line-list" id="musicSongLines"></div>'+
+ '<p class="music-songbook-help">روش کار: فایل موسیقی را انتخاب کن، متن و آکوردها را خط‌به‌خط وارد کن و پخش را شروع کن. هرجا خط بعدی باید ظاهر شود، استپ بزن و برای همان خط «ثبت نشان در زمان فعلی» را انتخاب کن. با دکمه‌های اصلاح، نشان همان خط را جلو یا عقب ببر. زمان‌ها و متن روی همین دستگاه ذخیره می‌شوند.</p>'+
+ '</div>';
+ openPanel("دفتر آهنگ",markup);
+ const audio=$("musicSongPlayer"),file=$("musicSongAudio");
+ if(musicSongbookAudioUrl){URL.revokeObjectURL(musicSongbookAudioUrl);musicSongbookAudioUrl=null}
+ file?.addEventListener("change",()=>{const f=file.files?.[0];if(!f)return;if(musicSongbookAudioUrl)URL.revokeObjectURL(musicSongbookAudioUrl);musicSongbookAudioUrl=URL.createObjectURL(f);audio.src=musicSongbookAudioUrl;audio.load();});
+ $("musicSongSave")?.addEventListener("click",musicSongbookSave);
+ $("musicSongBuild")?.addEventListener("click",()=>{musicSongbookSave();musicSongbookRenderLines();});
+ $("musicSongPlay")?.addEventListener("click",()=>{if(!audio.src){alert("ابتدا فایل موسیقی را انتخاب کن.");return}audio.play().catch(()=>alert("پخش موسیقی شروع نشد؛ فایل صوتی را بررسی کن."));});
+ $("musicSongPause")?.addEventListener("click",()=>audio.pause());
+ $("musicSongStop")?.addEventListener("click",()=>{audio.pause();audio.currentTime=0;musicSongbookUpdateLive(0);});
+ $("musicSongOffsetMinus")?.addEventListener("click",()=>musicSongbookAdjust(-0.25));
+ $("musicSongOffsetPlus")?.addEventListener("click",()=>musicSongbookAdjust(0.25));
+ audio?.addEventListener("timeupdate",()=>musicSongbookUpdateLive(audio.currentTime-musicSongbookOffset));
+ audio?.addEventListener("seeked",()=>musicSongbookUpdateLive(audio.currentTime-musicSongbookOffset));
+ musicSongbookRows=musicSongbookBuildRows(saved.lyrics,saved.chords,saved.marks||[]);
+ musicSongbookRenderLines();
+ musicSongbookUpdateLive(0);
+}
+function musicSongbookSave(){
+ const title=$("musicSongTitle")?.value||"",lyrics=$("musicSongLyrics")?.value||"",chords=$("musicSongChords")?.value||"";
+ const old=musicSongbookRead(),rows=musicSongbookBuildRows(lyrics,chords,old.marks||[]);
+ const data={title,lyrics,chords,marks:rows.map(x=>x.time)};
+ if(!musicSongbookSaveData(data)){alert("فضای ذخیره‌سازی دستگاه کافی نیست.");return}
+ musicSongbookRows=rows;
+ const btn=$("musicSongSave");if(btn){btn.textContent="ذخیره شد ✓";setTimeout(()=>{if(btn.isConnected)btn.textContent="ذخیره متن و آکوردها"},1300)}
+ musicSongbookRenderLines();
+}
+function musicSongbookRenderLines(){
+ const box=$("musicSongLines"),mini=$("musicSongMini"),stage=$("musicSongStage");
+ if(!box||!mini||!stage)return;
+ if(!musicSongbookRows.length){const d=musicSongbookRead();musicSongbookRows=musicSongbookBuildRows(d.lyrics,d.chords,d.marks||[])}
+ box.innerHTML=musicSongbookRows.map((r,i)=>'<div class="music-songbook-line-row"><small>'+(i+1)+'</small><span style="font-size:9px;color:#f7ecd7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escapeHtml(r.text||"—")+'</span><small>'+escapeHtml(r.chord||"—")+'</small><button type="button" data-song-mark="'+i+'">ثبت نشان</button></div>').join("");
+ mini.innerHTML=musicSongbookRows.map((r,i)=>'<div class="music-songbook-mini-line" data-song-mini="'+i+'"><b>'+escapeHtml(r.chord||"·")+'</b><span>'+escapeHtml(r.text||"")+'</span></div>').join("");
+ box.querySelectorAll("[data-song-mark]").forEach(btn=>btn.addEventListener("click",()=>musicSongbookSetMark(Number(btn.dataset.songMark))));
+ musicSongbookUpdateLive($("musicSongPlayer")?.currentTime||0);
+}
+function musicSongbookSetMark(index){
+ const audio=$("musicSongPlayer");if(!audio||!musicSongbookRows[index])return;
+ audio.pause();
+ musicSongbookRows[index].time=Math.max(0,audio.currentTime-musicSongbookOffset);
+ const d=musicSongbookRead();d.marks=musicSongbookRows.map(x=>x.time);musicSongbookSaveData(d);
+ musicSongbookCurrent=index;musicSongbookRenderLines();
+ const b=$("musicSongLines")?.querySelector('[data-song-mark="'+index+'"]');if(b)b.textContent="نشان ثبت شد ✓";
+}
+function musicSongbookAdjust(delta){
+ const i=musicSongbookCurrent,audio=$("musicSongPlayer");
+ if(!musicSongbookRows[i])return;
+ const t=Number(musicSongbookRows[i].time);
+ musicSongbookRows[i].time=Math.max(0,(Number.isFinite(t)?t:(audio?.currentTime||0))+delta);
+ const d=musicSongbookRead();d.marks=musicSongbookRows.map(x=>x.time);musicSongbookSaveData(d);
+ musicSongbookRenderLines();musicSongbookUpdateLive((audio?.currentTime||0)-musicSongbookOffset);
+}
+function musicSongbookUpdateLive(time){
+ const stage=$("musicSongStage"),mini=$("musicSongMini");if(!stage||!mini||!musicSongbookRows.length)return;
+ let active=0;
+ for(let i=0;i<musicSongbookRows.length;i++){const t=musicSongbookRows[i].time;if(t!==null&&Number.isFinite(Number(t))&&Number(t)<=time)active=i;}
+ musicSongbookCurrent=active;
+ const current=musicSongbookRows[active],next=musicSongbookRows[active+1];
+ stage.innerHTML='<div class="music-songbook-live-line active"><span class="music-songbook-live-chord">'+escapeHtml(current?.chord||"")+'</span><span>'+escapeHtml(current?.text||"")+'</span></div><div class="music-songbook-live-line music-songbook-next"><span class="music-songbook-live-chord">'+escapeHtml(next?.chord||"")+'</span><span>'+escapeHtml(next?.text||"خط بعدی")+'</span></div>';
+ mini.querySelectorAll("[data-song-mini]").forEach(el=>el.classList.toggle("active",Number(el.dataset.songMini)===active));
+ const activeMini=mini.querySelector('[data-song-mini="'+active+'"]');if(activeMini)activeMini.scrollIntoView({block:"nearest"});
+}
+
 // Import a read-only project payload from a generated photo-project link.
 if(location.hash.startsWith("#hamahang-photo=")){try{const payload=decodeURIComponent(escape(atob(location.hash.slice(16))));const p=JSON.parse(payload);setTimeout(()=>openPanel("پروژه اشتراکی عکاسی",`<p>${escapeHtml(p.title)}</p><div class="feature-list">${p.people.map(n=>`<div class="feature-row">${escapeHtml(n)}</div>`).join("")}</div><div class="feature-muted">این لینک فقط نمایش اطلاعات را فراهم می‌کند؛ همگام‌سازی و ویرایش مشترک بین دستگاه‌ها در این نسخه فعال نیست.</div>`),300)}catch{}}
 // Save an initial preference record and make all screen navigation work without a network.
