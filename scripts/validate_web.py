@@ -33,6 +33,13 @@ required.update({
     "tuner shortcut": "data-open-tuner",
     "tuner microphone access": "navigator.mediaDevices?.getUserMedia",
     "tuner shortcut click handler": "musicTunerPanel();return",
+    "local songbook": 'STORE.musicSongs',
+    "full-screen song performance": "function musicStudioPlayer(",
+    "two-line lyrics display": 'id="msCurrentLine"',
+    "song audio persistence": 'indexedDB.open("hamahang_music_library_v1"',
+    "silent chord progression": "function musicStudioToggleSilent(",
+    "instrumental chord analysis": "function musicStudioDetectRegisteredChord(",
+    "lyric timestamp capture": "data-music-insert-time",
 })
 
 missing = [label for label, token in required.items() if token not in source]
@@ -61,6 +68,20 @@ if 'android.permission.RECORD_AUDIO' not in manifest_source:
     raise SystemExit("ERROR: Android manifest is missing microphone permission")
 if 'PermissionRequest.RESOURCE_AUDIO_CAPTURE' not in activity_source or 'Manifest.permission.RECORD_AUDIO' not in activity_source:
     raise SystemExit("ERROR: Android WebView microphone permission bridge is missing")
+
+
+# Music songbook: local audio, lyric timing, chord diagrams and instrumental analysis.
+music_studio_checks = {
+    "songbook shortcut": "data-open-song-studio",
+    "song editor": "function musicStudioEditor(",
+    "lyric chord markup": "musicStudioRenderLyricLine(",
+    "instrumental sections": "function musicStudioParseSections(",
+    "audio playback speed": "id=\\"msSpeed\\"",
+    "audio chord suggestions": "function musicStudioDetectRegisteredChord(",
+}
+missing_music_studio = [label for label, token in music_studio_checks.items() if token not in source]
+if missing_music_studio:
+    raise SystemExit("ERROR: incomplete music songbook feature(s): " + ", ".join(missing_music_studio))
 
 # Check that scripts and referenced static assets are packaged.
 script_tags = list(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I))
