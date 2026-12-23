@@ -76,7 +76,7 @@ music_studio_checks = {
     "song editor": "function musicStudioEditor(",
     "lyric chord markup": "musicStudioRenderLyricLine(",
     "instrumental sections": "function musicStudioParseSections(",
-    "audio playback speed": "id=\\"msSpeed\\"",
+    "audio playback speed": 'id="msSpeed"',
     "audio chord suggestions": "function musicStudioDetectRegisteredChord(",
 }
 missing_music_studio = [label for label, token in music_studio_checks.items() if token not in source]
