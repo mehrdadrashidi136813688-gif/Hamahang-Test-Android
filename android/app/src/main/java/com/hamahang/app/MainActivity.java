@@ -32,7 +32,7 @@ import java.io.OutputStream;
 import org.json.JSONTokener;
 
 public class MainActivity extends Activity {
-    private static final int CAMERA_PERMISSION_REQUEST = 4102;
+    private static final int MEDIA_PERMISSION_REQUEST = 4105;
     private static final int FILE_CHOOSER_REQUEST = 4103;
     private static final int BACKUP_CREATE_REQUEST = 4104;
     private static final String APP_ASSET_HOST = "appassets.androidplatform.net";
@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
     private WebView webView;
     private volatile boolean legacyMigrationMode = true;
     private String legacyStorageJson;
-    private PermissionRequest pendingCameraRequest;
+    private PermissionRequest pendingMediaRequest;
     private ValueCallback<Uri[]> pendingFileChooserCallback;
     private String pendingBackupBase64;
     private OnBackInvokedCallback backInvokedCallback;
@@ -133,7 +133,7 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPermissionRequestCanceled(PermissionRequest request) {
-                if (pendingCameraRequest == request) pendingCameraRequest = null;
+                if (pendingMediaRequest == request) pendingMediaRequest = null;
             }
 
             @Override
@@ -235,6 +235,7 @@ public class MainActivity extends Activity {
     private void handleWebPermissionRequest(PermissionRequest request) {
         if (request == null) return;
 
+        // Only the bundled app origin may request microphone or camera access.
         Uri origin = request.getOrigin();
         if (origin == null
                 || !"https".equalsIgnoreCase(origin.getScheme())
@@ -244,31 +245,49 @@ public class MainActivity extends Activity {
         }
 
         boolean asksForVideo = false;
-        for (String resource : request.getResources()) {
+        boolean asksForAudio = false;
+        String[] requestedResources = request.getResources();
+        for (String resource : requestedResources) {
             if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource)) {
                 asksForVideo = true;
+            } else if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) {
+                asksForAudio = true;
             } else {
                 request.deny();
                 return;
             }
         }
 
-        if (!asksForVideo) {
+        if (!asksForVideo && !asksForAudio) {
             request.deny();
             return;
         }
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
-                || checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            request.grant(requestedResources);
             return;
         }
 
-        if (pendingCameraRequest != null && pendingCameraRequest != request) {
-            pendingCameraRequest.deny();
+        java.util.ArrayList<String> runtimePermissions = new java.util.ArrayList<>();
+        if (asksForVideo
+                && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            runtimePermissions.add(Manifest.permission.CAMERA);
         }
-        pendingCameraRequest = request;
-        requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST);
+        if (asksForAudio
+                && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            runtimePermissions.add(Manifest.permission.RECORD_AUDIO);
+        }
+
+        if (runtimePermissions.isEmpty()) {
+            request.grant(requestedResources);
+            return;
+        }
+
+        if (pendingMediaRequest != null && pendingMediaRequest != request) {
+            pendingMediaRequest.deny();
+        }
+        pendingMediaRequest = request;
+        requestPermissions(runtimePermissions.toArray(new String[0]), MEDIA_PERMISSION_REQUEST);
     }
 
     private void applyImmersiveMode() {
@@ -292,11 +311,18 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
                                            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == CAMERA_PERMISSION_REQUEST && pendingCameraRequest != null) {
-            PermissionRequest request = pendingCameraRequest;
-            pendingCameraRequest = null;
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+        if (requestCode == MEDIA_PERMISSION_REQUEST && pendingMediaRequest != null) {
+            PermissionRequest request = pendingMediaRequest;
+            pendingMediaRequest = null;
+            boolean allGranted = grantResults.length > 0;
+            for (int result : grantResults) {
+                if (result != PackageManager.PERMISSION_GRANTED) {
+                    allGranted = false;
+                    break;
+                }
+            }
+            if (allGranted) {
+                request.grant(request.getResources());
             } else {
                 request.deny();
             }
@@ -375,9 +401,9 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backInvokedCallback);
             backInvokedCallback = null;
         }
-        if (pendingCameraRequest != null) {
-            pendingCameraRequest.deny();
-            pendingCameraRequest = null;
+        if (pendingMediaRequest != null) {
+            pendingMediaRequest.deny();
+            pendingMediaRequest = null;
         }
         if (pendingFileChooserCallback != null) {
             pendingFileChooserCallback.onReceiveValue(null);
