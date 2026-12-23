@@ -1871,7 +1871,9 @@ function musicStudioAnalysisTick(timestamp){
  musicStudioAnalysisFrame=null;
  if(!musicStudioAnalysisEnabled||!musicStudioAnalyser)return;
  const audio=$("musicStudioAudio"),time=audio?.currentTime||0,section=musicStudioFindSection(time);
- if(section&&timestamp-musicStudioLastAnalysisTime>=160){
+ const introStart=Number(musicStudioActiveSong?.introStartSeconds)||0,introEnd=Number(musicStudioActiveSong?.introEndSeconds)||0;
+ const mutedIntro=time>=introStart&&time<introEnd&&musicStudioActiveSong?.playIntroChords===false;
+ if(section&&!mutedIntro&&timestamp-musicStudioLastAnalysisTime>=160){
   musicStudioLastAnalysisTime=timestamp;
   const found=musicStudioDetectRegisteredChord();
   if(found&&found.margin>.004){
