@@ -65,6 +65,13 @@ required.update({
     "add intro chord button": "data-music-intro-chord-add",
     "ordered intro chord chips": 'id="musicIntroChordList"',
     "intro chord reordering": "function musicStudioChangeIntroChord(",
+    "live chord speed control": 'id="msChordSpeed"',
+    "selected lyric synchronization": "function musicStudioSyncSelectedLineToAudio(",
+    "save from performance page": "function musicStudioSavePerformanceEdits(",
+    "precise lyric timestamps": "function musicStudioFormatPreciseTimestamp(",
+    "selectable full lyrics": 'data-lyric-index="',
+    "prevent misleading fingering fallback": "const shape=musicStudioChordShapes[chord];",
+    "editor timestamp capture implementation": "function musicStudioInsertTimestamp(",
 })
 
 missing = [label for label, token in required.items() if token not in source]
