@@ -41,6 +41,10 @@ required.update({
     "instrumental chord analysis": "function musicStudioDetectRegisteredChord(",
     "lyric timestamp capture": "data-music-insert-time",
     "guitar rhythm pattern": 'name="rhythm"',
+    "full lyrics background": 'id="msFullLyricsBackdrop"',
+    "automatic estimated lyric timeline": "function musicStudioBuildTimeline(",
+    "paired two-line progression": "function musicStudioPairIndexAtTime(",
+    "background follows active pair": "function musicStudioHighlightFullLyrics(",
 })
 
 missing = [label for label, token in required.items() if token not in source]
