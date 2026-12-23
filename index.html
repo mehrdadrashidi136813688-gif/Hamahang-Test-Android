@@ -815,7 +815,7 @@ button{cursor:pointer}
 .ms-flow-stage::-webkit-scrollbar{width:4px}
 .ms-flow-stage::-webkit-scrollbar-thumb{background:#80648c;border-radius:9px}
 .ms-flow-lyrics{display:flex;flex-direction:column;gap:12px;padding:25vh 4px 42vh;opacity:1}
-.ms-flow-row{display:block;min-height:68px;padding:13px 10px;border:1px solid transparent;border-radius:14px;opacity:.67;transition:opacity .35s,background .35s,border-color .35s,transform .35s}
+.ms-numbered-lyrics{margin-top:10px;display:grid;gap:5px}.ms-numbered-title{font-size:11px;color:#e0bd72}.ms-numbered-row{display:flex;align-items:center;gap:9px;padding:6px 8px;border:1px solid #ffffff18;border-radius:9px;font-size:11px}.ms-numbered-row>span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:7px;background:#49345a;color:#f1d99b;font-weight:800}.ms-numbered-row>div{min-width:0;overflow-wrap:anywhere}.ms-flow-row{cursor:pointer;touch-action:manipulation}.ms-flow-row:focus-visible{outline:2px solid #e0bd72;outline-offset:3px}display:block;min-height:68px;padding:13px 10px;border:1px solid transparent;border-radius:14px;opacity:.67;transition:opacity .35s,background .35s,border-color .35s,transform .35s}
 .ms-flow-row.is-current{opacity:1;background:linear-gradient(135deg,#e0bd7224,#ffffff08);border-color:#e0bd7270;box-shadow:0 8px 22px #0003;transform:scale(1.015)}
 .ms-flow-row.is-next{opacity:.9}
 .ms-flow-row .ms-player-line{min-height:50px;justify-content:center;gap:0 7px;font-size:clamp(23px,5.8vw,40px);line-height:1.9}
@@ -1493,7 +1493,7 @@ function musicStudioEditor(id){
    '</div></section>'+
    '<section class="ms-editor-section ms-flow-upload"><h3>۱) ارسال فایل موسیقی</h3><label class="ms-wide-label"><span>انتخاب آهنگ از گوشی یا لپ‌تاپ</span><input type="file" id="musicStudioAudioFile" accept="audio/*"><small id="musicStudioAudioStatus" class="ms-song-meta">'+escapeHtml(audioStatus)+'</small></label><div class="ms-audio-preview"><audio id="musicStudioEditorAudio" controls preload="metadata"></audio></div><p class="ms-field-help">فایل موسیقی روی همین دستگاه نگهداری می‌شود.</p></section>'+
    '<section class="ms-editor-section ms-flow-lyrics"><h3>۲) ارسال متن آهنگ</h3><label class="ms-wide-label"><span>بارگذاری فایل متنی یا جای‌گذاری مستقیم متن</span><input type="file" id="musicStudioLyricsFile" accept=".txt,text/plain"><small>می‌توانی فایل متنی انتخاب کنی یا متن را در کادر پایین بچسبانی.</small></label>'+
-    '<textarea class="ms-lyrics-input" name="lyrics" id="musicSongLyrics" required spellcheck="false" placeholder="متن آهنگ را اینجا جای‌گذاری کن…&#10;برای نمونه:&#10;[G]متن این قسمت [D]ادامهٔ متن&#10;[Em]خط بعدی ترانه&#10;[Am] [F] [C] [G]">'+escapeHtml(song.lyrics||"")+'</textarea>'+
+    '<textarea class="ms-lyrics-input" name="lyrics" id="musicSongLyrics" required spellcheck="false" placeholder="متن آهنگ را اینجا جای‌گذاری کن…&#10;برای نمونه:&#10;[G]متن این قسمت [D]ادامهٔ متن&#10;[Em]خط بعدی ترانه&#10;[Am] [F] [C] [G]">'+escapeHtml(song.lyrics||"")+'</textarea><div id="msNumberedLyrics" class="ms-numbered-lyrics" aria-live="polite"></div>'+
     '<div class="ms-flow-format-help"><strong>آکوردگذاری خیلی ساده است</strong><p>آکورد را داخل کروشه، درست قبل از واژه بنویس؛ مثل <code>[G]متن</code>. برای قسمت بی‌کلام، فقط آکوردها را در یک خط جداگانه بنویس؛ مثل <code>[Am] [F] [C] [G]</code>. آن خط هم در همان مسیر متن نمایش داده می‌شود.</p></div>'+
    '</section>'+
    '<input type="hidden" name="bpm" value="'+escapeAttr(song.bpm||100)+'"><input type="hidden" name="meter" value="'+escapeAttr(song.meter||"4/4")+'"><input type="hidden" name="rhythm" value="'+escapeAttr(song.rhythm||"")+'">'+
@@ -1501,9 +1501,36 @@ function musicStudioEditor(id){
    '<div class="ms-editor-actions"><button type="submit" class="feature-primary">ذخیره و آماده‌سازی صفحه اجرا</button><button type="button" class="feature-secondary" data-music-studio-home>بازگشت به دفتر آهنگ</button></div>'+
   '</form></div>';
  openPanel(existing?"ویرایش آهنگ":"ثبت آهنگ جدید",markup);
+ musicStudioRefreshNumberedLyrics();
+ const lyricsInput=$("musicSongLyrics");
+ if(lyricsInput)lyricsInput.addEventListener("input",musicStudioRefreshNumberedLyrics);
  musicStudioAttachEditorAudio(musicStudioCurrentId);
 }
 
+function musicStudioRefreshNumberedLyrics(){
+ const input=$("musicSongLyrics"),host=$("msNumberedLyrics");if(!input||!host)return;
+ const lines=String(input.value||"").split(/\r?\n/).filter(line=>line.trim());
+ host.innerHTML='<div class="ms-numbered-title">شماره‌گذاری خودکار خطوط · حداکثر ۵۰ خط</div>'+lines.slice(0,50).map((line,index)=>'<div class="ms-numbered-row"><span>'+String(index+1)+'</span><div>'+escapeHtml(line)+'</div></div>').join("")+(lines.length>50?'<small>برای این نسخه، ۵۰ خط اول شماره‌گذاری می‌شوند.</small>':"");
+}
+function musicStudioRecordLineEnd(index){
+ const audio=$("musicStudioAudio"),song=musicStudioActiveSong;
+ if(!audio?.src||!song||!Number.isFinite(audio.currentTime))return;
+ const nextIndex=index+1;if(nextIndex>=musicStudioPlayerLines.length)return;
+ const anchors=Array.isArray(song.lineStartTimes)?song.lineStartTimes.slice():[];
+ anchors[nextIndex]=Number(audio.currentTime.toFixed(3));
+ song.lineStartTimes=anchors;
+ musicStudioBuildTimeline(audio.duration||0);
+ musicStudioSaveLineSync();
+ musicStudioUpdateFlowLine(index);
+ const status=$("msFlowStatus");
+ if(status)status.textContent="پایان خط "+(index+1)+" ثبت شد؛ خط "+(nextIndex+1)+" از همین لحظه نمایش داده می‌شود.";
+}
+function musicStudioSaveLineSync(){
+ const song=musicStudioActiveSong;if(!song)return false;
+ const list=musicStudioSongs(),index=list.findIndex(item=>item.id===song.id);if(index<0)return false;
+ list[index]={...list[index],lineStartTimes:Array.isArray(song.lineStartTimes)?song.lineStartTimes.slice():[],updatedAt:new Date().toISOString()};
+ write(MUSIC_STUDIO_KEY,list);musicStudioActiveSong={...song};return true;
+}
 function musicStudioParseLyrics(text){
  return String(text||"").split(/\r?\n/).map(raw=>raw.trim()).filter(Boolean).map(raw=>{
   const match=raw.match(/^(\d{1,2}):([0-5]\d)(?:\.(\d{1,2}))?\s*\|\s*(.*)$/);
@@ -1596,7 +1623,7 @@ function musicStudioSaveSong(form){
  const old=index>=0?list[index]:{};
  const introStart=Math.max(0,Number(data.introStartSeconds)||0),introEnd=Math.max(0,Number(data.introEndSeconds)||0);
  const introChords=String(data.introChords||"").trim(),instrumental=String(data.instrumental||"").trim();
- const song={...old,id:musicStudioCurrentId,title:String(data.title||"").trim(),artist:String(data.artist||"").trim(),bpm:Math.max(40,Math.min(240,Number(data.bpm)||Number(old.bpm)||100)),meter:String(data.meter||old.meter||"4/4"),rhythm:String(data.rhythm||old.rhythm||""),lyrics,instrumental,introStartSeconds:introStart,introEndSeconds:introEnd,introChords,lyricCues:[],lyricLeadSeconds:0,chordLeadSeconds:0,chordSpeed:Math.max(0.5,Math.min(2,Number(old.chordSpeed??1)||1)),playIntroChords:data.playIntroChords==="yes",syncFirstLyricToIntroEnd:false,audioName:musicStudioPendingAudioName||old.audioName||"",updatedAt:new Date().toISOString()};
+ const song={...old,id:musicStudioCurrentId,lineStartTimes:[],title:String(data.title||"").trim(),artist:String(data.artist||"").trim(),bpm:Math.max(40,Math.min(240,Number(data.bpm)||Number(old.bpm)||100)),meter:String(data.meter||old.meter||"4/4"),rhythm:String(data.rhythm||old.rhythm||""),lyrics,instrumental,introStartSeconds:introStart,introEndSeconds:introEnd,introChords,lyricCues:[],lyricLeadSeconds:0,chordLeadSeconds:0,chordSpeed:Math.max(0.5,Math.min(2,Number(old.chordSpeed??1)||1)),playIntroChords:data.playIntroChords==="yes",syncFirstLyricToIntroEnd:false,audioName:musicStudioPendingAudioName||old.audioName||"",updatedAt:new Date().toISOString()};
  if(index>=0)list[index]=song;else list.unshift(song);
  write(MUSIC_STUDIO_KEY,list);musicStudioPendingAudioName="";musicStudioHome(true);
 }
@@ -1718,6 +1745,8 @@ function musicStudioBuildTimeline(duration=0){
  const totalWeight=weights.reduce((sum,value)=>sum+value,0)||count;
  const audioDuration=Number.isFinite(Number(duration))&&Number(duration)>0?Number(duration):0;
 
+ const savedLineTimes=Array.isArray(musicStudioActiveSong?.lineStartTimes)?musicStudioActiveSong.lineStartTimes:[];
+ const savedAnchors=savedLineTimes.map((time,index)=>({index,time:Number(time)})).filter(item=>Number.isFinite(item.time)&&item.time>=0&&item.index<count);
  const cueRanges=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
  if(cueRanges.length){
   const cueTimes=Array(count).fill(null);
@@ -1768,6 +1797,7 @@ function musicStudioBuildTimeline(duration=0){
    anchors.push({index,time:value});
   }
  });
+ savedAnchors.forEach(anchor=>anchors.push({index:anchor.index,time:audioDuration?Math.min(anchor.time,audioDuration):anchor.time}));
  if(!anchors.length){
   const totalDuration=audioDuration||Math.max(totalWeight*barSeconds*1.35,count*2.5);
   let cumulative=0;
@@ -1849,8 +1879,10 @@ function musicStudioRenderFullLyrics(){
  host.innerHTML=musicStudioPlayerLines.map((line,index)=>{
   const raw=String(line.text||""),plain=raw.replace(/\[[A-G](?:#|b)?(?:maj7|m7b5|m7|m|dim7|dim|aug|sus2|sus4|7|maj|6|add9)?\]/g,"").replace(/[♫♪🎵]/g,"").trim();
   const instrumental=!plain&&musicStudioChordMatches(raw).length>0;
-  return '<article class="ms-backdrop-row ms-flow-row '+(instrumental?'is-instrumental':'')+'" data-flow-index="'+index+'">'+musicStudioRenderLyricLine(line)+'</article>';
+  return '<article class="ms-backdrop-row ms-flow-row '+(instrumental?'is-instrumental':'')+'" data-flow-index="'+index+'" role="button" tabindex="0" aria-label="ثبت پایان خط '+(index+1)+'">'+musicStudioRenderLyricLine(line)+'</article>';
  }).join("");
+ host.onclick=e=>{const row=e.target.closest("[data-flow-index]");if(row)musicStudioRecordLineEnd(Number(row.dataset.flowIndex));};
+ host.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const row=e.target.closest("[data-flow-index]");if(row){e.preventDefault();musicStudioRecordLineEnd(Number(row.dataset.flowIndex));}}};
  musicStudioHighlightFullLyrics();
 }
 function musicStudioHighlightFullLyrics(){
@@ -1910,7 +1942,7 @@ function musicStudioMarkPerformanceDirty(message="تغییرات ذخیره نش
 function musicStudioSavePerformanceEdits(){
  const song=musicStudioActiveSong;if(!song)return false;
  const list=musicStudioSongs(),index=list.findIndex(item=>item.id===song.id);if(index<0)return false;
- const saved={...list[index],lyrics:song.lyrics,lyricLeadSeconds:song.lyricLeadSeconds,chordLeadSeconds:song.chordLeadSeconds,chordSpeed:song.chordSpeed??1,syncFirstLyricToIntroEnd:song.syncFirstLyricToIntroEnd,updatedAt:new Date().toISOString()};
+ const saved={...list[index],lyrics:song.lyrics,lineStartTimes:Array.isArray(song.lineStartTimes)?song.lineStartTimes.slice():[],lyricLeadSeconds:song.lyricLeadSeconds,chordLeadSeconds:song.chordLeadSeconds,chordSpeed:song.chordSpeed??1,syncFirstLyricToIntroEnd:song.syncFirstLyricToIntroEnd,updatedAt:new Date().toISOString()};
  list[index]=saved;write(MUSIC_STUDIO_KEY,list);musicStudioActiveSong=saved;musicStudioPerformanceDirty=false;
  const status=$("msPerformanceSaveStatus");if(status)status.textContent="آهنگ و تنظیمات اجرا روی همین دستگاه ذخیره شد.";
  return true;
@@ -2075,7 +2107,7 @@ async function musicStudioPlayer(id){
   '<footer class="ms-flow-footer"><div class="ms-flow-current"><span>آکورد در حال اجرا</span><strong id="msFlowCurrentChord">—</strong><small id="msFlowStatus">با پخش آهنگ، متن از بالا به پایین حرکت می‌کند.</small></div>'+
   '<audio id="musicStudioAudio" class="ms-player-audio" controls preload="metadata"></audio>'+
   '<div class="ms-flow-control-row"><label>سرعت پخش آهنگ <select id="msSpeed"><option value="0.85">آهسته</option><option value="1" selected>معمولی</option><option value="1.15">کمی سریع‌تر</option></select></label><button type="button" class="ms-player-btn" data-music-flow-top>رفتن به ابتدای متن</button></div>'+
-  '<p class="ms-player-hint">متن و آکوردها در یک مسیر پیوسته دیده می‌شوند. آکوردهای بخش بی‌کلام را در متن، در یک خط جداگانه مثل [Am] [F] [C] [G] وارد کن.</p></footer></section>';
+  '<p class="ms-player-hint">برای همگام‌سازی اولیه، وقتی خواندن هر خط تمام شد روی همان خط بزن؛ زمان شروع خط بعدی خودکار ذخیره می‌شود. بعد از یک بار تنظیم، پخش‌های بعدی خودکار هماهنگ‌اند.</p></footer></section>';
  openPanel("اجرای آهنگ",'<p>نمایش اجرای پیوسته آماده است.</p>');
  const playerHost=document.createElement("div");playerHost.innerHTML=markup;
  const playerRoot=playerHost.firstElementChild;if(playerRoot){playerRoot.id="musicStudioPlayerLayer";document.body.appendChild(playerRoot);}
