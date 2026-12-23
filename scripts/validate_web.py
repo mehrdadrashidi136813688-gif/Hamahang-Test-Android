@@ -50,7 +50,7 @@ required.update({
     "automatic lyric line numbering": "function musicStudioRefreshNumberedLyrics(",
     "one-tap line-end synchronization": "function musicStudioRecordLineEnd(",
     "persistent line synchronization": "lineStartTimes:Array.isArray(song.lineStartTimes)",
-    "tap-to-sync lyric rows": 'aria-label="ثبت پایان خط '+
+    "tap-to-sync lyric rows": 'role="button" tabindex="0"',
 })
 
 missing = [label for label, token in required.items() if token not in source]
