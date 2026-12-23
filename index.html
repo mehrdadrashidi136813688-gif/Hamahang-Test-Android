@@ -1753,7 +1753,7 @@ function musicStudioBuildTimeline(duration=0){
  const audioDuration=Number.isFinite(Number(duration))&&Number(duration)>0?Number(duration):0;
  const savedLineTimes=Array.isArray(musicStudioActiveSong?.lineStartTimes)?musicStudioActiveSong.lineStartTimes:[];
  const savedAnchors=savedLineTimes.map((time,index)=>({index,time:Number(time)}))
-  .filter(item=>Number.isFinite(item.time)&&item.time>=0&&item.index<count)
+  .filter(item=>savedLineTimes[item.index]!==null&&savedLineTimes[item.index]!==""&&Number.isFinite(item.time)&&item.time>=0&&item.index<count)
   .sort((a,b)=>a.index-b.index);
  const times=Array(count).fill(null);
  let anchors=[];
