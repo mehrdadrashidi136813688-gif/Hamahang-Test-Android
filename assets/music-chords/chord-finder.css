@@ -74,3 +74,11 @@
 .chord-book-library{width:100%}
 .chord-empty{padding:18px;border:1px dashed #ffffff2d;border-radius:12px;text-align:center;color:#cbbbd3;font-size:10px;line-height:1.9}
 @media(max-width:390px){.chord-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chord-service-card{min-height:173px;padding:10px}.chord-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chord-root-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.chord-detail-heading{align-items:flex-start;flex-direction:column}}
+
+.music-chord-entry{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px;border:1px solid #d6b66e66;border-radius:15px;background:linear-gradient(135deg,#493252,#25192f)}
+.music-chord-entry .music-tuner-entry-copy,.music-chord-entry .music-studio-entry-copy{flex:1;min-width:0}
+.music-chord-entry strong{display:block;color:#f1d99c;font-size:13px;margin-bottom:3px}
+.music-chord-entry small{display:block;color:#d4c6dc;font-size:10px;line-height:1.8}
+.music-chord-open{flex:0 0 auto;border:1px solid #e0bd72;border-radius:10px;background:#e0bd72;color:#241632;padding:9px 10px;font-size:10px;font-weight:800;cursor:pointer}
+.chord-book-view{display:flex;align-items:center;gap:9px;min-width:0;flex:1;border:0;background:transparent;color:inherit;text-align:right;font:inherit;cursor:pointer}
+.chord-book-view>span:first-child{display:grid;gap:3px}
