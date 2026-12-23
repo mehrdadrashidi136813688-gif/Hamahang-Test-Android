@@ -1930,7 +1930,7 @@ function musicSongbookRead(){try{return JSON.parse(localStorage.getItem(MUSIC_SO
 function musicSongbookSaveData(data){try{localStorage.setItem(MUSIC_SONGBOOK_KEY,JSON.stringify(data));return true}catch(e){return false}}
 function musicSongbookBuildRows(lyrics,chords,marks){
  const a=String(lyrics||"").replace(/\r/g,"").split("\n"),b=String(chords||"").replace(/\r/g,"").split("\n");
- return a.map((text,i)=>({text:text.trim(),chord:(b[i]||"").trim(),time:Number.isFinite(Number(marks?.[i]))?Number(marks[i]):(i===0?0:null)})).filter((x,i)=>x.text||x.chord);
+ return a.map((text,i)=>({text:text.trim(),chord:(b[i]||"").trim(),time:(marks?.[i]!==null && marks?.[i]!==undefined && marks?.[i]!=="" && Number.isFinite(Number(marks[i])))?Number(marks[i]):(i===0?0:null)})).filter((x,i)=>x.text||x.chord);
 }
 function musicSongbookPanel(){
  stopMusicTuner(false);
@@ -1940,7 +1940,7 @@ function musicSongbookPanel(){
  '<label class="music-songbook-field">نام آهنگ<input type="text" id="musicSongTitle" placeholder="نام آهنگ" value="'+escapeAttr(saved.title||"")+'"></label>'+
  '<label class="music-songbook-field">انتخاب فایل موسیقی از گوشی<input type="file" id="musicSongAudio" accept="audio/*"></label>'+
  '<div class="music-songbook-player"><audio id="musicSongPlayer" controls preload="metadata"></audio><div class="music-songbook-player-actions"><button class="music-songbook-btn" id="musicSongPlay" type="button">▶ شروع / ادامه</button><button class="music-songbook-btn secondary" id="musicSongPause" type="button">Ⅱ استپ</button><button class="music-songbook-btn secondary" id="musicSongStop" type="button">■ توقف</button></div></div>'+
- '<div class="music-songbook-offset"><label for="musicSongOffset">اصلاح کلی هم‌زمانی</label><button class="music-songbook-btn secondary" id="musicSongOffsetMinus" type="button">− ۰٫۲۵</button><button class="music-songbook-btn secondary" id="musicSongOffsetPlus" type="button">+ ۰٫۲۵</button></div>'+
+ '<div class="music-songbook-offset"><label for="musicSongOffset">اصلاح نشان خط جاری</label><button class="music-songbook-btn secondary" id="musicSongOffsetMinus" type="button">− ۰٫۲۵</button><button class="music-songbook-btn secondary" id="musicSongOffsetPlus" type="button">+ ۰٫۲۵</button></div>'+
  '<div class="music-songbook-stage" id="musicSongStage"><div class="music-songbook-live-line active">متن آهنگ اینجا هنگام پخش از بالا به پایین نمایش داده می‌شود.</div><div class="music-songbook-live-line music-songbook-next">خط بعدی در این قسمت دیده می‌شود.</div></div>'+
  '<div class="music-songbook-mini" id="musicSongMini" aria-label="نمای کوچک متن کامل و آکوردها"></div>'+
  '<div class="music-songbook-grid"><label class="music-songbook-field">متن ترانه؛ هر خط جداگانه<textarea id="musicSongLyrics" placeholder="خط اول ترانه&#10;خط دوم ترانه">'+escapeHtml(saved.lyrics||"")+'</textarea></label><label class="music-songbook-field">آکورد هر خط؛ هم‌ردیف متن<textarea id="musicSongChords" placeholder="Am&#10;F   G">'+escapeHtml(saved.chords||"")+'</textarea></label></div>'+
