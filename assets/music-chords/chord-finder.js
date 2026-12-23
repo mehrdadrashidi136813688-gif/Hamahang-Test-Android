@@ -111,7 +111,7 @@ function bookPanel(){
  const saved=savedChords();
  const rows=saved.map(id=>{
   const p=parseChordId(id),root=getRoot(p.root),quality=getQuality(p.quality);
-  return '<button type="button" class="chord-book-row" data-chord-book-view="'+esc(id)+'"><span><strong>'+esc(chordName(root.name,quality))+'</strong><small>'+esc(quality.label)+'</small></span><span class="chord-book-open">نمایش نمودار ←</span><button type="button" class="chord-book-remove" data-chord-remove="'+esc(id)+'" aria-label="حذف '+esc(chordName(root.name,quality))+'">×</button></button>';
+  return '<div class="chord-book-row"><button type="button" class="chord-book-view" data-chord-book-view="'+esc(id)+'"><span><strong>'+esc(chordName(root.name,quality))+'</strong><small>'+esc(quality.label)+'</small></span><span class="chord-book-open">نمایش نمودار ←</span></button><button type="button" class="chord-book-remove" data-chord-remove="'+esc(id)+'" aria-label="حذف '+esc(chordName(root.name,quality))+'">×</button></div>';
  }).join("");
  open("دفترچه آکوردهای من",'<div class="chord-service-page"><div class="chord-page-top"><button type="button" class="chord-back-button" data-chord-home>بازگشت به آکوردیاب</button><span>ذخیره‌های شخصی</span></div><p class="chord-page-intro">آکوردهایی که از کتابخانه ذخیره می‌کنی، روی همین دستگاه باقی می‌مانند.</p><div class="chord-book-list">'+(rows||'<div class="chord-empty">هنوز آکوردی ذخیره نکرده‌ای. از کتابخانه، آکوردهای دلخواهت را به دفترچه اضافه کن.</div>')+'</div><button type="button" class="chord-secondary-button chord-book-library" data-chord-service="library">رفتن به کتابخانه آکورد</button></div>');
 }
