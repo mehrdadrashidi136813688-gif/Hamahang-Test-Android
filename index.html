@@ -1716,6 +1716,49 @@ function musicStudioBuildTimeline(duration=0){
  });
  const totalWeight=weights.reduce((sum,value)=>sum+value,0)||count;
  const audioDuration=Number.isFinite(Number(duration))&&Number(duration)>0?Number(duration):0;
+
+ const cueRanges=Array.isArray(musicStudioActiveSong?.lyricCues)?musicStudioActiveSong.lyricCues:[];
+ if(cueRanges.length){
+  const cueTimes=Array(count).fill(null);
+  const distribute=(from,to,startTime,endTime)=>{
+   if(to<from)return;
+   const total=weights.slice(from,to+1).reduce((sum,value)=>sum+value,0)||1;
+   let accumulated=0;
+   for(let i=from;i<=to;i++){cueTimes[i]=startTime+(endTime-startTime)*(accumulated/total);accumulated+=weights[i];}
+  };
+  cueRanges.forEach((cue,index)=>{
+   const from=Math.max(0,Math.min(count-1,Number(cue.from)||0));
+   const to=Math.max(from,Math.min(count-1,Number(cue.to)||from));
+   const next=cueRanges[index+1];
+   const start=Math.max(0,Number(cue.time)||0);
+   let end=next?Math.max(start,Number(next.time)||start):(audioDuration>start?audioDuration:start+Math.max(1,(to-from+1)*barSeconds*1.35));
+   if(end<=start)end=start+Math.max(1,(to-from+1)*barSeconds);
+   distribute(from,to,start,end);
+   if(to+1<count&&cueTimes[to+1]===null)cueTimes[to+1]=end;
+  });
+  const known=[];for(let i=0;i<count;i++)if(cueTimes[i]!==null)known.push(i);
+  if(known.length){
+   const fill=(from,to,startTime,endTime)=>{
+    if(to<=from)return;
+    const total=weights.slice(from+1,to+1).reduce((sum,value)=>sum+value,0)||1;
+    let accumulated=0;
+    for(let i=from+1;i<=to;i++){accumulated+=weights[i];cueTimes[i]=startTime+(endTime-startTime)*(accumulated/total);}
+   };
+   const first=known[0];
+   if(first>0)fill(0,first,0,cueTimes[first]);
+   for(let i=0;i<known.length-1;i++){
+    const a=known[i],b=known[i+1];
+    if(b>a+1)fill(a,b,cueTimes[a],cueTimes[b]);
+   }
+   const last=known[known.length-1];
+   if(last<count-1){
+    const end=audioDuration>cueTimes[last]?audioDuration:cueTimes[last]+weights.slice(last+1).reduce((sum,value)=>sum+value,0)*barSeconds*1.35;
+    fill(last,count-1,cueTimes[last],end);
+   }
+  }
+  musicStudioPlayerLineTimes=cueTimes.map((value,index)=>Number.isFinite(value)?value:(index?cueTimes[index-1]||0:0));
+  return musicStudioPlayerLineTimes;
+ }
  const times=Array(count).fill(null),anchors=[];
  lines.forEach((line,index)=>{
   if(line.time!==null&&Number.isFinite(Number(line.time))){
@@ -1796,7 +1839,7 @@ function musicStudioUpdateCueRange(index){
  }
  const next=musicStudioPlayerLines[cue.to+1];
  if(second)second.outerHTML=musicStudioRenderLyricLine(next).replace('class="ms-player-line"','id="msNextLine" class="ms-player-line next"');
- if(counter)counter.textContent="بخش فعلی";
+ if(counter)counter.textContent="بخش در حال اجرا";
  if(status)status.textContent="خط بعدی برای آمادگی نمایش داده شده است.";
  musicStudioHighlightFullLyrics();
 }
@@ -1835,8 +1878,8 @@ function musicStudioShowWaitingLyrics(){
   const pair=document.querySelector(".ms-active-pair");pair?.classList.add("is-waiting");
   const first=$("msCurrentLine"),second=$("msNextLine"),counter=$("msLineCounter"),cue=$("msPerformanceCue");
   if(first){first.classList.remove("ms-player-block");first.textContent="مقدمهٔ آهنگ در حال پخش است";}
-  if(second)second.textContent="متن و آکورد چند ثانیه پیش از ورود خواننده ظاهر می‌شود.";
-  if(counter)counter.textContent="در انتظار ورود خواننده";
+  if(second)second.textContent="بخش شعر با شروع قسمت ثبت‌شده نمایش داده می‌شود.";
+  if(counter)counter.textContent="در انتظار شروع بخش ثبت‌شده";
   if(cue)cue.textContent="آماده‌باش";
   const host=$("msFullLyricsBackdrop");
   host?.querySelectorAll("[data-lyric-index]").forEach(row=>row.classList.remove("is-current"));
@@ -2029,7 +2072,7 @@ function musicStudioStopPlayer(){
 async function musicStudioPlayer(id){
  const song=musicStudioSongs().find(x=>x.id===id);if(!song)return;
  musicStudioStopPlayer();musicStudioPerformanceDirty=false;musicStudioActiveSong=song;musicStudioPlayerLines=musicStudioParseLyrics(song.lyrics);musicStudioPlayerSections=musicStudioParseSections(song.instrumental);musicStudioCurrentLineIndex=0;musicStudioSelectedLineIndex=0;musicStudioCurrentCueIndex=-1;musicStudioSilentIndex=0;musicStudioBuildTimeline(0);
- const markup='<section class="ms-player" aria-label="اجرای تمام‌صفحه آهنگ"><header class="ms-player-head"><div><h2>'+escapeHtml(song.title)+'</h2><small>'+escapeHtml(song.artist||"")+(song.rhythm?" · ریتم: "+escapeHtml(song.rhythm):"")+'</small></div><button type="button" data-music-player-close>خروج از اجرا</button></header><main class="ms-player-main"><section class="ms-lyrics-stage"><div class="ms-full-lyrics-scroll" id="msFullLyricsScroll"><div class="ms-full-lyrics-backdrop" id="msFullLyricsBackdrop"></div></div><div class="ms-active-pair"><div id="msCurrentLine" class="ms-player-line">در حال آماده‌سازی…</div><div id="msNextLine" class="ms-player-line next">—</div></div><div class="ms-lyrics-footer"><span id="msLineCounter">۱ / ۱ خط</span><span id="msPerformanceCue" class="ms-performance-cue">آماده اجرا</span><span id="msBeatCounter">آماده اجرا</span></div><div class="ms-player-control-row"><button class="ms-player-btn" type="button" data-music-player-prev>دو خط قبل</button><button class="ms-player-btn" type="button" data-music-player-next>دو خط بعد</button><span id="msInstrumentalBadge" class="ms-instrumental-badge" hidden>بخش بی‌کلام</span></div></section><aside class="ms-chord-panel"><div id="msChordName" class="ms-chord-name">—</div><div id="msChordDiagram"></div><div id="msChordCaption" class="ms-chord-caption">شکل آکورد روی گیتار</div><div id="msAnalysisStatus" class="ms-analysis-status">آکوردهای ثبت‌شده طبق زمان موسیقی نمایش داده می‌شوند.</div></aside></main><footer class="ms-player-controls"><audio id="musicStudioAudio" class="ms-player-audio" controls preload="metadata"></audio><div id="msNoAudio" class="ms-player-no-audio" hidden>برای پخش همراه آهنگ، در ویرایشگر یک فایل صوتی اضافه کن؛ نمایش آکوردها و تمرین بی‌صدا بدون فایل هم کار می‌کند.</div><div class="ms-player-control-row"><label>سرعت پخش آهنگ <select id="msSpeed"><option value="0.85">آهسته</option><option value="1" selected>معمولی</option><option value="1.15">کمی سریع‌تر</option></select></label><label><input id="msListenAnalysis" type="checkbox"> شنود کمکی آکورد در بخش بی‌کلام</label><button class="ms-player-btn" type="button" data-music-player-silent>تمرین بی‌صدا</button></div><section class="ms-player-sync-tools"><strong>تنظیمات سادهٔ اجرا</strong><div class="ms-player-sync-grid"><label>سرعت عبور آکوردها <select id="msChordSpeed"><option value="0.75">کند</option><option value="1" selected>معمولی</option><option value="1.35">تند</option></select></label><label>نمایش آکورد بعدی <select id="msChordLead"><option value="0.5" selected>کمی زودتر</option><option value="0">هم‌زمان</option></select></label><label>نمایش متن <select id="msLyricLead"><option value="0" selected>هم‌زمان با بخش ثبت‌شده</option><option value="1">کمی زودتر</option></select></label></div><div class="ms-player-sync-actions"><button type="button" data-music-player-save>ذخیره تنظیمات آهنگ</button><span id="msPerformanceSaveStatus" class="ms-player-sync-status">بخش‌های شعر طبق تنظیمی که هنگام پخش ثبت کرده‌ای نمایش داده می‌شوند.</span></div></section><p class="ms-player-hint">بخش شعر که هنگام پخش ثبت کرده‌ای در کادر اصلی نمایش داده می‌شود و خط بعدی برای آماده‌شدن جلوی چشم می‌ماند. سرعت حرکت آکوردها و سرعت پخش آهنگ را جداگانه تنظیم کن. تشخیص شنیداری آکورد فقط یک پیشنهاد کمکی است و جای تأیید گوش نوازنده را نمی‌گیرد.</p></footer></section>';
+ const markup='<section class="ms-player" aria-label="اجرای تمام‌صفحه آهنگ"><header class="ms-player-head"><div><h2>'+escapeHtml(song.title)+'</h2><small>'+escapeHtml(song.artist||"")+(song.rhythm?" · ریتم: "+escapeHtml(song.rhythm):"")+'</small></div><button type="button" data-music-player-close>خروج از اجرا</button></header><main class="ms-player-main"><section class="ms-lyrics-stage"><div class="ms-full-lyrics-scroll" id="msFullLyricsScroll"><div class="ms-full-lyrics-backdrop" id="msFullLyricsBackdrop"></div></div><div class="ms-active-pair"><div id="msCurrentLine" class="ms-player-line">در حال آماده‌سازی…</div><div id="msNextLine" class="ms-player-line next">—</div></div><div class="ms-lyrics-footer"><span id="msLineCounter">بخش در حال اجرا</span><span id="msPerformanceCue" class="ms-performance-cue">آماده اجرا</span><span id="msBeatCounter">آماده اجرا</span></div><div class="ms-player-control-row"><button class="ms-player-btn" type="button" data-music-player-prev>بخش قبلی</button><button class="ms-player-btn" type="button" data-music-player-next>بخش بعدی</button><span id="msInstrumentalBadge" class="ms-instrumental-badge" hidden>بخش بی‌کلام</span></div></section><aside class="ms-chord-panel"><div id="msChordName" class="ms-chord-name">—</div><div id="msChordDiagram"></div><div id="msChordCaption" class="ms-chord-caption">شکل آکورد روی گیتار</div><div id="msAnalysisStatus" class="ms-analysis-status">آکوردهای ثبت‌شده طبق زمان موسیقی نمایش داده می‌شوند.</div></aside></main><footer class="ms-player-controls"><audio id="musicStudioAudio" class="ms-player-audio" controls preload="metadata"></audio><div id="msNoAudio" class="ms-player-no-audio" hidden>برای پخش همراه آهنگ، در ویرایشگر یک فایل صوتی اضافه کن؛ نمایش آکوردها و تمرین بی‌صدا بدون فایل هم کار می‌کند.</div><div class="ms-player-control-row"><label>سرعت پخش آهنگ <select id="msSpeed"><option value="0.85">آهسته</option><option value="1" selected>معمولی</option><option value="1.15">کمی سریع‌تر</option></select></label><label><input id="msListenAnalysis" type="checkbox"> شنود کمکی آکورد در بخش بی‌کلام</label><button class="ms-player-btn" type="button" data-music-player-silent>تمرین بی‌صدا</button></div><section class="ms-player-sync-tools"><strong>تنظیمات سادهٔ اجرا</strong><div class="ms-player-sync-grid"><label>سرعت عبور آکوردها <select id="msChordSpeed"><option value="0.75">کند</option><option value="1" selected>معمولی</option><option value="1.35">تند</option></select></label><label>نمایش آکورد بعدی <select id="msChordLead"><option value="0.5" selected>کمی زودتر</option><option value="0">هم‌زمان</option></select></label><label>نمایش متن <select id="msLyricLead"><option value="0" selected>هم‌زمان با بخش ثبت‌شده</option><option value="1">کمی زودتر</option></select></label></div><div class="ms-player-sync-actions"><button type="button" data-music-player-save>ذخیره تنظیمات آهنگ</button><span id="msPerformanceSaveStatus" class="ms-player-sync-status">بخش‌های شعر طبق تنظیمی که هنگام پخش ثبت کرده‌ای نمایش داده می‌شوند.</span></div></section><p class="ms-player-hint">بخش شعر که هنگام پخش ثبت کرده‌ای در کادر اصلی نمایش داده می‌شود و خط بعدی برای آماده‌شدن جلوی چشم می‌ماند. سرعت حرکت آکوردها و سرعت پخش آهنگ را جداگانه تنظیم کن. تشخیص شنیداری آکورد فقط یک پیشنهاد کمکی است و جای تأیید گوش نوازنده را نمی‌گیرد.</p></footer></section>';
  openPanel("اجرای آهنگ",'<p>نمایش اجرای تمام‌صفحه فعال است.</p>');
  const playerHost=document.createElement("div");playerHost.innerHTML=markup;const playerRoot=playerHost.firstElementChild;if(playerRoot){playerRoot.id="musicStudioPlayerLayer";document.body.appendChild(playerRoot);}
  musicStudioRenderFullLyrics();
