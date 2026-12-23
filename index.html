@@ -1380,7 +1380,7 @@ $("featureBody").addEventListener("click",event=>{
 /* دفتر اجرای موسیقی؛ متن و فایل صوتی روی همین دستگاه نگهداری می‌شوند */
 const MUSIC_STUDIO_KEY=STORE.musicSongs;
 let musicStudioCurrentId="",musicStudioPendingAudioName="",musicStudioDbPromise=null,musicStudioEditorAudioUrl="";
-let musicStudioActiveSong=null,musicStudioPlayerLines=[],musicStudioPlayerLineTimes=[],musicStudioPlayerSections=[],musicStudioCurrentLineIndex=0,musicStudioSelectedLineIndex=0,musicStudioPerformanceDirty=false,musicStudioCurrentChord="",musicStudioSilentTimer=null,musicStudioSilentIndex=0,musicStudioAudioUrl="",musicStudioAudioContext=null,musicStudioAudioSource=null,musicStudioAnalyser=null,musicStudioAnalyserData=null,musicStudioAnalysisFrame=null,musicStudioAnalysisEnabled=false,musicStudioDetectedChord="",musicStudioLastAnalysisTime=0;
+let musicStudioActiveSong=null,musicStudioPlayerLines=[],musicStudioPlayerLineTimes=[],musicStudioPlayerSections=[],musicStudioCurrentLineIndex=0,musicStudioSelectedLineIndex=0,musicStudioCurrentCueIndex=-1,musicStudioEditorCueRanges=[],musicStudioEditorCueStart=-1,musicStudioEditorCueEnd=-1,musicStudioPerformanceDirty=false,musicStudioCurrentChord="",musicStudioSilentTimer=null,musicStudioSilentIndex=0,musicStudioAudioUrl="",musicStudioAudioContext=null,musicStudioAudioSource=null,musicStudioAnalyser=null,musicStudioAnalyserData=null,musicStudioAnalysisFrame=null,musicStudioAnalysisEnabled=false,musicStudioDetectedChord="",musicStudioLastAnalysisTime=0;
 const musicStudioChordShapes={
  C:[-1,3,2,0,1,0],Cm:[-1,3,5,5,4,3],C7:[-1,3,2,3,1,0],
  D:[-1,-1,0,2,3,2],Dm:[-1,-1,0,2,3,1],D7:[-1,-1,0,2,1,2],
@@ -1440,11 +1440,13 @@ function musicStudioEditor(id){
  musicStudioCurrentId=existing?.id||musicStudioId();
  musicStudioPendingAudioName=existing?.audioName||"";
  const song=existing||{title:"",artist:"",bpm:100,meter:"4/4",rhythm:"↓ ↓ ↑ ↑ ↓ ↑",lyrics:"",instrumental:"",audioName:""};
+ musicStudioEditorCueRanges=Array.isArray(song.lyricCues)?song.lyricCues.map(cue=>({time:Number(cue.time),from:Number(cue.from),to:Number(cue.to)})).filter(cue=>Number.isFinite(cue.time)&&Number.isInteger(cue.from)&&Number.isInteger(cue.to)&&cue.from>=0&&cue.to>=cue.from):[];
+ musicStudioEditorCueStart=-1;musicStudioEditorCueEnd=-1;
  const parsedSections=musicStudioParseSections(song.instrumental||"");
  const introSection=parsedSections.find(section=>section.start===0)||null;
  const introStart=Number.isFinite(Number(song.introStartSeconds))?Number(song.introStartSeconds):(introSection?.start??0);
- const introEnd=Number.isFinite(Number(song.introEndSeconds))?Number(song.introEndSeconds):(introSection?.end??18);
-  const lyricLeadSeconds=Number.isFinite(Number(song.lyricLeadSeconds))?Math.max(0,Math.min(5,Number(song.lyricLeadSeconds))):3;
+ const introEnd=Number.isFinite(Number(song.introEndSeconds))?Number(song.introEndSeconds):(introSection?.end??0);
+  const lyricLeadSeconds=Number.isFinite(Number(song.lyricLeadSeconds))?Math.max(0,Math.min(5,Number(song.lyricLeadSeconds))):0;
   const chordLeadSeconds=Number.isFinite(Number(song.chordLeadSeconds))?Math.max(0,Math.min(2,Number(song.chordLeadSeconds))):0.5;
   const playIntroChords=song.playIntroChords!==false;
  const introChords=String(song.introChords??(introSection?.chords.join(" ")||""));
@@ -1458,7 +1460,7 @@ function musicStudioEditor(id){
  const audioStatus=song.audioName?("فایل ثبت‌شده: "+song.audioName):"هنوز فایلی انتخاب نشده است.";
  const chordBuilderMarkup=prefix=>'<div class="ms-chord-builder-fields"><label>نت پایه<select id="'+prefix+'ChordRoot"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B</option></select></label><label>دیز<select id="'+prefix+'ChordAccidental"><option value="">بدون دیز</option><option value="#">دیز (#)</option></select></label><label>نوع آکورد<select id="'+prefix+'ChordQuality"><option value="">ماژور</option><option value="m">مینور (m)</option><option value="7">هفتم (7)</option><option value="m7">مینور هفتم (m7)</option><option value="maj7">ماژور هفتم (maj7)</option></select></label></div>';
  const markup='<div class="ms-hub">'+
- '<div class="ms-first-use-guide"><strong>ثبت سریع برای اجرای فوری</strong><p>فایل آهنگ را انتخاب کن، متن ترانه را جای‌گذاری کن، پایان مقدمه را مشخص کن و آکوردها را فقط روی واژه‌های لازم قرار بده. سرعت پایه و میزان‌نما در تنظیمات تکمیلی هستند و برای شروع می‌توانی مقدارهای پیش‌فرض را نگه داری.</p></div>'+
+ '<div class="ms-first-use-guide"><strong>ثبت سریع برای اجرای فوری</strong><p>فایل آهنگ را انتخاب کن، متن ترانه را جای‌گذاری و آکوردگذاری کن؛ بعد آهنگ را پخش کن و به برنامه نشان بده در هر بخش، کدام خط‌ها باید دیده شوند. زمان‌ها پشت‌صحنه ثبت می‌شوند؛ لازم نیست عددی وارد کنی.</p></div>'+
  '<form id="musicSongForm" class="feature-form">'+
  '<section class="ms-editor-section"><h3>مشخصات آهنگ</h3><div class="ms-editor-grid">'+
   '<label>عنوان آهنگ<input name="title" required maxlength="100" value="'+escapeAttr(song.title)+'" placeholder="نام قطعه"></label>'+
@@ -1468,7 +1470,7 @@ function musicStudioEditor(id){
   '<label>میزان‌نما<select name="meter"><option value="4/4" '+(song.meter==="4/4"?"selected":"") +'>۴/۴</option><option value="3/4" '+(song.meter==="3/4"?"selected":"") +'>۳/۴</option><option value="2/4" '+(song.meter==="2/4"?"selected":"") +'>۲/۴</option><option value="6/8" '+(song.meter==="6/8"?"selected":"") +'>۶/۸</option></select></label>'+
   '<label class="wide">الگوی ریتم گیتار<input name="rhythm" value="'+escapeAttr(song.rhythm||"↓ ↓ ↑ ↑ ↓ ↑")+'" placeholder="مثلاً ↓ ↓ ↑ ↑ ↓ ↑"></label>'+
   '</div></details></section>'+
- '<section class="ms-editor-section"><h3>۱) فایل صوتی آهنگ</h3><label class="ms-wide-label">انتخاب فایل از لپ‌تاپ یا گوشی<input type="file" id="musicStudioAudioFile" accept="audio/*"><small id="musicStudioAudioStatus" class="ms-song-meta">'+escapeHtml(audioStatus)+'</small></label><div class="ms-audio-preview"><audio id="musicStudioEditorAudio" controls preload="metadata"></audio></div><p class="ms-field-help">پس از انتخاب فایل، آن را همین‌جا پخش کن. دکمه‌های ثبت زمان می‌توانند ثانیهٔ فعلی آهنگ را در قسمت مقدمه ذخیره کنند.</p></section>'+
+ '<section class="ms-editor-section"><h3>۱) فایل صوتی آهنگ</h3><label class="ms-wide-label">انتخاب فایل از لپ‌تاپ یا گوشی<input type="file" id="musicStudioAudioFile" accept="audio/*"><small id="musicStudioAudioStatus" class="ms-song-meta">'+escapeHtml(audioStatus)+'</small></label><div class="ms-audio-preview"><audio id="musicStudioEditorAudio" controls preload="metadata"></audio></div><p class="ms-field-help">برای هماهنگ‌کردن متن، همین فایل را پخش کن و بازه‌های شعر را در بخش بعدی با لمس خط‌ها ثبت کن.</p></section>'+
  '<section class="ms-editor-section ms-intro-section"><h3>۲) مقدمهٔ بی‌کلام</h3><p class="ms-section-intro">معمولاً آهنگ از ثانیهٔ صفر با ساز شروع می‌شود و بعد خواننده وارد می‌شود. شروع را روی صفر گذاشته‌ایم؛ زمان پایان را مطابق آهنگ خودت تغییر بده.</p>'+
  '<div class="ms-intro-time-grid">'+
  '<label>شروع مقدمه <span>ثانیه</span><input id="musicIntroStartSeconds" name="introStartSeconds" type="number" min="0" max="3599" step="1" value="'+escapeAttr(introStart)+'"><small>پیش‌فرض: ۰ ثانیه</small></label>'+
