@@ -1398,11 +1398,13 @@ function musicStudioDeleteAudio(id){
   tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error);
  }));
 }
-function musicStudioHome(){
+function musicStudioHome(replaceCurrent=false){
+ if(replaceCurrent)featurePanelHistory.pop();
  musicStudioStopPlayer();musicStudioClearEditorAudio();
  const songs=musicStudioSongs();
  const rows=songs.map(song=>'<div class="feature-row ms-song-row"><div class="ms-song-title"><strong>'+escapeHtml(song.title||"آهنگ بدون عنوان")+'</strong><div class="ms-song-meta">'+escapeHtml(song.artist||"بدون نام هنرمند")+' · '+escapeHtml(String(song.bpm||100))+' BPM · '+(song.audioName?"فایل صوتی ثبت شده":"بدون فایل صوتی")+'</div></div><button class="feature-secondary" type="button" data-music-song-edit="'+escapeAttr(song.id)+'">ویرایش</button><button class="feature-primary" type="button" data-music-song-play="'+escapeAttr(song.id)+'">اجرا</button></div>').join("");
  openPanel("دفتر اجرای آهنگ و آکورد",'<div class="ms-hub"><p>متن، آکوردها و زمان‌بندی آهنگ را یک‌بار ثبت کن؛ در حالت اجرا، دو خط بزرگ و شکل آکورد روی صفحه می‌ماند و با زمان موسیقی جلو می‌رود. داده‌ها روی همین دستگاه ذخیره می‌شوند.</p><div class="ms-hub-actions"><button type="button" class="feature-primary" data-music-song-new>ثبت آهنگ جدید</button></div><div class="ms-form-help">راهنمای نوشتن: ابتدای هر خط زمان را به شکل <code>00:12 | [G]متن ترانه [D]ادامه متن</code> وارد کن. در بخش بی‌کلام، زمان و توالی آکوردها را مثل <code>00:42-01:10 | Am Dm G C</code> بنویس. هر آکوردِ بخش بی‌کلام به‌اندازهٔ یک میزان نمایش داده می‌شود.</div><div class="feature-list">'+(rows||'<div class="feature-empty">هنوز آهنگی ثبت نشده است. اولین قطعه را اضافه کن.</div>')+'</div></div>');
+ if(replaceCurrent)featurePanelHistory.pop();
 }
 function musicStudioClearEditorAudio(){const audio=$("musicStudioEditorAudio");if(audio){audio.pause();audio.removeAttribute("src");audio.load()}if(musicStudioEditorAudioUrl){URL.revokeObjectURL(musicStudioEditorAudioUrl);musicStudioEditorAudioUrl="";}}
 async function musicStudioAttachEditorAudio(id){const audio=$("musicStudioEditorAudio");if(!audio)return;try{const blob=await musicStudioLoadAudio(id);if(blob&&$("musicStudioEditorAudio")===audio){musicStudioEditorAudioUrl=URL.createObjectURL(blob);audio.src=musicStudioEditorAudioUrl;audio.load();}}catch(error){const status=$("musicStudioAudioStatus");if(status)status.textContent=error?.message||"پیش‌شنوی فایل در دسترس نیست.";}}
@@ -1450,7 +1452,7 @@ function musicStudioSaveSong(form){
  if(index>=0)list[index]=song;else list.unshift(song);
  write(MUSIC_STUDIO_KEY,list);
  musicStudioPendingAudioName="";
- musicStudioHome();
+ musicStudioHome(true);
 }
 function musicStudioRenderLyricLine(line){
  if(!line)return '<div class="ms-player-line">—</div>';
@@ -1678,8 +1680,8 @@ function musicStudioHandleClick(event){
  const create=event.target.closest("[data-music-song-new]");if(create){musicStudioEditor("");return}
  const edit=event.target.closest("[data-music-song-edit]");if(edit){musicStudioEditor(edit.dataset.musicSongEdit);return}
  const play=event.target.closest("[data-music-song-play]");if(play){musicStudioPlayer(play.dataset.musicSongPlay);return}
- if(event.target.closest("[data-music-studio-home]")){musicStudioHome();return}
- if(event.target.closest("[data-music-player-close]")){musicStudioStopPlayer();musicStudioHome();return}
+ if(event.target.closest("[data-music-studio-home]")){musicStudioHome(true);return}
+ if(event.target.closest("[data-music-player-close]")){musicStudioStopPlayer();backPanel();return}
  if(event.target.closest("[data-music-player-prev]")){musicStudioUpdateLines(musicStudioCurrentLineIndex-1);musicStudioRenderChord(musicStudioLineChord(musicStudioPlayerLines[musicStudioCurrentLineIndex]),false);return}
  if(event.target.closest("[data-music-player-next]")){musicStudioUpdateLines(musicStudioCurrentLineIndex+1);musicStudioRenderChord(musicStudioLineChord(musicStudioPlayerLines[musicStudioCurrentLineIndex]),false);return}
  if(event.target.closest("[data-music-player-silent]")){musicStudioToggleSilent();return}
