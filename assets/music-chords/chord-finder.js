@@ -215,6 +215,7 @@ function liveTick(timestamp){
     renderLiveResult(liveStable.filter(x=>x.id===stable).slice(-1)[0]);
    }
   }else{
+   liveStable=[];
    const status=document.getElementById("musicChordLiveStatus");
    if(status)status.textContent="صدای دریافتی مبهم است؛ یک آکورد را جدا و واضح بنواز.";
   }
@@ -326,6 +327,18 @@ document.addEventListener("play",function(event){
  if(event.target?.id==="musicChordFileAudio"&&fileAnalyser&&!fileFrame)fileFrame=requestAnimationFrame(fileTick);
 },true);
 document.addEventListener("pause",function(event){
- if(event.target?.id==="musicChordFileAudio"&&fileFrame){cancelAnimationFrame(fileFrame);fileFrame=0}
+ if(event.target?.id==="musicChordFileAudio"){
+  if(fileFrame){cancelAnimationFrame(fileFrame);fileFrame=0}
+  const status=document.getElementById("musicChordFileStatus"),audio=event.target;
+  if(status)status.textContent=audio.ended?"پخش و تحلیل به پایان رسید؛ "+fileEvents.length+" نقطهٔ تغییر آکورد ثبت شد.":"پخش مکث شد؛ برای ادامه، دوباره پخش را بزن.";
+ }
 },true);
+document.addEventListener("ended",function(event){
+ if(event.target?.id==="musicChordFileAudio"){
+  const status=document.getElementById("musicChordFileStatus");
+  if(status)status.textContent="پخش و تحلیل به پایان رسید؛ "+fileEvents.length+" نقطهٔ تغییر آکورد ثبت شد.";
+ }
+},true);
+document.addEventListener("visibilitychange",function(){if(document.hidden)musicChordFinderStop()});
+window.addEventListener("pagehide",musicChordFinderStop);
 })();
