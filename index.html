@@ -1862,7 +1862,7 @@ function musicStudioHighlightFullLyrics(){
   row.classList.toggle("is-next",index===activeIndex+1);
  });
  const active=host.querySelector('[data-flow-index="'+activeIndex+'"]');
- if(active){const target=Math.max(0,active.offsetTop-scroller.clientHeight*.38);scroller.scrollTo({top:target,behavior:"smooth"});}
+ if(active){const activeTop=active.getBoundingClientRect().top-scroller.getBoundingClientRect().top;const target=Math.max(0,scroller.scrollTop+activeTop-scroller.clientHeight*.38);scroller.scrollTo({top:target,behavior:"smooth"});}
 }
 function musicStudioFlowIndexAtTime(time){
  const times=musicStudioPlayerLineTimes||[];if(!times.length)return 0;
