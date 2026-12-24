@@ -121,7 +121,7 @@ async function decodeAudio(file) {
   } finally {try{await ctx.close();}catch(_){}}
 }
 function beatsPerBar(r) { const v=String(r||'').replace(/\s/g,'');if(v.includes('۶/۸')||v.includes('6/8'))return 6;if(v.includes('۳/۴')||v.includes('3/4'))return 3;if(v.includes('۲/۴')||v.includes('2/4'))return 2;return 4; }
-function chordList() { const out=[];state.lyrics.forEach(r=>r.chords.forEach(c=>{if(!out.includes(c))out.push(c);}));if(!out.length)state.chords.forEach(c=>{if(!out.includes(c))out.push(c);});return out; }
+function chordList() { const ordered=[];state.lyrics.forEach(r=>r.chords.forEach(c=>ordered.push(c)));if(!ordered.length)state.chords.forEach(c=>ordered.push(c));return ordered; }
 function makeTimeline(duration,bpm,first) {
   const beat=60/Math.max(55,Math.min(190,bpm||96)),bar=beat*beatsPerBar(state.rhythm),bars=Math.max(1,Math.ceil(duration/bar)),chords=chordList(),events=[];
   for(let i=0;i<bars;i++)events.push({time:i*bar,end:Math.min(duration,(i+1)*bar),chord:chords.length?chords[i%chords.length]:'—',confidence:'low'});
