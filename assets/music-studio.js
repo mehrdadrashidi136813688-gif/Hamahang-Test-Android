@@ -171,8 +171,8 @@ async function runAnalysis() {
   } catch(err) {status('تحلیل ناموفق بود: '+(err&&err.message?err.message:'خطای ناشناخته'),'warn');}
   finally {btn.disabled=false;btn.textContent='تحلیل کامل آهنگ';}
 }
-function openStudio(){overlay.hidden=false;document.body.style.overflow='hidden';window.history.pushState({screen:'music-studio'},'');if(state.lyrics.length)renderParsed();}
-function closeStudio(){overlay.hidden=true;document.body.style.overflow='';try{audio.pause();}catch(_){}if(state.url){URL.revokeObjectURL(state.url);state.url='';}}
+function openStudio(){overlay.hidden=false;document.body.style.overflow='hidden';if(state.lyrics.length)renderParsed();}
+function closeStudio(){overlay.hidden=true;document.body.style.overflow='';try{audio.pause();}catch(_){}}
 function importText() {
   state.raw=$('hmusic-source').value;const p=parseSource(state.raw);
   state.artist=p.artist||state.artist;state.title=p.title||state.title;state.key=p.key||state.key;
@@ -224,7 +224,7 @@ async function loadSong(id) {
 async function deleteSong(id) {
   try{const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
   catch(_){const a=JSON.parse(localStorage.getItem('hamahang_music_metadata_v1')||'[]').filter(x=>x.id!==id);localStorage.setItem('hamahang_music_metadata_v1',JSON.stringify(a));}
-  await listSongs();$('hmusic-library').hidden=false;
+  $('hmusic-library').hidden=true;await listSongs();
 }
 function exportSong() {
   const obj={format:'HAMAHANG_SONGBOOK_V1',artist:state.artist,title:state.title,key:state.key,rhythm:state.rhythm,bpm:state.bpm,source:state.source,raw:state.raw,lyrics:state.lyrics,chords:state.chords,timeline:state.timeline,events:state.events,verified:state.verified};
