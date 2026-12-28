@@ -15,6 +15,11 @@ source = HTML.read_text(encoding="utf-8")
 # Required core capabilities must remain present in the merged source.
 required = {
     "service catalogue": "function servicePanel",
+    "free-services entry": "function freeServicesPanel",
+    "Meeting Rap catalogue": "function meetingRapPanel",
+    "rap playback and lip-sync": "function rapPlaybackPanel",
+    "Salam Blogger directory": "function bloggerDirectoryPanel",
+    "blogger registration form": 'id="bloggerForm"',
     "request form": "function bookingForm",
     "favorites": "function toggleFavorite",
     "search": "function searchPanel",
@@ -62,6 +67,6 @@ with tempfile.TemporaryDirectory() as temp_dir:
             sys.stderr.write(result.stdout + result.stderr)
             raise SystemExit(f"ERROR: JavaScript syntax check failed in inline script {index}")
 
-print("OK: required features are present")
+print("OK: required features are present, including Meeting Rap, licensed playback request flow and Salam Blogger")
 print(f"OK: {len(inline_scripts)} inline script(s) passed Node.js syntax checks")
 print(f"OK: {len(asset_refs)} local asset reference(s) exist")
