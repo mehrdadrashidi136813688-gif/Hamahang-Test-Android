@@ -1139,9 +1139,16 @@ function rapPlaybackPanel(){
     '<div class="blogger-disclaimer">این نسخه فرم درخواست و ثبت علاقه‌مندی را فراهم می‌کند؛ پخش واقعی آهنگ و ضبط مستقیم ویدئو پس از اتصال کاتالوگ مجاز و ابزار رسانه‌ای فعال خواهد شد.</div>');
 }
 function bloggerDirectoryPanel(filter="همه"){
-  const all=read(STORE.bloggers,[]).filter(person=>person&&person.status==="approved"&&(!person.city||person.city==="نیشابور"));
+  const initialSuggestions=[
+    {displayName:"احمدرضا نیشابوری",handle:"@ahmadreza_ney",category:"سبک زندگی",platform:"اینستاگرام",description:"پروفایل عمومی با معرفی نیشابور در توضیحات؛ پیشنهاد اولیه برای بررسی.",status:"suggested",city:"نیشابور",sourceUrl:"https://ergauge.com/instagram/ahmadreza_ney",sourceLabel:"منبع عمومی: Ergauge"},
+    {displayName:"سوغات خونه",handle:"@soghat_khone",category:"خوراکی و کافه",platform:"اینستاگرام",description:"صفحه محتوای خوراکی با موقعیت ثبت‌شده نیشابور؛ پیشنهاد اولیه برای بررسی.",status:"suggested",city:"نیشابور",sourceUrl:"https://socialveins.com/influencer/instagram/soghat_khone",sourceLabel:"منبع عمومی: Socialveins"},
+    {displayName:"Neyshabur Life",handle:"@neyshabur_life",category:"سبک زندگی",platform:"اینستاگرام",description:"محتوای عمومی معرفی نیشابور، روزمرگی و راهنمای محلی؛ نیازمند بررسی دوباره.",status:"suggested",city:"نیشابور",sourceUrl:"https://imginn.com/p/DRFooS3Diqj/",sourceLabel:"نمونه پست عمومی: Imginn"}
+  ];
+  const all=read(STORE.bloggers,initialSuggestions).filter(person=>person&&["approved","suggested"].includes(person.status)&&(!person.city||person.city==="نیشابور"));
   const filters=["همه","سبک زندگی","خوراکی و کافه","مد و زیبایی","عروسی و مراسم","موسیقی و سرگرمی","گردشگری","کسب‌وکارهای محلی"];
   const visible=all.filter(person=>filter==="همه"||person.category===filter);
+  const approved=visible.filter(person=>person.status==="approved").length;
+  const suggested=visible.length-approved;
   const filterButtons=filters.map(item=>'<button type="button" class="blogger-filter'+(item===filter?' active':'')+'" data-blogger-filter="'+escapeAttr(item)+'">'+escapeHtml(item)+'</button>').join("");
   const cards=visible.length?'<div class="feature-list">'+visible.map(person=>
     '<article class="blogger-card"><h3>'+escapeHtml(person.displayName||person.name||"بلاگر نیشابور")+'</h3>'+
@@ -1149,18 +1156,19 @@ function bloggerDirectoryPanel(filter="همه"){
     (person.handle?'<p>'+escapeHtml(person.handle)+'</p>':"")+
     (person.description?'<p>'+escapeHtml(person.description)+'</p>':"")+
     (String(person.publicUrl||"").startsWith("https://")?'<p><a href="'+escapeAttr(person.publicUrl)+'" target="_blank" rel="noopener noreferrer" style="color:#f3d996">مشاهده صفحه عمومی</a></p>':"")+
-    '<span class="blogger-status">تأییدشده توسط هماهنگ</span></article>'
-  ).join("")+'</div>':'<div class="feature-empty"><strong>فهرست بلاگرهای نیشابور در حال شکل‌گیری است</strong><p>هنوز پروفایل تأییدشده‌ای در فهرست عمومی ثبت نشده. اولین بلاگرها می‌توانند از همین‌جا خودشان را معرفی کنند یا با اجازه صاحب صفحه، یک بلاگر را پیشنهاد بدهند.</p></div>';
+    (String(person.sourceUrl||"").startsWith("https://")?'<p><a href="'+escapeAttr(person.sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:#d8bd83">بررسی منبع عمومی · '+escapeHtml(person.sourceLabel||"منبع")+'</a></p>':"")+
+    '<span class="blogger-status">'+(person.status==="approved"?"تأییدشده توسط مدیریت هماهنگ":"پیشنهاد عمومی · نیازمند تأیید صاحب صفحه")+'</span></article>'
+  ).join("")+'</div>':'<div class="feature-empty"><strong>در این دسته هنوز صفحه‌ای ثبت نشده است</strong><p>می‌توانی یک بلاگر نیشابوری را با اجازه خودش معرفی کنی.</p></div>';
   openPanel("سلام بلاگر",
     '<div class="blogger-hero"><strong>سلام بلاگر! 👋</strong><p>ویترین بلاگرهای نیشابور؛ جایی برای دیده‌شدن تولیدکنندگان محتوای محلی و وصل‌شدن آن‌ها به کسب‌وکارها و رویدادهای شهر.</p></div>'+
     '<div class="blogger-filter-row" aria-label="دسته‌بندی بلاگرها">'+filterButtons+'</div>'+
-    '<div class="partner-count">'+visible.length+' بلاگر تأییدشده در این دسته</div>'+
+    '<div class="partner-count">'+approved+' پروفایل تأییدشده · '+suggested+' پیشنهاد عمومی برای بررسی</div>'+
     cards+
     '<div class="feature-grid" style="margin-top:12px">'+
       '<button type="button" class="feature-primary" data-blogger-action="register">➕ معرفی یا افزودن بلاگر</button>'+
       '<button type="button" class="feature-secondary" data-blogger-action="collab">🤝 درخواست همکاری تبلیغاتی</button>'+
     '</div>'+
-    '<div class="blogger-disclaimer">پروفایل فقط پس از بررسی و اجازه صاحب صفحه در فهرست عمومی نمایش داده می‌شود. در حال حاضر ثبت درخواست روی همین دستگاه انجام می‌شود و هنوز به پنل مدیریت مرکزی ارسال نمی‌شود.</div>');
+    '<div class="blogger-disclaimer">موارد پیشنهادی از منابع عمومی گردآوری شده‌اند و به معنی تأیید، نمایندگی یا همکاری با هماهنگ نیستند. پیش از انتشار نهایی یا هر همکاری تبلیغاتی، شناسه و تمایل صاحب صفحه باید مستقیماً بررسی و تأیید شود. درخواست‌های فرم فعلاً فقط روی همین دستگاه ذخیره می‌شوند.</div>');
 }
 function bloggerRegistrationPanel(){
   openPanel("معرفی بلاگر نیشابور",
