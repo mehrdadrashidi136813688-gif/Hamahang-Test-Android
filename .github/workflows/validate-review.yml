@@ -1,0 +1,47 @@
+name: Validate Hamahang review branch (no APK)
+
+on:
+  push:
+    branches:
+      - work/hamahang-latest-fullscreen-free-rap-blogger
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout review source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate HTML, inline JavaScript and local assets
+        run: python3 scripts/validate_web.py
+      - name: Validate music studio JavaScript
+        run: node --check assets/music-studio.js
+      - name: Validate Android manifest XML and calendar files
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("android/app/src/main/AndroidManifest.xml")
+          ET.parse("android/app/src/main/res/layout/calendar_widget.xml")
+          ET.parse("android/app/src/main/res/xml/calendar_widget_info.xml")
+          ET.parse("android/app/src/main/res/xml/qs_tile.xml")
+          from pathlib import Path
+          required = [
+              "android/app/src/main/java/com/hamahang/app/CalendarActivity.java",
+              "android/app/src/main/java/com/hamahang/app/CalendarTileService.java",
+              "android/app/src/main/java/com/hamahang/app/CalendarWidgetProvider.java",
+              "assets/meeting-rap-entry.webp",
+              "assets/meeting-rap-studio.webp",
+              "assets/salam-blogger.webp",
+              "assets/khayyam-calendar-bg.svg",
+          ]
+          missing = [p for p in required if not Path(p).is_file() or Path(p).stat().st_size == 0]
+          if missing:
+              raise SystemExit("Missing required review files: " + ", ".join(missing))
+          print("OK: Android XML and review artwork files are present")
+          PY
