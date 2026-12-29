@@ -1455,7 +1455,7 @@ const categories=[
 // این سه صفحه فعلاً از مرور دسته‌بندی کنار گذاشته شده‌اند؛ داده‌های خدمات برای استفاده‌های دیگر باقی می‌ماند.
 const temporarilyHiddenCategoryNames=new Set(["تالار و باغ","کوهنوردی و طبیعت‌گردی","سایر خدمات و امکانات","خدمات رایگان"]);
 // صفحه آموزش موسیقی را کنار دسته موسیقی نگه می‌داریم تا دفتر آهنگ، تیونر و استودیو دوباره در دسترس باشند.
-const carouselOrder=["مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی","کلاس رقص","آموزش موسیقی"];
+const carouselOrder=["مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی","تولد و دکوراسیون","آموزش موسیقی","کلاس رقص"];
 carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(c=>c&&!temporarilyHiddenCategoryNames.has(c.name)),...categories.filter(c=>!carouselOrder.includes(c.name)&&!temporarilyHiddenCategoryNames.has(c.name))].map(c=>({name:c.name,image:({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","آموزش موسیقی":"assets/music-entry-fullscreen.png","کلاس رقص":"assets/raqs-services.png","آرایشگاه مردانه":"assets/arayeshgahemardane.png"}[c.name]||c.image||"assets/home-main.jpg"),emoji:c.emoji,desc:c.desc}));
 
 const services={
@@ -1935,10 +1935,9 @@ document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("clic
  const key=b.dataset.category;
  if(key==="تولد و مناسبت‌ها"){closePanel();openCalendar();return;}
  const homeTargets={
-  "آرایشگاه زنانه":2,"آرایشگاه مردانه":2,
-  "کنسرت و رویدادهای هنری":5,
-  "فیلم‌برداری و موزیک‌ویدئو":3,
-  "تالار و باغ":0,"تالار و پذیرایی":0
+  "آرایشگاه زنانه":1,"آرایشگاه مردانه":1,
+  "کنسرت و رویدادهای هنری":4,
+  "فیلم‌برداری و موزیک‌ویدئو":2
  };
  if(key==="آرایشگاه مردانه"){const male=categories.find(x=>x.name===key);if(male){closePanel();openCategory(male)}return;}
  if(Object.prototype.hasOwnProperty.call(homeTargets,key)){
