@@ -194,7 +194,7 @@ button{cursor:pointer}
 
 
 
-/* نقاط لمس کارت‌های تصویری آرایش و زیبایی */
+/* نقاط لمس کارت‌های تصویری آرایشگاه زنانه */
 .salon-services-hotspots{display:none;}
 /* آرایشگاه مردانه: نقاط انتخاب خدمات روی تصویر اختصاصی */
 .male-salon-services-hotspots{display:none;}
@@ -218,6 +218,21 @@ button{cursor:pointer}
 /* نوار پایین آرایشگاه مردانه فقط ناحیه لمس است؛ نمادهای خود تصویر دیده می‌مانند. */
 .male-salon-page .male-salon-bottom-nav{pointer-events:auto;background:transparent;}
 .male-salon-page .male-salon-bottom-nav button{opacity:0!important;pointer-events:auto;}
+/* صفحه معرفی مشترک آرایشگاه مردانه؛ از خانه و اسلاید ۱۳ */
+.male-salon-entry-actions{display:none;}
+.male-salon-entry-page .detail-image{inset:0;width:100%;height:100%;object-fit:contain;background:#160d20;cursor:pointer;}
+.male-salon-entry-image-hit{display:none;}
+.male-salon-entry-page .male-salon-entry-image-hit{position:absolute;z-index:20;top:0;left:0;width:100%;height:87%;border:0;padding:0;background:transparent;cursor:pointer;}
+.male-salon-entry-page .male-salon-entry-image-hit:focus-visible{outline:2px solid #ffe4a0;outline-offset:-8px;border-radius:20px;}
+.male-salon-entry-page .detail-shade{inset:0 0 13%;background:linear-gradient(180deg,#10081712 0%,transparent 72%,#10081733 100%);pointer-events:none;}
+.male-salon-entry-page .detail-heading,
+.male-salon-entry-page .detail-top-controls,
+.male-salon-entry-page .male-salon-services-hotspots,
+.male-salon-entry-page .male-salon-bottom-nav,
+.male-salon-entry-page .generic-detail-nav{display:none!important;}
+.male-salon-entry-page .male-salon-entry-actions{position:absolute;z-index:25;left:0;right:0;bottom:0;height:13%;min-height:82px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));direction:rtl;align-items:stretch;gap:0;padding:0;background:transparent;border:0;pointer-events:none;}
+.male-salon-entry-actions button{min-width:0;min-height:100%;width:100%;padding:0;border:0!important;border-radius:0;background:transparent!important;color:transparent!important;box-shadow:none!important;font-size:0;opacity:0;pointer-events:auto;white-space:nowrap;}
+.male-salon-entry-actions button:focus-visible{outline:2px solid #ffe4a0;outline-offset:2px;background:#ffffff20;}
 .salon-page .detail-image{object-fit:fill;}
 .salon-page #backToHome,
 .salon-page .detail-options,
@@ -670,7 +685,7 @@ button{cursor:pointer}
 .category-picker-stage:not(.has-carousel-image) .category-carousel-nav button small{font-size:clamp(8px,2.2vw,10px);white-space:nowrap}
 .category-carousel-nav button:focus-visible{opacity:1;outline:2px solid #ffe4a0;background:#ffffff20}
 .generic-detail-nav{display:none}
-#categoryScreen:not(.photography-page):not(.mezon-page):not(.hall-page):not(.dj-page):not(.salon-page):not(.flower-page):not(.raqs-page):not(.tavalod-page):not(.car-rental-page) .generic-detail-nav{position:absolute;z-index:20;left:0;right:0;bottom:0;height:10.8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;background:linear-gradient(180deg,#291039ed,#160b22f7);border-top:1px solid #e0bd7270}
+#categoryScreen:not(.photography-page):not(.mezon-page):not(.hall-page):not(.dj-page):not(.salon-page):not(.male-salon-page):not(.male-salon-entry-page):not(.flower-page):not(.raqs-page):not(.tavalod-page):not(.car-rental-page) .generic-detail-nav{position:absolute;z-index:20;left:0;right:0;bottom:0;height:10.8%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;background:linear-gradient(180deg,#291039ed,#160b22f7);border-top:1px solid #e0bd7270}
 .generic-detail-nav button{min-width:0;border:0;padding:0;margin:0;background:transparent;color:#f5d992;opacity:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .generic-detail-nav button span{font-size:clamp(18px,5vw,25px);line-height:1}
 .generic-detail-nav button small{font-size:clamp(8px,2.2vw,10px);white-space:nowrap}
@@ -861,6 +876,48 @@ button{cursor:pointer}
     </section>
   </main>
 
+
+  <main id="calendarScreen" aria-label="تقویم تولد و روزهای مهم هماهنگ">
+    <section class="calendar-stage" id="calendarStage">
+      <div class="calendar-content">
+        <header class="calendar-topbar">
+          <button type="button" class="calendar-back" data-calendar-back aria-label="بازگشت به خانه">‹</button>
+          <div class="calendar-top-copy">
+            <h1>تقویم هماهنگ</h1>
+            <p>تولدها، سالگردها و روزهای مهم زندگی</p>
+          </div>
+          <span aria-hidden="true" style="font-size:23px">✧</span>
+        </header>
+        <section class="calendar-today-strip" aria-live="polite">
+          <div class="calendar-today-main"><strong id="calendarTodayLabel">امروز</strong><small id="calendarTodaySub">تقویم شمسی</small></div>
+          <div class="calendar-today-count"><span>◆</span><span id="calendarMonthCount">۰ مناسبت این ماه</span></div>
+        </section>
+        <div class="calendar-month-toolbar" aria-label="انتخاب ماه">
+          <button type="button" data-calendar-prev aria-label="ماه قبل">‹</button>
+          <div class="calendar-month-title" id="calendarMonthTitle">ماه و سال</div>
+          <button type="button" data-calendar-next aria-label="ماه بعد">›</button>
+          <button type="button" class="calendar-today-button" data-calendar-today>امروز</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span>
+        </div>
+        <div class="calendar-days" id="calendarDays" aria-label="روزهای ماه"></div>
+        <section class="calendar-selected-panel">
+          <div class="calendar-selected-head">
+            <strong id="calendarSelectedTitle">مناسبت‌های روز انتخاب‌شده</strong>
+            <button type="button" class="calendar-add-button" data-calendar-add>＋ ثبت مناسبت</button>
+          </div>
+          <div id="calendarSelectedEvents" class="calendar-event-list"></div>
+        </section>
+        <section class="calendar-upcoming-panel">
+          <div class="calendar-upcoming-head"><strong>پیشِ رو</strong><small>مناسبت‌های نزدیک</small></div>
+          <div class="calendar-upcoming-list" id="calendarUpcoming"></div>
+        </section>
+        <div class="calendar-credit">تصویرسازی اختصاصی هماهنگ، الهام‌گرفته از آرامگاه خیام در نیشابور</div>
+      </div>
+    </section>
+  </main>
+
   <main id="categoryScreen" aria-label="صفحه اختصاصی خدمات">
     <div class="detail-shell">
       <div class="detail-top-controls" aria-label="کنترل‌های صفحه خدمات">
@@ -869,6 +926,7 @@ button{cursor:pointer}
       </div>
       <div class="detail-hero" id="detailHero">
         <img id="detailImage" class="detail-image" alt="تصویر اختصاصی خدمات هماهنگ" hidden>
+        <button type="button" class="male-salon-entry-image-hit" data-male-entry-action="services" aria-label="ورود به خدمات آرایشگاه مردانه"></button>
         <div class="detail-shade"></div>
         <div class="detail-heading">
           <div class="detail-kicker">هماهنگ | انتخابی مطمئن در نیشابور</div>
@@ -934,7 +992,7 @@ button{cursor:pointer}
           <button type="button" data-dj-nav="requests" aria-label="رزروها"></button>
           <button type="button" data-dj-nav="profile" aria-label="پروفایل"></button>
         </div>
-<div class="salon-services-hotspots" aria-label="انتخاب خدمات آرایش و زیبایی">
+<div class="salon-services-hotspots" aria-label="انتخاب خدمات آرایشگاه زنانه">
   <button type="button" data-salon-service="آرایش داماد" aria-label="رزرو آرایش داماد"></button>
   <button type="button" data-salon-service="خدمات مو" aria-label="خدمات مو"></button>
   <button type="button" data-salon-service="خدمات ناخن" aria-label="خدمات ناخن"></button>
@@ -943,7 +1001,7 @@ button{cursor:pointer}
   <button type="button" data-salon-service="خدمات زیبایی" aria-label="خدمات زیبایی"></button>
   <button type="button" data-salon-booking="1" aria-label="رزرو آنلاین آرایشگاه"></button>
 </div>
-<div class="salon-bottom-nav" aria-label="منوی پایین صفحه آرایش و زیبایی">
+<div class="salon-bottom-nav" aria-label="منوی پایین صفحه آرایشگاه زنانه">
   <button type="button" data-nav="home" aria-label="خانه"></button>
   <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
   <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
@@ -959,12 +1017,17 @@ button{cursor:pointer}
   <button type="button" data-male-salon-service="رزرو وقت آرایشگاه" aria-label="رزرو وقت آرایشگاه"></button>
   <button type="button" data-male-salon-booking="1" aria-label="نمایش همه خدمات آرایشگاه مردانه"></button>
 </div>
-<div class="male-salon-bottom-nav" aria-label="ناحیه لمس نمادهای پایین صفحه آرایشگاه مردانه">
-  <button type="button" data-nav="home" aria-label="خانه"></button>
-  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
-  <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
-  <button type="button" data-nav="requests" aria-label="رزروها"></button>
+<div class="male-salon-bottom-nav" aria-label="منوی نامرئی و قابل لمس پایین آرایشگاه مردانه">
   <button type="button" data-nav="profile" aria-label="پروفایل"></button>
+  <button type="button" data-nav="requests" aria-label="رزروها"></button>
+  <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
+  <button type="button" data-nav="home" aria-label="خانه"></button>
+</div>
+<div class="male-salon-entry-actions" aria-label="ناحیه‌های لمس نامرئی روی نوشته‌های پایین تصویر آرایشگاه مردانه">
+  <button type="button" data-male-entry-action="services" aria-label="خدمات آرایشگاه مردانه">خدمات</button>
+  <button type="button" data-male-entry-action="back" aria-label="بازگشت به صفحه قبل">برگشت</button>
+  <button type="button" data-male-entry-action="booking" aria-label="ورود به خدمات برای رزرو وقت">رزرو وقت</button>
 </div>
 <div class="flower-services-hotspots" aria-label="انتخاب خدمات گل‌آرایی">
   <button type="button" data-flower-service="ماشین عروس و گل‌آرایی خودرو" aria-label="ماشین عروس و گل‌آرایی خودرو"></button>
@@ -1103,7 +1166,6 @@ let carouselCategories=[];
 const categories=[
  {name:"تالار و باغ",emoji:"🏛️",desc:"اجاره باغ و تالار، رزرو و چیدمان سفره عقد و تزئینات مراسم",image:"assets/hall.jpg"},
  {name:"مزون و لباس عروس و داماد",emoji:"👰",desc:"لباس عروس، کت‌وشلوار داماد، اکسسوری و تکمیل پوشش",image:"assets/mezon.webp"},
- {name:"آرایش و زیبایی",emoji:"💄",desc:"خدمات مو، میکاپ، پوست، ابرو، مژه و ناخن",image:"assets/salon.webp"},
  {name:"عکاسی و فیلم‌برداری",emoji:"📸",desc:"عکاسی مجالس، عروس و داماد، پرتره، فیلم‌برداری و تدوین",image:"assets/photography.jpg"},
  {name:"گل‌آرایی و ماشین عروس",emoji:"💐",desc:"دسته‌گل، گل‌آرایی خودرو، تزئینات و ماشین عروس",image:"assets/gol-arayi.png"},
 
@@ -1319,7 +1381,7 @@ $("carouselPrev")?.addEventListener("click",()=>moveCarousel(1));$("carouselNext
 $("carouselDots")?.addEventListener("click",e=>{const b=e.target.closest("[data-carousel-index]");if(b){carouselIndex=Number(b.dataset.carouselIndex);renderCategoryCarousel()}});
 let swipeStartX=0;$("categoryCarousel")?.addEventListener("touchstart",e=>{swipeStartX=e.changedTouches[0].clientX},{passive:true});$("categoryCarousel")?.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>45)moveCarousel(dx<0?1:-1)},{passive:true});
 
-window.addEventListener("popstate",()=>{if(!$("featurePanel").hidden){backPanel();return}if(detail.style.display!=="none"){showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();return}if(home.style.display!=="none"){enterHome();return}});
+window.addEventListener("popstate",()=>{if(!$("featurePanel").hidden){backPanel();return}if(calendarScreen&&calendarScreen.style.display!=="none"){showScreen(calendarPreviousScreen||artwork);return}if(detail.style.display!=="none"){showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();return}if(home.style.display!=="none"){enterHome();return}});
 
 
 // Navigation hotspots on the image-based pages.
@@ -1327,6 +1389,7 @@ document.querySelectorAll("[data-home-action]").forEach(b=>b.addEventListener("c
 document.querySelectorAll("[data-nav],[data-photo-nav],[data-mezon-nav],[data-hall-nav],[data-dj-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.nav||b.dataset.photoNav||b.dataset.mezonNav||b.dataset.hallNav||b.dataset.djNav;if(a==="home")enterHome();else if(a==="categories")openBrowse();else if(a==="search")searchPanel();else if(a==="scan")scanPanel();else if(a==="profile")accountPanel();else if(a==="favorites")accountPanel("favorites");else if(a==="requests")accountPanel("requests");else if(a==="neyshabur")cityPanel();else if(a==="more")morePanel()}));
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
  const key=b.dataset.category;
+ if(key==="تولد و مناسبت‌ها"){closePanel();openCalendar();return;}
  const homeTargets={
   "آرایشگاه زنانه":2,"آرایشگاه مردانه":2,
   "کنسرت و رویدادهای هنری":5,
@@ -1514,7 +1577,8 @@ window.hamahangHandleBack=function(){
   if(panel && !panel.hidden){closePanel();return true;}
   const partner=$("partnerScreen");
   if(partner){partner.remove();openBrowse();return true;}
-  if(detail && detail.style.display!=="none"){openBrowse();return true;}
+  if(calendarScreen && calendarScreen.style.display!=="none"){closeCalendar();return true;}
+  if(detail && detail.style.display!=="none"){if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-page")){showMaleSalonEntry();return true;}if(detail.classList.contains("male-salon-entry-page")){closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();return true;}openBrowse();return true;}
   if(home && home.style.display!=="none"){enterHome();return true;}
   if(artwork && artwork.style.display!=="none"){openBrowse();return true;}
   if(intro && intro.style.display!=="none" && slideIndex>0){previousSlide();return true;}
