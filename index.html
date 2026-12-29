@@ -694,6 +694,29 @@ button{cursor:pointer}
 
 
 
+
+/* Royal Violet & Champagne Gold — حساب کاربری هماهنگ */
+.account-dashboard{display:grid;gap:12px;padding-bottom:8px}
+.account-cover{position:relative;min-height:112px;overflow:hidden;border:1px solid #e8c87988;border-radius:18px;padding:17px;background:radial-gradient(ellipse at 75% 15%,#71458a 0%,#3b1b59 42%,#1a102b 100%)}
+.account-cover:after{content:"";position:absolute;inset:auto -12% -65% 28%;height:130px;border:1px solid #f1d58a88;border-radius:50%;transform:rotate(-12deg);box-shadow:0 -8px 35px #e6bf6c22}
+.account-cover-brand{position:relative;z-index:1;display:flex;align-items:center;gap:11px;color:#f8df9b}
+.account-brand-mark{display:grid;place-items:center;width:49px;height:49px;border:1px solid #f4d98d;border-radius:15px;background:linear-gradient(145deg,#58316e,#261238);font-size:29px;font-weight:900;box-shadow:0 5px 18px #09051077}
+.account-cover-brand strong{display:block;font-size:21px}.account-cover-brand small{display:block;direction:ltr;text-align:right;font-size:11px;color:#ead6a1}
+.account-cover-glow{position:absolute;width:120px;height:120px;border-radius:50%;left:-24px;top:-45px;background:#d6a9ff18;filter:blur(4px)}
+.account-identity{display:flex;align-items:center;gap:11px;padding:0 5px}
+.account-avatar{flex:0 0 62px;width:62px;height:62px;display:grid;place-items:center;border:3px solid #e9c875;border-radius:50%;background:linear-gradient(145deg,#67417c,#281637);color:#ffe5a0;font-size:22px;font-weight:900;box-shadow:0 4px 16px #0007}
+.account-identity-copy{min-width:0;flex:1}.account-identity-copy strong{display:block;color:#fff;font-size:15px}.account-identity-copy small{display:block;color:#d7c5df;font-size:10px;margin-top:3px}.account-status{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid #dcb96766;border-radius:99px;color:#f2d58c;font-size:9px}
+.account-edit{border:1px solid #dcb967;border-radius:10px;padding:8px 11px;background:#ffffff0b;color:#f4d98f;font-size:10px}
+.account-widgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.account-widget{min-height:104px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:right;border:1px solid #d9b96d88;border-radius:15px;padding:11px 13px;background:linear-gradient(145deg,#432653,#24152f);color:#fff;box-shadow:inset 0 1px #ffffff12}
+.account-widget:active,.account-menu button:active{transform:scale(.985)}
+.account-widget-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#f6df9f,#c69a50);color:#281532;font-size:19px}
+.account-widget strong{font-size:17px;color:#ffe4a0}.account-widget small{font-size:10px;color:#e0d1e6}
+.account-feature-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e5c16e;border-radius:17px;padding:14px;background:radial-gradient(ellipse at 90% 50%,#663b7b,#321a47 65%,#21132d);box-shadow:0 6px 20px #0004}
+.account-feature-banner small{display:block;color:#f4d98d;font-size:10px}.account-feature-banner strong{display:block;color:#ffe6a5;font-size:13px;margin:5px 0}.account-feature-banner p{margin:0!important;font-size:10px!important;line-height:1.8;color:#e7d9ec!important}.account-feature-banner>span{font-size:38px;color:#f5d58b;text-shadow:0 0 20px #f4d58c88}
+.account-menu{display:grid;gap:7px}.account-menu button{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;border:1px solid #ffffff20;border-radius:13px;padding:9px 12px;background:linear-gradient(100deg,#321f40,#21152d);color:#f7e9c9;text-align:right}.account-menu button span{width:28px;color:#f1d080;font-size:19px;text-align:center}.account-menu button b{flex:1;font-size:11px;font-weight:500}.account-menu button i{font-style:normal;color:#e9c879;font-size:21px}
+@media(min-width:700px){.account-dashboard{gap:14px}.account-cover{min-height:130px}.account-widgets{grid-template-columns:repeat(4,minmax(0,1fr))}.account-widget{min-height:115px}}
+
 </style>
 </head>
 <body>
@@ -1113,7 +1136,51 @@ document.querySelectorAll("[data-picker-nav]").forEach(b=>b.addEventListener("cl
 
 function remindersPanel(){const p=read(STORE.profile,{});openPanel("رزروها و یادآورهای تاریخ",`<p>این بخش مخصوص ثبت و پیگیری تاریخ تولد، سالگردها و قرارهای مهم است و از خدمات دکوراسیون جدا نگهداری می‌شود.</p><form id="reminderForm" class="feature-form"><label>عنوان یادآور<input name="title" required placeholder="مثلاً تولد، سالگرد ازدواج یا قرار رزرو"></label><label>تاریخ<input name="date" type="date" required></label><label>توضیحات<textarea name="note" placeholder="یادداشت دلخواه"></textarea></label><button class="feature-primary" type="submit">ذخیره یادآور</button></form><div id="reminderList" class="feature-list">${read("hamahang_reminders_v1",[]).map((r,i)=>`<div class="feature-row"><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.date)}</span><small>${escapeHtml(r.note||"")}</small></div>`).join("")||'<div class="feature-empty">هنوز یادآوری ثبت نشده است.</div>'}</div>`)}
 
-function accountPanel(tab="profile"){const p=read(STORE.profile,{}),req=read(STORE.requests,[]),fav=read(STORE.favorites,[]);if(tab==="requests"){openPanel("رزروها و درخواست‌های من",req.length?`<div class="feature-list">${req.map(r=>`<div class="feature-row"><strong>${escapeHtml(r.service)}</strong><span>${escapeHtml(r.category)} · ${escapeHtml(r.date||"بدون تاریخ")}</span><div class="feature-muted">کد ${escapeHtml(r.id)} · ${escapeHtml(r.status)}</div></div>`).join("")}</div>`:`<div class="feature-empty">هنوز رزرو یا درخواستی ثبت نکرده‌ای.</div>`);return}if(tab==="favorites"){openPanel("علاقه‌مندی‌ها",fav.length?`<div class="feature-list">${fav.map(n=>`<div class="feature-row"><strong>${escapeHtml(n)}</strong><button class="feature-secondary" type="button" data-remove-favorite="${escapeAttr(n)}">حذف از علاقه‌مندی‌ها</button></div>`).join("")}</div>`:`<div class="feature-empty">هنوز موردی ذخیره نکرده‌ای.</div>`);return}openPanel("حساب من",`<p>یک حساب شخصی برای استفاده از امکانات هماهنگ. اطلاعات این بخش فعلاً فقط روی همین دستگاه نگهداری می‌شود.</p><form id="profileForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" value="${escapeAttr(p.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" inputmode="tel" value="${escapeAttr(p.phone||"")}" placeholder="شماره تماس"></label><label>تاریخ تولد<input name="birthday" type="date" value="${escapeAttr(p.birthday||"")}"></label><label>تاریخ مراسم یا مناسبت مهم<input name="eventDate" type="date" value="${escapeAttr(p.eventDate||"")}"></label><label>شهر<input name="city" value="${escapeAttr(p.city||"نیشابور")}"></label><button class="feature-primary" type="submit">ذخیره اطلاعات حساب</button></form><div class="feature-grid" style="margin-top:12px"><button class="feature-choice" data-open-account="requests">درخواست‌های من<small>${req.length} درخواست ذخیره‌شده</small></button><button class="feature-choice" data-open-account="favorites">علاقه‌مندی‌ها<small>${fav.length} مورد</small></button><button class="feature-choice" data-feature-action="photo-project">پروژه عکاسی من</button><button class="feature-choice" data-feature-action="backup">پشتیبان و بازیابی</button></div>`)}
+function accountPanel(tab="profile"){
+ const p=read(STORE.profile,{}),req=read(STORE.requests,[]),fav=read(STORE.favorites,[]);
+ if(tab==="requests"){
+  openPanel("رزروها و درخواست‌های من",req.length?`<div class="feature-list">${req.map(r=>`<div class="feature-row"><strong>${escapeHtml(r.service)}</strong><span>${escapeHtml(r.category)} · ${escapeHtml(r.date||"بدون تاریخ")}</span><div class="feature-muted">کد ${escapeHtml(r.id)} · ${escapeHtml(r.status)}</div></div>`).join("")}</div>`:`<div class="feature-empty">هنوز رزرو یا درخواستی ثبت نکرده‌ای.</div>`);
+  return;
+ }
+ if(tab==="favorites"){
+  openPanel("علاقه‌مندی‌ها",fav.length?`<div class="feature-list">${fav.map(n=>`<div class="feature-row"><strong>${escapeHtml(n)}</strong><button class="feature-secondary" type="button" data-remove-favorite="${escapeAttr(n)}">حذف از علاقه‌مندی‌ها</button></div>`).join("")}</div>`:`<div class="feature-empty">هنوز موردی ذخیره نکرده‌ای.</div>`);
+  return;
+ }
+ const displayName=(p.name||"کاربر هماهنگ").trim();
+ const initials=displayName.split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("")||"هـ";
+ openPanel("حساب کاربری هماهنگ",`
+  <section class="account-dashboard" dir="rtl">
+   <div class="account-cover">
+    <div class="account-cover-brand"><span class="account-brand-mark">هـ</span><div><strong>هماهنگ</strong><small>Hamahang</small></div></div>
+    <div class="account-cover-glow"></div>
+   </div>
+   <div class="account-identity">
+    <div class="account-avatar" aria-label="نماد پروفایل">${escapeHtml(initials)}</div>
+    <div class="account-identity-copy"><strong>${escapeHtml(displayName)}</strong><small>حساب کاربری هماهنگ</small><span class="account-status">عضو خانواده هماهنگ</span></div>
+    <button class="account-edit" type="button" data-account-edit="1">ویرایش</button>
+   </div>
+   <div class="account-widgets">
+    <button class="account-widget" type="button" data-open-account="requests"><span class="account-widget-icon">▣</span><strong>${req.length}</strong><small>رزروها و درخواست‌ها</small></button>
+    <button class="account-widget" type="button" data-open-account="favorites"><span class="account-widget-icon">♡</span><strong>${fav.length}</strong><small>علاقه‌مندی‌ها</small></button>
+    <button class="account-widget" type="button" data-account-wallet="1"><span class="account-widget-icon">▱</span><strong>کیف پول</strong><small>اعتبار و تراکنش‌ها</small></button>
+    <button class="account-widget" type="button" data-account-partners="1"><span class="account-widget-icon">♧</span><strong>همکاران</strong><small>مدیریت همکاری‌ها</small></button>
+   </div>
+   <div class="account-feature-banner"><div><small>فضای اختصاصی شما</small><strong>هماهنگی آسان‌تر، تجربه‌ای زیباتر</strong><p>رزروها، خدمات و اطلاعات حساب خود را یک‌جا مدیریت کنید.</p></div><span>✦</span></div>
+   <div class="account-menu">
+    <button type="button" data-account-edit="1"><span>♙</span><b>پروفایل و تنظیمات حساب</b><i>‹</i></button>
+    <button type="button" data-open-account="requests"><span>▣</span><b>رزروها و یادآورهای من</b><i>‹</i></button>
+    <button type="button" data-open-account="favorites"><span>♡</span><b>لیست علاقه‌مندی‌ها</b><i>‹</i></button>
+    <button type="button" data-feature-action="backup"><span>⛨</span><b>پشتیبان و بازیابی اطلاعات</b><i>‹</i></button>
+    <button type="button" data-feature-action="photo-project"><span>▧</span><b>پروژه عکاسی من</b><i>‹</i></button>
+    <button type="button" data-feature-action="support"><span>☏</span><b>پشتیبانی و راهنما</b><i>‹</i></button>
+   </div>
+  </section>`);
+}
+function accountEditPanel(){
+ const p=read(STORE.profile,{});
+ openPanel("ویرایش پروفایل",`<p>اطلاعات حساب فعلاً به‌صورت محلی روی همین دستگاه ذخیره می‌شود.</p><form id="profileForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" value="${escapeAttr(p.name||"")}" placeholder="نام شما"></label><label>شماره تماس<input name="phone" inputmode="tel" value="${escapeAttr(p.phone||"")}" placeholder="شماره تماس"></label><label>تاریخ تولد<input name="birthday" type="date" value="${escapeAttr(p.birthday||"")}"></label><label>تاریخ مراسم یا مناسبت مهم<input name="eventDate" type="date" value="${escapeAttr(p.eventDate||"")}"></label><label>شهر<input name="city" value="${escapeAttr(p.city||"نیشابور")}"></label><button class="feature-primary" type="submit">ذخیره اطلاعات حساب</button></form>`);
+}
+
 $("featureBody").addEventListener("submit",e=>{if(e.target.id!=="profileForm")return;e.preventDefault();write(STORE.profile,Object.fromEntries(new FormData(e.target).entries()));openPanel("حساب ذخیره شد",`<div class="feature-empty">اطلاعات حساب روی همین دستگاه ذخیره شد.</div>`)});
 function morePanel(){openPanel("سایر امکانات هماهنگ",`<div class="feature-grid"><button class="feature-choice" data-feature-action="services">همه خدمات<small>انتخاب و ثبت درخواست</small></button><button class="feature-choice" data-feature-action="backup">پشتیبان و بازیابی</button><button class="feature-choice" data-feature-action="photo-project">پروژه عکاسی من</button><button class="feature-choice" data-feature-action="city">نیشابور و گردشگری</button></div>`)}
 function cityPanel(){openPanel("نیشابور؛ شهر فرهنگ و اندیشه",`<p>هماهنگ علاوه بر خدمات مراسم، می‌تواند مسیر آشنایی با ظرفیت‌های فرهنگی و گردشگری نیشابور باشد.</p><div class="feature-list"><div class="feature-row"><strong>آرامگاه خیام</strong><span>معماری شاخص و فضای فرهنگی شهر</span></div><div class="feature-row"><strong>آرامگاه عطار</strong><span>یادآور میراث ادبی و عرفانی نیشابور</span></div><div class="feature-row"><strong>خانه و موزه کمال‌الملک</strong><span>پیوند هنر و تاریخ محلی</span></div><div class="feature-row"><strong>گردشگری و راهنمای محلی</strong><span>برای دیدن خدمات این حوزه، دسته گردشگری نیشابور را انتخاب کن.</span></div></div><button class="feature-primary" style="width:100%;margin-top:12px" data-pick-city-tour="1">مشاهده خدمات گردشگری</button>`)}
