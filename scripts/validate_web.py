@@ -27,9 +27,35 @@ required = {
     "native Android backup export": "HamahangNative.saveBackup",
     "legacy local-data migration": "window.hamahangImportLegacyStorage=function",
 }
+required.update({
+    "free-services landing page": "function freeServicesPanel(category=currentCategory)",
+    "blogger directory": "function bloggerDirectoryPanel",
+    "blogger registration": "function bloggerRegistrationPanel",
+    "Meeting Rap visual gallery": "function meetingRapPanel",
+    "Meeting Rap services panel": "function meetingRapServicesPanel",
+    "Jalali calendar": "function calendarJalaliToIso",
+    "on-device chromatic tuner": "function musicTunerPanel",
+    "full-screen Salam Blogger panel": "free-services-fullscreen",
+    "full-screen Meeting Rap panel": "meeting-rap-fullscreen",
+    "music studio script": '<script src="assets/music-studio.js" defer></script>',
+})
 missing = [label for label, token in required.items() if token not in source]
 if missing:
     raise SystemExit("ERROR: missing required feature(s): " + ", ".join(missing))
+
+# Keep the three requested artworks and their page routes from silently regressing.
+artwork_routes = {
+    "Salam Blogger poster": "assets/salam-blogger.webp",
+    "Meeting Rap entrance poster": "assets/meeting-rap-entry.webp",
+    "Meeting Rap studio artwork": "assets/meeting-rap-studio.webp",
+}
+missing_artwork = [label for label, path in artwork_routes.items() if path not in source]
+if missing_artwork:
+    raise SystemExit("ERROR: missing artwork route(s): " + ", ".join(missing_artwork))
+if source.count("function meetingRapPanel(){") != 1:
+    raise SystemExit("ERROR: Meeting Rap gallery must have exactly one function definition")
+if 'data-open-free-service="blogger"' not in source or 'data-open-free-service="rap"' not in source:
+    raise SystemExit("ERROR: free-services page must expose both Meeting Rap and Salam Blogger")
 
 # Check that scripts and referenced static assets are packaged.
 script_tags = list(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I))
