@@ -1085,6 +1085,49 @@ button{cursor:pointer}
 @media(max-width:699px){.meeting-rap-arrow{width:40px;height:40px;font-size:31px}.meeting-rap-arrow-prev{left:8px}.meeting-rap-arrow-next{right:8px}}
 .hiking-page .detail-image{object-fit:cover!important;object-position:center center;}
 
+
+/* Hamahang navigation alignment: keep service arrows and bottom navigation inside the 9:16 app frame. */
+.free-shared-bottom-nav{
+  left:50%;right:auto;width:min(100vw,56.25dvh);transform:translateX(-50%);
+  background:linear-gradient(180deg,#291039f5,#160b22fa);
+  border-top:1px solid #e0bd7270;
+}
+.free-section-arrows{
+  position:fixed;z-index:89;left:50%;right:auto;top:50%;
+  width:min(100vw,56.25dvh);height:0;transform:translateX(-50%);
+  pointer-events:none;
+}
+.free-section-arrow{top:0;transform:translateY(-50%);}
+.free-section-arrow:active{transform:translateY(-50%) scale(.94);}
+.free-section-arrow-left{left:0;right:auto;}
+.free-section-arrow-right{right:0;left:auto;}
+.meeting-rap-image-hit{
+  position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;
+  cursor:pointer;touch-action:pan-x pan-y;
+}
+.meeting-rap-image-hit:focus-visible{outline:3px solid #ffe4a0;outline-offset:-7px;}
+.meeting-rap-hint{bottom:calc(72px + env(safe-area-inset-bottom));}
+.raqs-page .raqs-bottom-nav{
+  height:10.8%;background:linear-gradient(180deg,#291039ed,#160b22f7);
+  border-top:1px solid #e0bd7270;box-shadow:0 -5px 18px #0008;
+}
+.raqs-page .raqs-bottom-nav button{color:#f5d992;}
+@media (min-width:700px){
+  #featurePanel.free-shared-pages{padding:16px;place-items:center;}
+  #featurePanel.free-shared-pages:not(.meeting-rap-fullscreen) .feature-card{
+    width:min(100vw,56.25dvh)!important;
+    height:min(100dvh,177.7778vw)!important;
+    min-height:0!important;
+    max-width:calc(100vw - 40px)!important;
+    max-height:calc(100dvh - 24px)!important;
+    aspect-ratio:9/16!important;
+    border:1px solid #d9b66d88!important;
+    border-radius:22px!important;
+    box-shadow:0 18px 80px #000b!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1126,7 +1169,7 @@ button{cursor:pointer}
 
   <main id="homeScreen" aria-label="انتخاب دسته‌بندی خدمات هماهنگ">
     <section class="browse-stage category-picker-stage" id="categoryCarouselStage" aria-label="گالری دسته‌بندی خدمات">
-      <div class="carousel-top"><button type="button" id="carouselBack" aria-label="بازگشت به خانه">‹</button><span>دسته‌بندی خدمات هماهنگ</span><small id="carouselCounter">۱ از ۲۰</small></div>
+      <div class="carousel-top"><button type="button" id="carouselBack" aria-label="بازگشت به خانه">‹</button><span>دسته‌بندی خدمات هماهنگ</span><small id="carouselCounter">۱ از ۱۱</small></div>
       <div class="category-carousel" id="categoryCarousel" role="group" aria-label="برای دیدن تصاویر بعدی به چپ یا راست بکشید">
         <img id="categoryCarouselImage" src="assets/1.jpg" alt="مزون و لباس عروس و داماد" draggable="false">
         <div id="carouselPlaceholder" class="carousel-placeholder" hidden><span id="carouselPlaceholderEmoji">✨</span><strong id="carouselPlaceholderTitle"></strong><small>برای مشاهده خدمات لمس کن</small></div>
@@ -1438,7 +1481,7 @@ const categories=[
 
  {name:"موسیقی، خواننده و دی‌جی",emoji:"🎧",desc:"دی‌جی، خواننده، نوازنده و گروه موسیقی",image:"assets/dj.jpg"},
  {name:"تشریفات و پذیرایی",emoji:"🍽️",desc:"پذیرایی، خدمات مجالس و مدیریت مراسم",image:"assets/hall.jpg"},
- {name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"},
+ {name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs-services.png"},
  {name:"آموزش موسیقی",emoji:"🎼",desc:"آموزش ساز، آواز و مهارت‌های موسیقی",image:"assets/music-entry-fullscreen.png"},
  {name:"تولد و دکوراسیون",emoji:"🎂",desc:"تولد، تم، بادکنک‌آرایی و دکور مراسم",image:"assets/tavalod.jpg"},
  {name:"اجاره خودرو و خدمات جانبی",emoji:"🚘",desc:"خودروهای تشریفاتی، گل‌زنی و خدمات تکمیلی",image:"assets/ejare-khodro.jpg"},
@@ -1452,8 +1495,17 @@ const categories=[
  {name:"سایر خدمات و امکانات",emoji:"🎁",desc:"خدمات تکمیلی، امکانات ویژه و پیشنهادهای متنوع هماهنگ",image:"assets/home-main.jpg"},
  {name:"خدمات رایگان",emoji:"💝",desc:"سلام بلاگر، میتینگ رپ و خدمات رایگان موسیقی و هنر",image:"assets/salam-blogger.webp"}
 ];
-// این سه صفحه فعلاً از مرور دسته‌بندی کنار گذاشته شده‌اند؛ داده‌های خدمات برای استفاده‌های دیگر باقی می‌ماند.
-const temporarilyHiddenCategoryNames=new Set(["تالار و باغ","کوهنوردی و طبیعت‌گردی","سایر خدمات و امکانات","خدمات رایگان"]);
+// دسته‌های تکراری و بخش خدمات رایگان در مرور دسته‌بندی نمایش داده نمی‌شوند؛ اطلاعاتشان برای مسیرهای دیگر باقی می‌ماند.
+const temporarilyHiddenCategoryNames=new Set([
+ "تالار و باغ",
+ "کوهنوردی و طبیعت‌گردی",
+ "سایر خدمات و امکانات",
+ "خدمات رایگان",
+ "گردشگری نیشابور",
+ "تولد و مناسبت‌ها",
+ "کنسرت و رویدادهای هنری",
+ "فیلم‌برداری و موزیک‌ویدئو"
+]);
 // صفحه آموزش موسیقی را کنار دسته موسیقی نگه می‌داریم تا دفتر آهنگ، تیونر و استودیو دوباره در دسترس باشند.
 const carouselOrder=["مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی","تولد و دکوراسیون","آموزش موسیقی","کلاس رقص"];
 carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(c=>c&&!temporarilyHiddenCategoryNames.has(c.name)),...categories.filter(c=>!carouselOrder.includes(c.name)&&!temporarilyHiddenCategoryNames.has(c.name))].map(c=>({name:c.name,image:({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","آموزش موسیقی":"assets/music-entry-fullscreen.png","کلاس رقص":"assets/raqs-services.png","آرایشگاه مردانه":"assets/arayeshgahemardane.png"}[c.name]||c.image||"assets/home-main.jpg"),emoji:c.emoji,desc:c.desc}));
@@ -1465,7 +1517,7 @@ const services={
  "عکاسی و فیلم‌برداری":["فیلم‌برداری حرفه‌ای","عکاسی مجالس و جشن‌ها","عکاسی عروس و داماد","عکاسی پرتره و خانوادگی","تدوین حرفه‌ای و ویرایش","عکاسی هوایی","چاپ عکس و آلبوم","کلیپ فرمالیته"],
  "گل‌آرایی و ماشین عروس":["دسته‌گل عروس و مجالس","گل‌آرایی ماشین عروس","اجاره و تزئین ماشین عروس","گل‌آرایی تالار و باغ","گل‌آرایی جایگاه و ورودی","دیزاین و دکوراسیون مراسم","گل‌آرایی میز مهمان و میز شام","طاق گل و ورودی مراسم","باکس گل و هدیه","سفارش دسته‌گل تولد","سفارش گل سالگرد و مناسبت‌ها","گل‌آرایی هدیه و سورپرایز","گل‌آرایی مراسم و جشن‌ها","رزرو آنلاین و ثبت سفارش"],
  "سفره عقد":["طراحی سفره عقد","اجاره سفره عقد","تزئینات و گل‌آرایی","جایگاه عروس و داماد","سفره عقد سنتی","سفره عقد مدرن"],
- "موسیقی، خواننده و دی‌جی":["دی‌جی و اجرای زنده","خواننده و گروه موسیقی","نوازنده و موسیقی زنده","سیستم صوتی و نورپردازی","موسیقی سنتی، پاپ، رپ و راک","آهنگ ورود و پلی‌لیست اختصاصی","انتخاب آهنگ محبوب عروس و داماد","آموزش رپ و اجرای فلو","فیت دادن و اجرای مشترک (Feat)","نوشتن تکست و قافیه‌پردازی","دیس‌کردن و نوشتن دیس","ضبط در استودیو","میکس و مسترینگ"],
+ "موسیقی، خواننده و دی‌جی":["دی‌جی و اجرای زنده","خواننده و گروه موسیقی","نوازنده و موسیقی زنده","سیستم صوتی و نورپردازی","موسیقی سنتی، پاپ، رپ و راک","آهنگ ورود و پلی‌لیست اختصاصی","انتخاب آهنگ محبوب عروس و داماد","ضبط در استودیو","میکس و مسترینگ"],
  "تشریفات و پذیرایی":[" catering و پذیرایی غذا","شیرینی و میوه‌آرایی","میز شام و فینگرفود","مدیریت و اجرای مراسم","نیروی خدمات و پذیرایی","ظروف و تجهیزات پذیرایی"],
  "کلاس رقص":["آموزش رقص سالنی و لاتین","آموزش رقص عروس و مقدماتی","کلاس رقص کودک و نوجوان","رقص و تناسب اندام","رقص مدرن و هیپ‌هاپ","اجرای حرفه‌ای در مراسم و جشن‌ها","آموزش رقص دونفره","آموزش رقص داماد","کلاس گروهی","تمرین خصوصی مراسم","رزرو کلاس آنلاین"],
  "آموزش موسیقی":["آموزش آواز","آموزش پیانو و کیبورد","آموزش گیتار","آموزش سازهای سنتی","آموزش دف و تنبک","آموزش موسیقی کودک"],
@@ -1499,7 +1551,12 @@ function renderCategoryPicker(query=""){
   list.innerHTML=filtered.length?filtered.map(c=>`<button type="button" class="category-picker-item" data-picker-category="${escapeAttr(c.name)}"><span class="category-picker-emoji">${c.emoji}</span><span class="category-picker-copy"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.desc)}</small></span><span class="category-picker-arrow">‹</span></button>`).join(""):`<div class="category-picker-empty">صنفی با این نام پیدا نشد.</div>`;
 }
 
-$("detailImage")?.addEventListener("click",()=>{if(currentCategory?.name==="خدمات رایگان")servicePanel(currentCategory);else if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-entry-page"))showMaleSalonServices();});
+$("detailImage")?.addEventListener("click",()=>{
+ const name=currentCategory?.name;
+ if(name==="خدمات رایگان")servicePanel(currentCategory);
+ else if(name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-entry-page"))showMaleSalonServices();
+ else if(["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(name))servicePanel(currentCategory);
+});
 function openCategory(c){
   currentCategory=c;
   $("detailEmoji").textContent=c.emoji;
@@ -1548,8 +1605,8 @@ $("detailBackButton")?.addEventListener("click",()=>{
 });
 const featurePanelHistory=[];
 function sharedFreeSectionIndex(title){
-  if(title==="معرفی بلاگر نیشابور")return 0;
-  if(title==="سلام بلاگر")return 1;
+  if(title==="سلام بلاگر")return 0;
+  if(title==="معرفی بلاگر نیشابور")return 1;
   if(title==="میتینگ رپ | هماهنگ"||title==="میتینگ رپ"||title==="پلی‌بک و لب‌خوانی رپ")return 2;
   return -1;
 }
@@ -1569,8 +1626,8 @@ function sharedFreeSectionMarkup(){
 function openSharedFreeSection(index){
   const next=(Number(index)+3)%3;
   closePanel();
-  if(next===0)bloggerRegistrationPanel();
-  else if(next===1)bloggerDirectoryPanel();
+  if(next===0)bloggerDirectoryPanel();
+  else if(next===1)bloggerRegistrationPanel();
   else meetingRapPanel();
 }
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}panel.classList.toggle("meeting-rap-fullscreen",title==="میتینگ رپ | هماهنگ");panel.classList.toggle("free-services-fullscreen",title==="خدمات رایگان | هماهنگ");panel.classList.toggle("free-shared-pages",sharedFreeSectionIndex(title)>=0);panel.classList.toggle("account-panel",title==="حساب کاربری هماهنگ");$("featureTitle").textContent=title;$("featureBody").innerHTML=html;if(sharedFreeSectionIndex(title)>=0)$("featureBody").insertAdjacentHTML("beforeend",sharedFreeSectionMarkup());panel.hidden=false;panel.scrollTop=0}
@@ -1590,8 +1647,8 @@ function meetingRapPanel(){
   const html='<div class="meeting-rap-gallery" aria-label="دو صفحهٔ میتینگ رپ با امکان ورق‌زدن">'+
     '<section class="meeting-rap-page" style="--poster-bg:url(\'assets/meeting-rap-entry.webp\')">'+
       '<img src="assets/meeting-rap-entry.webp" alt="ورودی میتینگ رپ هماهنگ" onerror="this.onerror=null;this.src=\'assets/rap-meeting.png\'">'+
-      '<button type="button" class="meeting-rap-cta" data-open-rap-services>مشاهده خدمات و گزینه‌های میتینگ رپ</button>'+
-      '<span class="meeting-rap-hint">برای دیدن طرح دوم، صفحه را به چپ بکش</span>'+
+      '<button type="button" class="meeting-rap-image-hit" data-open-rap-services aria-label="بازکردن خدمات میتینگ رپ با لمس تصویر"></button>'+
+      '<span class="meeting-rap-hint">برای مشاهده خدمات تصویر را لمس کن · فلش سمت راست: سلام بلاگر</span>'+
     '</section>'+
     '<section class="meeting-rap-page" style="--poster-bg:url(\'assets/meeting-rap-studio.webp\')">'+
       '<img src="assets/meeting-rap-studio.webp" alt="صفحهٔ استودیویی میتینگ رپ" onerror="this.onerror=null;this.src=\'assets/music-entry-fullscreen.png\'">'+
@@ -1704,11 +1761,15 @@ function servicePanel(category=currentCategory){
  if(!category)return;
  if(category.name==="خدمات رایگان"){freeServicesPanel(category);return;}
  const list=services[category.name]||[],saved=read(STORE.favorites,[]);
- const tunerShortcut=["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(category.name)
+ const hasMusicTools=["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(category.name);
+ const tunerShortcut=hasMusicTools
   ? `<div class="music-tuner-entry"><div class="music-tuner-entry-icon">♩</div><div class="music-tuner-entry-copy"><strong>تیونر دیجیتال ساز</strong><small>کوک دقیق و لحظه‌ای با میکروفون گوشی</small></div><button type="button" class="music-tuner-open" data-open-tuner>باز کردن تیونر</button></div>`
   :"";
+ const studioShortcut=hasMusicTools
+  ? `<div class="music-tuner-entry"><div class="music-tuner-entry-icon">♫</div><div class="music-tuner-entry-copy"><strong>دفتر آهنگ و آکوردیاب</strong><small>استخراج متن و آکورد، تحلیل سرعت و ذخیره آهنگ‌ها</small></div><button type="button" class="music-tuner-open" data-open-music-studio="1">باز کردن دفتر آهنگ</button></div>`
+  :"";
  const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");
- openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>${tunerShortcut}<div class="feature-list">${cards}</div>`);
+ openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>${tunerShortcut}${studioShortcut}<div class="feature-list">${cards}</div>`);
 }
 /* تیونر کروماتیک: تحلیل فرکانس روی دستگاه، بدون ضبط یا ارسال صدا */
 let musicTunerStream=null,musicTunerContext=null,musicTunerSource=null,musicTunerAnalyser=null,musicTunerBuffer=null,musicTunerFrame=null,musicTunerActive=false,musicTunerLastUpdate=0,musicTunerGeneration=0;
