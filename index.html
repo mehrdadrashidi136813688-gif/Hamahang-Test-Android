@@ -790,15 +790,7 @@ button{cursor:pointer}
 .blogger-disclaimer{margin-top:10px;color:#cdbfd7;font-size:10px;line-height:1.9}
 .free-service-grid{grid-template-columns:1fr 1fr}
 
-/* Full-viewport artwork screens; percentage touch zones stay in place. */
-.phone-stage,.browse-stage,.home-art-stage,.category-image-stage,.partner-stage,.category-picker-stage,.detail-shell{
- width:100vw!important;height:100dvh!important;min-height:100dvh!important;
- max-width:none!important;aspect-ratio:auto!important;margin:0!important;
- border-radius:0!important;box-shadow:none!important;border:0!important;
-}
-.intro-screen,#homeScreen,#homeArtworkScreen,#categoryScreen{width:100vw!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;overflow:hidden;}
-.partner-stage{overflow-y:auto!important;}
-.slide-image,.home-art-image,.category-page-image,.detail-image{object-fit:fill!important;}
+/* Responsive app frame rules are applied below: portrait canvas on desktop, edge-to-edge on phones. */
 .detail-shell{padding-bottom:0!important;}
 .free-service-poster{width:100%;height:auto;max-height:42dvh;object-fit:contain;display:block;margin:0 0 12px;border:1px solid #d9b66d66;border-radius:16px;background:#100717;}
 /* Full-screen two-image Meeting Rap gallery. Swipe horizontally between the supplied designs. */
@@ -938,6 +930,62 @@ button{cursor:pointer}
 .free-services-choices .free-service-card strong{font-size:13px;}
 .free-services-choices .free-service-card small{font-size:9px;line-height:1.55;}
 @media(min-height:760px){.free-services-choices{gap:12px}.free-services-choices .free-service-card{min-height:72px;padding:12px 16px;}}
+
+
+/* Desktop preview: keep the original 9:16 phone canvas centered instead of stretching it across the monitor. */
+@media (min-width:700px) {
+  .intro-screen,#homeArtworkScreen,#homeScreen {
+    width:100vw;min-height:100dvh;display:grid;place-items:center;overflow:hidden;
+  }
+  #categoryScreen {width:100vw;min-height:100dvh;display:block;overflow:hidden;}
+  .phone-stage,.browse-stage,.home-art-stage,.category-image-stage,.partner-stage,.category-picker-stage,.detail-shell {
+    width:min(100vw,56.25dvh)!important;
+    height:min(100dvh,177.7778vw)!important;
+    min-height:0!important;
+    max-width:calc(100vw - 40px)!important;
+    aspect-ratio:9/16!important;
+    margin:0 auto!important;
+    overflow:hidden;
+    border-radius:22px;
+  }
+  .detail-shell {padding-bottom:0!important;}
+  #featurePanel.meeting-rap-fullscreen,#featurePanel.free-services-fullscreen {
+    padding:16px;
+    place-items:center;
+    background:#08040df2;
+  }
+  #featurePanel.meeting-rap-fullscreen .feature-card,
+  #featurePanel.free-services-fullscreen .feature-card {
+    position:relative;
+    width:min(100vw,56.25dvh);
+    height:min(100dvh,177.7778vw);
+    min-height:0;
+    max-width:calc(100vw - 40px);
+    max-height:calc(100dvh - 24px);
+    aspect-ratio:9/16;
+    border:1px solid #d9b66d88;
+    border-radius:22px;
+    overflow:hidden;
+    padding:0;
+    box-shadow:0 18px 80px #000b;
+  }
+}
+/* Phones: preserve edge-to-edge full-screen mode. Portrait artwork is never stretched by a global fill rule. */
+@media (max-width:699px) {
+  .intro-screen,#homeArtworkScreen,#homeScreen,#categoryScreen {
+    width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+    padding:0!important;overflow:hidden;
+  }
+  .phone-stage,.browse-stage,.home-art-stage,.category-image-stage,.partner-stage,.category-picker-stage,.detail-shell {
+    width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+    max-width:none!important;aspect-ratio:auto!important;margin:0!important;
+    border-radius:0!important;box-shadow:none!important;border:0!important;
+  }
+  .partner-stage {overflow-y:auto!important;}
+  #featurePanel.meeting-rap-fullscreen,#featurePanel.free-services-fullscreen {
+    padding:0;place-items:stretch;
+  }
+}
 
 </style>
 </head>
@@ -1727,7 +1775,7 @@ function bookingForm(service,category=currentCategory){currentService=service;co
 $("featureBody").addEventListener("submit",e=>{if(e.target.id==="reminderForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries()),items=read("hamahang_reminders_v1",[]);items.push(d);write("hamahang_reminders_v1",items);remindersPanel();return}if(e.target.id==="bloggerForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const applications=read(STORE.bloggerApplications,[]);const id="BLOG-"+Date.now().toString(36).toUpperCase();applications.unshift({...d,id,city:"نیشابور",status:"در انتظار بررسی",createdAt:new Date().toISOString()});write(STORE.bloggerApplications,applications);openPanel("درخواست معرفی ثبت شد",'<div class="feature-empty"><strong>کد درخواست: '+id+'</strong><p>درخواست معرفی بلاگر به‌صورت محلی روی همین دستگاه ذخیره شد. تا زمان اتصال پنل مدیریت مرکزی، این درخواست هنوز برای مدیریت ارسال نشده و پروفایل عمومی نمی‌شود.</p></div>');return}if(e.target.id==="quickInquiryForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const requests=read(STORE.requests,[]);const id="HAM-"+Date.now().toString(36).toUpperCase();requests.unshift({id,category:"ارتباط و همکاری",service:e.target.dataset.inquiryType,...d,createdAt:new Date().toISOString(),status:"ذخیره‌شده روی دستگاه"});write(STORE.requests,requests);openPanel("درخواست ذخیره شد",`<div class="feature-empty"><strong>کد پیگیری: ${id}</strong><p>اطلاعات روی همین دستگاه ذخیره شد؛ برای ارسال یا پیگیری اینترنتی هنوز زیرساخت مرکزی فعال نیست.</p></div>`);return}if(e.target.id!=="bookingForm")return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const requests=read(STORE.requests,[]);const id="HAM-"+Date.now().toString(36).toUpperCase();requests.unshift({id,category:currentCategory?.name||"",service:currentService,...d,createdAt:new Date().toISOString(),status:"ذخیره‌شده روی دستگاه"});write(STORE.requests,requests);const profile=read(STORE.profile,{});profile.name=d.name;profile.phone=d.phone;write(STORE.profile,profile);openPanel("درخواست ذخیره شد",`<div class="feature-empty"><strong>کد پیگیری: ${id}</strong><p>درخواست روی همین دستگاه ذخیره شد. هنوز رزرو قطعی یا ارسال اینترنتی انجام نشده است.</p><button class="feature-primary" type="button" data-open-account="requests">مشاهده درخواست‌ها</button></div>`)});
 document.addEventListener("click",e=>{const openFree=e.target.closest("[data-open-free-service]");if(openFree){if(openFree.dataset.openFreeService==="rap")meetingRapPanel();else if(openFree.dataset.openFreeService==="blogger")bloggerDirectoryPanel();return}const rapService=e.target.closest("[data-rap-service]");if(rapService){bookingForm(rapService.dataset.rapService);return}const rapPlayback=e.target.closest("[data-open-rap-playback]");if(rapPlayback){rapPlaybackPanel();return}const playbackRequest=e.target.closest("[data-rap-playback-request]");if(playbackRequest){const kind=playbackRequest.dataset.rapPlaybackRequest;bookingForm(kind==="track"?"پیشنهاد آهنگ رپ برای فهرست مجاز":kind==="practice"?"تمرین لب‌خوانی با پلی‌بک رپ":"ضبط ویدئوی پلی‌بک رپ");return}const bloggerFilter=e.target.closest("[data-blogger-filter]");if(bloggerFilter){bloggerDirectoryPanel(bloggerFilter.dataset.bloggerFilter);return}const bloggerAction=e.target.closest("[data-blogger-action]");if(bloggerAction){if(bloggerAction.dataset.bloggerAction==="register")bloggerRegistrationPanel();else bookingForm("درخواست همکاری تبلیغاتی با بلاگرهای نیشابور");return}const openRapServices=e.target.closest("[data-open-rap-services]");if(openRapServices){meetingRapServicesPanel();return}const maleEntryAction=e.target.closest("[data-male-entry-action]");if(maleEntryAction){const action=maleEntryAction.dataset.maleEntryAction;if(action==="services"||action==="booking")showMaleSalonServices();else if(action==="back")$("detailBackButton").click();return}const favorite=e.target.closest("[data-favorite]");if(favorite){toggleFavorite(favorite.dataset.favorite);if(currentCategory)servicePanel(currentCategory);else accountPanel("favorites");return}const removeFavorite=e.target.closest("[data-remove-favorite]");if(removeFavorite){toggleFavorite(removeFavorite.dataset.removeFavorite);accountPanel("favorites");return}const pick=e.target.closest("[data-pick-service]");if(pick){bookingForm(pick.dataset.pickService);return}const salon=e.target.closest("[data-salon-service]");if(salon){bookingForm(salon.dataset.salonService);return}const maleSalon=e.target.closest("[data-male-salon-service]");if(maleSalon){bookingForm(maleSalon.dataset.maleSalonService);return}const maleSalonBooking=e.target.closest("[data-male-salon-booking]");if(maleSalonBooking){servicePanel(currentCategory);return}const salonBooking=e.target.closest("[data-salon-booking]");if(salonBooking){servicePanel(currentCategory);return}const photo=e.target.closest("[data-photo-service]");if(photo){bookingForm(photo.dataset.photoService);return}const mez=e.target.closest("[data-mezon-service]");if(mez){bookingForm(mez.dataset.mezonService);return}const hall=e.target.closest("[data-hall-service]");if(hall){bookingForm(hall.dataset.hallService);return}const dj=e.target.closest("[data-dj-service]");if(dj){bookingForm(dj.dataset.djService);return}const flower=e.target.closest("[data-flower-service]");if(flower){bookingForm(flower.dataset.flowerService);return}const flowerBooking=e.target.closest("[data-flower-booking]");if(flowerBooking){servicePanel(currentCategory);return}const raqs=e.target.closest("[data-raqs-service]");if(raqs){bookingForm(raqs.dataset.raqsService);return}const raqsBooking=e.target.closest("[data-raqs-booking]");if(raqsBooking){bookingForm("رزرو کلاس آنلاین");return}const tavalod=e.target.closest("[data-tavalod-service]");if(tavalod){bookingForm(tavalod.dataset.tavalodService);return}const tavalodBooking=e.target.closest("[data-tavalod-booking]");if(tavalodBooking){bookingForm("رزرو آنلاین تولد و دکوراسیون");return}const carRental=e.target.closest("[data-car-rental-service]");if(carRental){bookingForm(carRental.dataset.carRentalService);return}const carRentalBooking=e.target.closest("[data-car-rental-booking]");if(carRentalBooking){bookingForm("رزرو آنلاین اجاره خودرو");return}const account=e.target.closest("[data-open-account]");if(account){accountPanel(account.dataset.openAccount);return}const editAccount=e.target.closest("[data-account-edit]");if(editAccount){accountEditPanel();return}const wallet=e.target.closest("[data-account-wallet]");if(wallet){openPanel("کیف پول هماهنگ",`<div class="feature-empty"><strong>کیف پول هماهنگ</strong><p>جایگاه کیف پول در حساب آماده شده است. اتصال پرداخت، موجودی و تراکنش‌ها در مرحله بعدی فعال می‌شود؛ در حال حاضر موجودی یا تراکنش ساختگی نمایش داده نمی‌شود.</p></div>`);return}const partners=e.target.closest("[data-account-partners]");if(partners){partnerPanel();return}const reminders=e.target.closest("[data-account-reminders]");if(reminders){remindersPanel();return}const projects=e.target.closest("[data-account-projects]");if(projects){photoProjectPanel();return}const project=e.target.closest("[data-photo-project]");if(project){photoProjectPanel();return}const action=e.target.closest("[data-feature-action]");if(action){const a=action.dataset.featureAction;if(a==="scan")scanPanel();if(a==="account")accountPanel();if(a==="city")cityPanel();if(a==="services")servicePanel();if(a==="backup")backupPanel();if(a==="photo-project")photoProjectPanel();}});
 $("detailHashButton")?.addEventListener("click",()=>servicePanel(currentCategory));
-$("detailBackButton")?.addEventListener("click",()=>{if(window.history.state?.screen==="category")window.history.back();else{closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();}});
+
 // Search across every category and service, including categories not shown as image hotspots.
 function searchItems(q){if(!q)return categories.map(c=>({label:c.name,category:c,service:null}));const out=[];for(const c of categories){if(c.name.includes(q)||c.desc.includes(q))out.push({label:c.name,category:c,service:null});for(const s of services[c.name]||[])if(s.includes(q))out.push({label:s,category:c,service:s})}return out.slice(0,12)}
 function renderSearchResults(q){const box=$("searchPanelResults");if(!box)return;const found=q.trim()?searchItems(q.trim()):[];box.innerHTML=found.length?found.map((x,i)=>`<button class="search-result" type="button" data-search-index="${i}">${escapeHtml(x.label)} <small>· ${escapeHtml(x.category.name)}</small></button>`).join(""):q.trim()?`<div class="feature-empty">موردی با این عبارت پیدا نشد.</div>`:`<div class="feature-empty">نام صنف یا خدمت موردنظرت را بنویس.</div>`;box._items=found}
@@ -2196,7 +2244,7 @@ if(!localStorage.getItem(STORE.settings))write(STORE.settings,{offlineFirst:true
 $("nextOnly").addEventListener("click",nextSlide);$("previous").addEventListener("click",previousSlide);$("forward").addEventListener("click",()=>slideIndex===3?enterHome():nextSlide());let touchStartX=0;$("phoneStage").addEventListener("touchstart",e=>touchStartX=e.changedTouches[0].clientX,{passive:true});$("phoneStage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchStartX;if(Math.abs(dx)>55){if(dx<0)nextSlide();else previousSlide()}},{passive:true});document.addEventListener("keydown",e=>{if(intro.style.display!=="none"){if(e.key==="ArrowLeft")nextSlide();if(e.key==="ArrowRight")previousSlide()}if(e.key==="Escape")window.hamahangHandleBack?.()});
 window.hamahangHandleBack=function(){
   const panel=$("featurePanel");
-  if(panel && !panel.hidden){closePanel();return true;}
+  if(panel && !panel.hidden){backPanel();return true;}
   const partner=$("partnerScreen");
   if(partner){partner.remove();openBrowse();return true;}
   if(calendarScreen && calendarScreen.style.display!=="none"){closeCalendar();return true;}
