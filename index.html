@@ -987,6 +987,71 @@ button{cursor:pointer}
   }
 }
 
+
+/* Account dashboard: slightly roomier on desktop, compact and scroll-safe inside Android WebView. */
+@media (min-width:900px){
+  #featurePanel.account-panel{padding:20px;}
+  #featurePanel.account-panel .feature-card{
+    width:min(96vw,1040px);
+    max-width:1040px;
+    max-height:calc(100dvh - 40px);
+    padding:28px 32px;
+  }
+  #featurePanel.account-panel .feature-body{font-size:15px;}
+  #featurePanel.account-panel .account-dashboard{max-width:960px;gap:18px;}
+  #featurePanel.account-panel .account-cover{min-height:168px;padding:24px;}
+  #featurePanel.account-panel .account-avatar{width:80px;height:80px;flex-basis:80px;font-size:27px;}
+  #featurePanel.account-panel .account-widget{min-height:140px;padding:16px;}
+  #featurePanel.account-panel .account-widget strong{font-size:20px;}
+  #featurePanel.account-panel .account-widget small{font-size:11px;}
+}
+@media (max-width:699px){
+  #featurePanel.account-panel{padding:8px;place-items:stretch;}
+  #featurePanel.account-panel .feature-card{
+    width:100%;
+    max-width:none;
+    max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding:12px;
+    border-radius:18px;
+  }
+  #featurePanel.account-panel .feature-body{
+    max-height:calc(100dvh - 92px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  #featurePanel.account-panel .account-dashboard{gap:9px;padding-bottom:8px;}
+  #featurePanel.account-panel .account-cover{min-height:88px;padding:13px;border-radius:15px;}
+  #featurePanel.account-panel .account-brand-logo{width:44px;height:44px;}
+  #featurePanel.account-panel .account-cover-brand strong{font-size:18px;}
+  #featurePanel.account-panel .account-identity{gap:8px;padding:0 3px;}
+  #featurePanel.account-panel .account-avatar{width:54px;height:54px;flex-basis:54px;font-size:19px;}
+  #featurePanel.account-panel .account-widget{min-height:82px;padding:8px 10px;gap:3px;}
+  #featurePanel.account-panel .account-widget-icon{width:26px;height:26px;font-size:16px;}
+  #featurePanel.account-panel .account-widget strong{font-size:15px;}
+  #featurePanel.account-panel .account-widget small{font-size:9px;line-height:1.45;}
+  #featurePanel.account-panel .account-feature-banner{padding:10px;}
+  #featurePanel.account-panel .account-menu{gap:6px;}
+  #featurePanel.account-panel .account-menu button{min-height:42px;padding:7px 10px;}
+}
+
+
+.meeting-rap-gallery{position:relative;}
+.meeting-rap-arrow{
+  position:absolute;z-index:7;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:46px;height:46px;
+  border:1.5px solid #f1d58c;border-radius:50%;
+  background:linear-gradient(145deg,#5b1687ed,#1d0a31ed);
+  color:#ffe7a2;font-size:35px;font-weight:900;line-height:1;
+  box-shadow:0 4px 18px #000b,inset 0 1px #ffffff30;
+  cursor:pointer;touch-action:manipulation;
+}
+.meeting-rap-arrow:active{transform:translateY(-50%) scale(.94);}
+.meeting-rap-arrow-prev{left:10px;}
+.meeting-rap-arrow-next{right:10px;}
+@media(max-width:699px){.meeting-rap-arrow{width:40px;height:40px;font-size:31px}.meeting-rap-arrow-prev{left:8px}.meeting-rap-arrow-next{right:8px}}
+.hiking-page .detail-image{object-fit:cover!important;object-position:center center;}
+
 </style>
 </head>
 <body>
@@ -1339,23 +1404,24 @@ const categories=[
  {name:"گل‌آرایی و ماشین عروس",emoji:"💐",desc:"دسته‌گل، گل‌آرایی خودرو، تزئینات و ماشین عروس",image:"assets/gol-arayi.png"},
 
  {name:"موسیقی، خواننده و دی‌جی",emoji:"🎧",desc:"دی‌جی، خواننده، نوازنده و گروه موسیقی",image:"assets/dj.jpg"},
- {name:"تشریفات و پذیرایی",emoji:"🍽️",desc:"پذیرایی، خدمات مجالس و مدیریت مراسم",image:null},
+ {name:"تشریفات و پذیرایی",emoji:"🍽️",desc:"پذیرایی، خدمات مجالس و مدیریت مراسم",image:"assets/hall.jpg"},
  {name:"کلاس رقص",emoji:"💃",desc:"آموزش رقص انفرادی، دونفره و گروهی",image:"assets/raqs.jpg"},
- {name:"آموزش موسیقی",emoji:"🎼",desc:"آموزش ساز، آواز و مهارت‌های موسیقی",image:null},
+ {name:"آموزش موسیقی",emoji:"🎼",desc:"آموزش ساز، آواز و مهارت‌های موسیقی",image:"assets/music-entry-fullscreen.png"},
  {name:"تولد و دکوراسیون",emoji:"🎂",desc:"تولد، تم، بادکنک‌آرایی و دکور مراسم",image:"assets/tavalod.jpg"},
  {name:"اجاره خودرو و خدمات جانبی",emoji:"🚘",desc:"خودروهای تشریفاتی، گل‌زنی و خدمات تکمیلی",image:"assets/ejare-khodro.jpg"},
- {name:"گردشگری نیشابور",emoji:"🏞️",desc:"جاذبه‌های تاریخی، فرهنگی و گردشگری نیشابور",image:null},
+ {name:"گردشگری نیشابور",emoji:"🏞️",desc:"جاذبه‌های تاریخی، فرهنگی و گردشگری نیشابور",image:"assets/onboarding-01.jpg"},
+ {name:"کوهنوردی و طبیعت‌گردی",emoji:"🥾",desc:"مسیرهای کوه‌پیمایی، طبیعت‌گردی گروهی و برنامه‌های یک‌روزه اطراف نیشابور",image:"assets/hiking-nature.webp"},
  {name:"آرایشگاه زنانه",emoji:"💇‍♀️",desc:"خدمات تخصصی زیبایی و آرایش بانوان",image:"assets/salon.webp"},
  {name:"آرایشگاه مردانه",emoji:"💈",desc:"خدمات پیرایش، اصلاح و آراستگی آقایان",image:"assets/barber-men.png"},
  {name:"تولد و مناسبت‌ها",emoji:"🎂",desc:"ثبت تاریخ تولد، سالگرد و روزهای مهم و سفارش خدمات جشن و سورپرایز",image:"assets/tavalod.jpg"},
  {name:"کنسرت و رویدادهای هنری",emoji:"🎤",desc:"اجرای زنده، کنسرت، برنامه‌های فرهنگی و رویدادهای هنری",image:"assets/dj.jpg"},
  {name:"فیلم‌برداری و موزیک‌ویدئو",emoji:"🎬",desc:"ساخت موزیک‌ویدئو، کلیپ، تصویربرداری و تدوین حرفه‌ای",image:"assets/photography.jpg"},
- {name:"سایر خدمات و امکانات",emoji:"🎁",desc:"خدمات تکمیلی، امکانات ویژه و پیشنهادهای متنوع هماهنگ",image:null},
+ {name:"سایر خدمات و امکانات",emoji:"🎁",desc:"خدمات تکمیلی، امکانات ویژه و پیشنهادهای متنوع هماهنگ",image:"assets/home-main.jpg"},
  {name:"خدمات رایگان",emoji:"💝",desc:"سلام بلاگر، میتینگ رپ و خدمات رایگان موسیقی و هنر",image:"assets/salam-blogger.webp"}
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
 const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/salam-blogger.webp","کلاس رقص":"assets/raqs-services.png","آرایشگاه مردانه":"assets/arayeshgahemardane.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/salam-blogger.webp","کلاس رقص":"assets/raqs-services.png","آرایشگاه مردانه":"assets/arayeshgahemardane.png"}[c.name]||c.image||"assets/home-main.jpg"),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
@@ -1370,7 +1436,8 @@ const services={
  "آموزش موسیقی":["آموزش آواز","آموزش پیانو و کیبورد","آموزش گیتار","آموزش سازهای سنتی","آموزش دف و تنبک","آموزش موسیقی کودک"],
  "تولد و دکوراسیون":["بادکنک‌آرایی و دکوراسیون تولد","برگزاری جشن تولد در تالار و باغ","کیک سفارشی و خاص","باکس هدیه و سوغات تولد","جشن تولد کودک و نوجوان","عکاسی و فیلم‌برداری جشن تولد","طراحی تم تولد","دکور و استند","کیک و شیرینی","تولد کودک و بزرگسال","دکور مراسم و مناسبت‌ها","رزرو آنلاین تولد و دکوراسیون"],
  "اجاره خودرو و خدمات جانبی":["اجاره ماشین عروس همراه با راننده","اجاره خودرو تشریفاتی و لوکس","اجاره خودرو روزانه و چندروزه","اجاره ون و مینی‌بوس برای مهمانان","راننده و سرویس رفت‌وآمد مراسم","تزئین و گل‌آرایی خودرو","رزرو آنلاین اجاره خودرو"],
- "گردشگری نیشابور":["راهنمای گردشگری","تور آرامگاه خیام","بازدید از آرامگاه عطار","بازدید از خانه کمال‌الملک","مسیرهای طبیعت‌گردی","اقامت و پذیرایی گردشگران"]
+ "گردشگری نیشابور":["راهنمای گردشگری","تور آرامگاه خیام","بازدید از آرامگاه عطار","بازدید از خانه کمال‌الملک","مسیرهای طبیعت‌گردی","اقامت و پذیرایی گردشگران"],
+ "کوهنوردی و طبیعت‌گردی":["تور گروهی کوه‌پیمایی","مسیرهای طبیعت‌گردی اطراف نیشابور","برنامه پیاده‌روی سبک","کوهنوردی یک‌روزه با راهنمای محلی","هماهنگی وسیله رفت‌وآمد گروه","برنامه کمپ و طبیعت‌گردی با رعایت اصول ایمنی"]
 };
 // Correct a category label typo while preserving Persian wording.
 services["آرایشگاه زنانه"]=["میکاپ و گریم عروس","شینیون و براشینگ","رنگ، مش و لایت مو","خدمات ناخن","خدمات پوست و پاک‌سازی","ابرو و مژه","بافت و اکستنشن مو","رزرو وقت آرایشگاه"];
@@ -1387,7 +1454,7 @@ function nextSlide(){if(slideIndex<3){slideIndex++;renderSlide()}else enterHome(
 function previousSlide(){if(slideIndex>0){slideIndex--;renderSlide()}}
 function enterHome(){showScreen(artwork)}
 function openBrowse(){showScreen(home);renderCategoryCarousel();document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.nav==="categories"))}
-function renderCategoryCarousel(){const item=carouselCategories[carouselIndex];if(!item)return;const img=$("categoryCarouselImage"),placeholder=$("carouselPlaceholder");$("categoryCarouselStage").classList.toggle("has-carousel-image",!!item.image);img.alt=item.name;if(item.image){img.src=item.image;img.hidden=false;placeholder.hidden=true}else{img.hidden=true;placeholder.hidden=false;$("carouselPlaceholderEmoji").textContent=item.emoji||"✨";$("carouselPlaceholderTitle").textContent=item.name;placeholder.querySelector("small").textContent=item.desc||"برای مشاهده خدمات لمس کن"}$("carouselCounter").textContent=`${carouselIndex+1} از ${carouselCategories.length}`;}
+function renderCategoryCarousel(){const item=carouselCategories[carouselIndex];if(!item)return;const img=$("categoryCarouselImage"),placeholder=$("carouselPlaceholder");$("categoryCarouselStage").classList.toggle("has-carousel-image",!!item.image);img.alt=item.name;if(item.image){img.onerror=()=>{img.onerror=null;img.src="assets/home-main.jpg"};img.src=item.image;img.hidden=false;placeholder.hidden=true}else{img.hidden=true;placeholder.hidden=false;$("carouselPlaceholderEmoji").textContent=item.emoji||"✨";$("carouselPlaceholderTitle").textContent=item.name;placeholder.querySelector("small").textContent=item.desc||"برای مشاهده خدمات لمس کن"}$("carouselCounter").textContent=`${carouselIndex+1} از ${carouselCategories.length}`;}
 function moveCarousel(delta){carouselIndex=(carouselIndex+delta+carouselCategories.length)%carouselCategories.length;renderCategoryCarousel()}
 function openCarouselItem(){const item=carouselCategories[carouselIndex],c=categories.find(x=>x.name===item.name);if(c)openCategory(c)}
 function renderCategoryPicker(query=""){
@@ -1405,11 +1472,12 @@ function openCategory(c){
   $("detailDescription").textContent=c.desc;
   const maleSalon=c.name==="آرایشگاه مردانه";
   const img=$("detailImage");
-  const imagePath=maleSalon?"assets/arayeshgahemardane.png":c.image;
-  if(imagePath){img.src=imagePath;img.hidden=false;}else{img.removeAttribute("src");img.hidden=true;}
+  const imagePath=maleSalon?"assets/arayeshgahemardane.png":(c.image||"assets/home-main.jpg");
+  img.onerror=()=>{img.onerror=null;img.src="assets/home-main.jpg";};
+  if(imagePath){img.src=imagePath;img.hidden=false;}else{img.src="assets/home-main.jpg";img.hidden=false;}
   $("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";
   detail.dataset.category=c.name;
-  for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","male-salon-entry-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);
+  for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","male-salon-entry-page","flower-page","raqs-page","tavalod-page","car-rental-page","hiking-page"])detail.classList.remove(cls);
   detail.classList.toggle("salon-page",c.name==="آرایشگاه زنانه");
   detail.classList.toggle("male-salon-entry-page",maleSalon);
   if(maleSalon)detail.dataset.maleSalonView="entry";else delete detail.dataset.maleSalonView;
@@ -1420,7 +1488,8 @@ function openCategory(c){
   detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");
   detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");
   detail.classList.toggle("hall-page",c.name==="تالار و باغ");
-  detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");
+  detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="آموزش موسیقی"||c.name==="کنسرت و رویدادهای هنری");
+  detail.classList.toggle("hiking-page",c.name==="کوهنوردی و طبیعت‌گردی"||c.name==="گردشگری نیشابور");
   detailPreviousScreen=artwork.style.display!=="none"?artwork:home;
   showScreen(detail);detail.scrollTop=0;
   window.history.pushState({screen:"category",name:c.name},"");
@@ -1443,24 +1512,33 @@ $("detailBackButton")?.addEventListener("click",()=>{
   else{closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();}
 });
 const featurePanelHistory=[];
-function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}panel.classList.toggle("meeting-rap-fullscreen",title==="میتینگ رپ | هماهنگ");panel.classList.toggle("free-services-fullscreen",title==="خدمات رایگان | هماهنگ");$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
-function backPanel(){stopScanner();stopMusicTuner();const previous=featurePanelHistory.pop();if(previous){$("featurePanel").classList.toggle("meeting-rap-fullscreen",previous.title==="میتینگ رپ | هماهنگ");$("featurePanel").classList.toggle("free-services-fullscreen",previous.title==="خدمات رایگان | هماهنگ");$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").classList.remove("meeting-rap-fullscreen","free-services-fullscreen");$("featurePanel").hidden=true}}
+function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}panel.classList.toggle("meeting-rap-fullscreen",title==="میتینگ رپ | هماهنگ");panel.classList.toggle("free-services-fullscreen",title==="خدمات رایگان | هماهنگ");panel.classList.toggle("account-panel",title==="حساب کاربری هماهنگ");$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
+function backPanel(){stopScanner();stopMusicTuner();const previous=featurePanelHistory.pop();if(previous){$("featurePanel").classList.toggle("meeting-rap-fullscreen",previous.title==="میتینگ رپ | هماهنگ");$("featurePanel").classList.toggle("free-services-fullscreen",previous.title==="خدمات رایگان | هماهنگ");$("featurePanel").classList.toggle("account-panel",previous.title==="حساب کاربری هماهنگ");$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").classList.remove("meeting-rap-fullscreen","free-services-fullscreen");$("featurePanel").hidden=true}}
 function contactPanel(){openPanel("ارتباط با هماهنگ",`<p>برای پیگیری یا ارسال پیام، اطلاعات زیر را تکمیل کن. پیام فعلاً روی همین دستگاه ذخیره می‌شود و به‌صورت اینترنتی ارسال نخواهد شد.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="پیام به هماهنگ"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>موضوع و پیام<textarea name="note" required placeholder="پیامت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره پیام</button></form>`)}
 function partnerPanel(){openPanel("جذب همکار در هماهنگ",`<p>اگر ارائه‌دهنده خدمات، صاحب کسب‌وکار یا برگزارکننده رویداد هستی، درخواست همکاری خودت را ثبت کن. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="درخواست همکاری"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>نام کسب‌وکار یا تخصص<input name="business" placeholder="نام مجموعه یا تخصص"></label><label>توضیحات<textarea name="note" placeholder="زمینه همکاری و توضیحات..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست همکاری</button></form>`)}
-function closePanel(){stopScanner();stopMusicTuner();featurePanelHistory.length=0;$("featurePanel").classList.remove("meeting-rap-fullscreen","free-services-fullscreen");$("featurePanel").hidden=true}
+function closePanel(){stopScanner();stopMusicTuner();featurePanelHistory.length=0;$("featurePanel").classList.remove("meeting-rap-fullscreen","free-services-fullscreen","account-panel");$("featurePanel").hidden=true}
 $("featureClose").addEventListener("click",backPanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
+function moveMeetingRapPage(direction){
+  const gallery=$("featureBody")?.querySelector(".meeting-rap-gallery");
+  if(!gallery||!Number.isFinite(direction))return;
+  const max=Math.max(0,gallery.scrollWidth-gallery.clientWidth);
+  const target=Math.max(0,Math.min(max,gallery.scrollLeft+Math.sign(direction)*gallery.clientWidth));
+  gallery.scrollTo({left:target,behavior:"smooth"});
+}
 function meetingRapPanel(){
   const html='<div class="meeting-rap-gallery" aria-label="دو صفحهٔ میتینگ رپ با امکان ورق‌زدن">'+
     '<section class="meeting-rap-page" style="--poster-bg:url(\'assets/meeting-rap-entry.webp\')">'+
-      '<img src="assets/meeting-rap-entry.webp" alt="ورودی میتینگ رپ هماهنگ">'+
+      '<img src="assets/meeting-rap-entry.webp" alt="ورودی میتینگ رپ هماهنگ" onerror="this.onerror=null;this.src=\'assets/rap-meeting.png\'">'+
       '<button type="button" class="meeting-rap-cta" data-open-rap-services>مشاهده خدمات و گزینه‌های میتینگ رپ</button>'+
       '<span class="meeting-rap-hint">برای دیدن طرح دوم، صفحه را به چپ بکش</span>'+
     '</section>'+
     '<section class="meeting-rap-page" style="--poster-bg:url(\'assets/meeting-rap-studio.webp\')">'+
-      '<img src="assets/meeting-rap-studio.webp" alt="صفحهٔ استودیویی میتینگ رپ">'+
+      '<img src="assets/meeting-rap-studio.webp" alt="صفحهٔ استودیویی میتینگ رپ" onerror="this.onerror=null;this.src=\'assets/music-entry-fullscreen.png\'">'+
       '<button type="button" class="meeting-rap-cta" data-open-rap-playback="1">ورود به پلی‌بک و ابزارهای اجرا</button>'+
       '<span class="meeting-rap-hint">صفحهٔ دوم · استودیو و انتخاب بیت</span>'+
     '</section>'+
+    '<button type="button" class="meeting-rap-arrow meeting-rap-arrow-prev" data-rap-page="-1" aria-label="رفتن به تصویر قبلی">‹</button>'+
+    '<button type="button" class="meeting-rap-arrow meeting-rap-arrow-next" data-rap-page="1" aria-label="رفتن به تصویر بعدی">›</button>'+
   '</div>';
   openPanel("میتینگ رپ | هماهنگ",html);
 }
@@ -1468,7 +1546,7 @@ function freeServicesPanel(category=currentCategory){
   if(!category)return;
   openPanel("خدمات رایگان | هماهنگ",
     '<div class="free-services-hero">'+
-      '<img class="free-service-poster" src="assets/salam-blogger.webp" alt="پوستر تمام‌صفحه سلام بلاگر هماهنگ">'+
+      '<img class="free-service-poster" src="assets/salam-blogger.webp" alt="پوستر تمام‌صفحه سلام بلاگر هماهنگ" onerror="this.onerror=null;this.src=\'assets/onboarding-03.jpg\'">'+
       '<div class="free-services-choices" aria-label="انتخاب خدمات رایگان">'+
         '<button type="button" class="free-service-card" data-open-free-service="rap"><span class="free-icon">🎙️</span><span><strong>میتینگ رپ</strong><small>خرید و فروش تکست، همکاری و فیت، تمرین، ضبط، پلی‌بک و لب‌خوانی</small></span><span class="free-arrow">‹</span></button>'+
         '<button type="button" class="free-service-card" data-open-free-service="blogger"><span class="free-icon">📱</span><span><strong>سلام بلاگر</strong><small>معرفی بلاگرهای نیشابور، دسته‌بندی موضوعی و ثبت درخواست همکاری</small></span><span class="free-arrow">‹</span></button>'+
@@ -1773,7 +1851,7 @@ function toggleFavorite(name){const list=read(STORE.favorites,[]),i=list.indexOf
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(v){return escapeHtml(v)}
 function bookingForm(service,category=currentCategory){currentService=service;const profile=read(STORE.profile,{});const isPlayback=/پلی‌بک|لب‌خوانی|آهنگ رپ/.test(service);const isVenue=/فضای عمومی|مکان عمومی|فضای خصوصی|مکان خصوصی|استودیو/.test(service);const isLyrics=/تکست|ترانه/.test(service);let extraFields="";const playbackDefault=/تمرین/.test(service)?"تمرین لب‌خوانی":/ضبط/.test(service)?"ضبط ویدئوی پلی‌بک":"پیشنهاد آهنگ برای فهرست مجاز";const venueDefault=/خصوصی/.test(service)?"مکان خصوصی":/استودیو/.test(service)?"استودیو یا اتاق تمرین":"فضای عمومی با هماهنگی و مجوزهای لازم";if(isLyrics){extraFields='<label>نوع درخواست<select name="lyricDealType"><option>خرید تکست</option><option>فروش تکست</option><option>سفارش تکست اختصاصی</option><option>ویرایش و بازنویسی</option></select></label><label>نام هنری یا عنوان اثر<input name="artistOrWork" placeholder="نام هنرمند یا عنوان تکست"></label><label>شرایط حق استفاده<textarea name="usageTerms" placeholder="مثلاً استفاده شخصی، اجرای زنده یا انتشار تجاری"></textarea></label>';}if(isPlayback){extraFields='<label>نام رپر یا خواننده<input name="artist" placeholder="نام هنرمند"></label><label>نام آهنگ<input name="track" placeholder="نام قطعه"></label><label>لینک رسمی یا منبع مجاز آهنگ<input name="trackUrl" type="url" placeholder="https://..."></label><label>نوع درخواست<select name="playbackType"><option'+(playbackDefault==="پیشنهاد آهنگ برای فهرست مجاز"?" selected":"")+'>پیشنهاد آهنگ برای فهرست مجاز</option><option'+(playbackDefault==="تمرین لب‌خوانی"?" selected":"")+'>تمرین لب‌خوانی</option><option'+(playbackDefault==="ضبط ویدئوی پلی‌بک"?" selected":"")+'>ضبط ویدئوی پلی‌بک</option></select></label>';}if(isVenue){extraFields='<label>نوع محل موردنظر<select name="venueType"><option'+(venueDefault==="فضای عمومی با هماهنگی و مجوزهای لازم"?" selected":"")+'>فضای عمومی با هماهنگی و مجوزهای لازم</option><option'+(venueDefault==="مکان خصوصی"?" selected":"")+'>مکان خصوصی</option><option'+(venueDefault==="استودیو یا اتاق تمرین"?" selected":"")+'>استودیو یا اتاق تمرین</option></select></label><label>محله یا محدوده پیشنهادی<input name="area" placeholder="محدوده موردنظر در نیشابور"></label>';}openPanel("ثبت درخواست · "+service,'<p>این فرم درخواست شما را روی همین دستگاه ذخیره می‌کند؛ ثبت درخواست به‌معنی تأیید رزرو نیست و برای هماهنگی نهایی باید با ارائه‌دهنده خدمت ارتباط برقرار شود.</p><form id="bookingForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" required value="'+escapeAttr(profile.name||"") +'" placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" value="'+escapeAttr(profile.phone||"") +'" placeholder="شماره تماس"></label><div class="feature-inline"><label>تاریخ پیشنهادی<input name="date" type="date"></label><label>ساعت پیشنهادی<input name="time" type="time"></label></div>'+extraFields+'<label>تعداد افراد (در صورت نیاز)<input name="guests" type="number" min="1" placeholder="مثلاً ۱۰"></label><label>بودجه یا هزینه مدنظر (اختیاری)<input name="budget" placeholder="مبلغ یا توضیح توافق"></label><label>توضیحات و خواسته‌ها<textarea name="note" placeholder="جزئیات موردنظرت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست روی دستگاه</button></form>') }
 $("featureBody").addEventListener("submit",e=>{if(e.target.id==="reminderForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries()),items=read("hamahang_reminders_v1",[]);items.push(d);write("hamahang_reminders_v1",items);remindersPanel();return}if(e.target.id==="bloggerForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const applications=read(STORE.bloggerApplications,[]);const id="BLOG-"+Date.now().toString(36).toUpperCase();applications.unshift({...d,id,city:"نیشابور",status:"در انتظار بررسی",createdAt:new Date().toISOString()});write(STORE.bloggerApplications,applications);openPanel("درخواست معرفی ثبت شد",'<div class="feature-empty"><strong>کد درخواست: '+id+'</strong><p>درخواست معرفی بلاگر به‌صورت محلی روی همین دستگاه ذخیره شد. تا زمان اتصال پنل مدیریت مرکزی، این درخواست هنوز برای مدیریت ارسال نشده و پروفایل عمومی نمی‌شود.</p></div>');return}if(e.target.id==="quickInquiryForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const requests=read(STORE.requests,[]);const id="HAM-"+Date.now().toString(36).toUpperCase();requests.unshift({id,category:"ارتباط و همکاری",service:e.target.dataset.inquiryType,...d,createdAt:new Date().toISOString(),status:"ذخیره‌شده روی دستگاه"});write(STORE.requests,requests);openPanel("درخواست ذخیره شد",`<div class="feature-empty"><strong>کد پیگیری: ${id}</strong><p>اطلاعات روی همین دستگاه ذخیره شد؛ برای ارسال یا پیگیری اینترنتی هنوز زیرساخت مرکزی فعال نیست.</p></div>`);return}if(e.target.id!=="bookingForm")return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const requests=read(STORE.requests,[]);const id="HAM-"+Date.now().toString(36).toUpperCase();requests.unshift({id,category:currentCategory?.name||"",service:currentService,...d,createdAt:new Date().toISOString(),status:"ذخیره‌شده روی دستگاه"});write(STORE.requests,requests);const profile=read(STORE.profile,{});profile.name=d.name;profile.phone=d.phone;write(STORE.profile,profile);openPanel("درخواست ذخیره شد",`<div class="feature-empty"><strong>کد پیگیری: ${id}</strong><p>درخواست روی همین دستگاه ذخیره شد. هنوز رزرو قطعی یا ارسال اینترنتی انجام نشده است.</p><button class="feature-primary" type="button" data-open-account="requests">مشاهده درخواست‌ها</button></div>`)});
-document.addEventListener("click",e=>{const openFree=e.target.closest("[data-open-free-service]");if(openFree){if(openFree.dataset.openFreeService==="rap")meetingRapPanel();else if(openFree.dataset.openFreeService==="blogger")bloggerDirectoryPanel();return}const rapService=e.target.closest("[data-rap-service]");if(rapService){bookingForm(rapService.dataset.rapService);return}const rapPlayback=e.target.closest("[data-open-rap-playback]");if(rapPlayback){rapPlaybackPanel();return}const playbackRequest=e.target.closest("[data-rap-playback-request]");if(playbackRequest){const kind=playbackRequest.dataset.rapPlaybackRequest;bookingForm(kind==="track"?"پیشنهاد آهنگ رپ برای فهرست مجاز":kind==="practice"?"تمرین لب‌خوانی با پلی‌بک رپ":"ضبط ویدئوی پلی‌بک رپ");return}const bloggerFilter=e.target.closest("[data-blogger-filter]");if(bloggerFilter){bloggerDirectoryPanel(bloggerFilter.dataset.bloggerFilter);return}const bloggerAction=e.target.closest("[data-blogger-action]");if(bloggerAction){if(bloggerAction.dataset.bloggerAction==="register")bloggerRegistrationPanel();else bookingForm("درخواست همکاری تبلیغاتی با بلاگرهای نیشابور");return}const openRapServices=e.target.closest("[data-open-rap-services]");if(openRapServices){meetingRapServicesPanel();return}const maleEntryAction=e.target.closest("[data-male-entry-action]");if(maleEntryAction){const action=maleEntryAction.dataset.maleEntryAction;if(action==="services"||action==="booking")showMaleSalonServices();else if(action==="back")$("detailBackButton").click();return}const favorite=e.target.closest("[data-favorite]");if(favorite){toggleFavorite(favorite.dataset.favorite);if(currentCategory)servicePanel(currentCategory);else accountPanel("favorites");return}const removeFavorite=e.target.closest("[data-remove-favorite]");if(removeFavorite){toggleFavorite(removeFavorite.dataset.removeFavorite);accountPanel("favorites");return}const pick=e.target.closest("[data-pick-service]");if(pick){bookingForm(pick.dataset.pickService);return}const salon=e.target.closest("[data-salon-service]");if(salon){bookingForm(salon.dataset.salonService);return}const maleSalon=e.target.closest("[data-male-salon-service]");if(maleSalon){bookingForm(maleSalon.dataset.maleSalonService);return}const maleSalonBooking=e.target.closest("[data-male-salon-booking]");if(maleSalonBooking){servicePanel(currentCategory);return}const salonBooking=e.target.closest("[data-salon-booking]");if(salonBooking){servicePanel(currentCategory);return}const photo=e.target.closest("[data-photo-service]");if(photo){bookingForm(photo.dataset.photoService);return}const mez=e.target.closest("[data-mezon-service]");if(mez){bookingForm(mez.dataset.mezonService);return}const hall=e.target.closest("[data-hall-service]");if(hall){bookingForm(hall.dataset.hallService);return}const dj=e.target.closest("[data-dj-service]");if(dj){bookingForm(dj.dataset.djService);return}const flower=e.target.closest("[data-flower-service]");if(flower){bookingForm(flower.dataset.flowerService);return}const flowerBooking=e.target.closest("[data-flower-booking]");if(flowerBooking){servicePanel(currentCategory);return}const raqs=e.target.closest("[data-raqs-service]");if(raqs){bookingForm(raqs.dataset.raqsService);return}const raqsBooking=e.target.closest("[data-raqs-booking]");if(raqsBooking){bookingForm("رزرو کلاس آنلاین");return}const tavalod=e.target.closest("[data-tavalod-service]");if(tavalod){bookingForm(tavalod.dataset.tavalodService);return}const tavalodBooking=e.target.closest("[data-tavalod-booking]");if(tavalodBooking){bookingForm("رزرو آنلاین تولد و دکوراسیون");return}const carRental=e.target.closest("[data-car-rental-service]");if(carRental){bookingForm(carRental.dataset.carRentalService);return}const carRentalBooking=e.target.closest("[data-car-rental-booking]");if(carRentalBooking){bookingForm("رزرو آنلاین اجاره خودرو");return}const account=e.target.closest("[data-open-account]");if(account){accountPanel(account.dataset.openAccount);return}const editAccount=e.target.closest("[data-account-edit]");if(editAccount){accountEditPanel();return}const wallet=e.target.closest("[data-account-wallet]");if(wallet){openPanel("کیف پول هماهنگ",`<div class="feature-empty"><strong>کیف پول هماهنگ</strong><p>جایگاه کیف پول در حساب آماده شده است. اتصال پرداخت، موجودی و تراکنش‌ها در مرحله بعدی فعال می‌شود؛ در حال حاضر موجودی یا تراکنش ساختگی نمایش داده نمی‌شود.</p></div>`);return}const partners=e.target.closest("[data-account-partners]");if(partners){partnerPanel();return}const reminders=e.target.closest("[data-account-reminders]");if(reminders){remindersPanel();return}const projects=e.target.closest("[data-account-projects]");if(projects){photoProjectPanel();return}const project=e.target.closest("[data-photo-project]");if(project){photoProjectPanel();return}const action=e.target.closest("[data-feature-action]");if(action){const a=action.dataset.featureAction;if(a==="scan")scanPanel();if(a==="account")accountPanel();if(a==="city")cityPanel();if(a==="services")servicePanel();if(a==="backup")backupPanel();if(a==="photo-project")photoProjectPanel();}});
+document.addEventListener("click",e=>{const rapPageArrow=e.target.closest("[data-rap-page]");if(rapPageArrow){moveMeetingRapPage(Number(rapPageArrow.dataset.rapPage));return}const openFree=e.target.closest("[data-open-free-service]");if(openFree){if(openFree.dataset.openFreeService==="rap")meetingRapPanel();else if(openFree.dataset.openFreeService==="blogger")bloggerDirectoryPanel();return}const rapService=e.target.closest("[data-rap-service]");if(rapService){bookingForm(rapService.dataset.rapService);return}const rapPlayback=e.target.closest("[data-open-rap-playback]");if(rapPlayback){rapPlaybackPanel();return}const playbackRequest=e.target.closest("[data-rap-playback-request]");if(playbackRequest){const kind=playbackRequest.dataset.rapPlaybackRequest;bookingForm(kind==="track"?"پیشنهاد آهنگ رپ برای فهرست مجاز":kind==="practice"?"تمرین لب‌خوانی با پلی‌بک رپ":"ضبط ویدئوی پلی‌بک رپ");return}const bloggerFilter=e.target.closest("[data-blogger-filter]");if(bloggerFilter){bloggerDirectoryPanel(bloggerFilter.dataset.bloggerFilter);return}const bloggerAction=e.target.closest("[data-blogger-action]");if(bloggerAction){if(bloggerAction.dataset.bloggerAction==="register")bloggerRegistrationPanel();else bookingForm("درخواست همکاری تبلیغاتی با بلاگرهای نیشابور");return}const openRapServices=e.target.closest("[data-open-rap-services]");if(openRapServices){meetingRapServicesPanel();return}const maleEntryAction=e.target.closest("[data-male-entry-action]");if(maleEntryAction){const action=maleEntryAction.dataset.maleEntryAction;if(action==="services"||action==="booking")showMaleSalonServices();else if(action==="back")$("detailBackButton").click();return}const favorite=e.target.closest("[data-favorite]");if(favorite){toggleFavorite(favorite.dataset.favorite);if(currentCategory)servicePanel(currentCategory);else accountPanel("favorites");return}const removeFavorite=e.target.closest("[data-remove-favorite]");if(removeFavorite){toggleFavorite(removeFavorite.dataset.removeFavorite);accountPanel("favorites");return}const pick=e.target.closest("[data-pick-service]");if(pick){bookingForm(pick.dataset.pickService);return}const salon=e.target.closest("[data-salon-service]");if(salon){bookingForm(salon.dataset.salonService);return}const maleSalon=e.target.closest("[data-male-salon-service]");if(maleSalon){bookingForm(maleSalon.dataset.maleSalonService);return}const maleSalonBooking=e.target.closest("[data-male-salon-booking]");if(maleSalonBooking){servicePanel(currentCategory);return}const salonBooking=e.target.closest("[data-salon-booking]");if(salonBooking){servicePanel(currentCategory);return}const photo=e.target.closest("[data-photo-service]");if(photo){bookingForm(photo.dataset.photoService);return}const mez=e.target.closest("[data-mezon-service]");if(mez){bookingForm(mez.dataset.mezonService);return}const hall=e.target.closest("[data-hall-service]");if(hall){bookingForm(hall.dataset.hallService);return}const dj=e.target.closest("[data-dj-service]");if(dj){bookingForm(dj.dataset.djService);return}const flower=e.target.closest("[data-flower-service]");if(flower){bookingForm(flower.dataset.flowerService);return}const flowerBooking=e.target.closest("[data-flower-booking]");if(flowerBooking){servicePanel(currentCategory);return}const raqs=e.target.closest("[data-raqs-service]");if(raqs){bookingForm(raqs.dataset.raqsService);return}const raqsBooking=e.target.closest("[data-raqs-booking]");if(raqsBooking){bookingForm("رزرو کلاس آنلاین");return}const tavalod=e.target.closest("[data-tavalod-service]");if(tavalod){bookingForm(tavalod.dataset.tavalodService);return}const tavalodBooking=e.target.closest("[data-tavalod-booking]");if(tavalodBooking){bookingForm("رزرو آنلاین تولد و دکوراسیون");return}const carRental=e.target.closest("[data-car-rental-service]");if(carRental){bookingForm(carRental.dataset.carRentalService);return}const carRentalBooking=e.target.closest("[data-car-rental-booking]");if(carRentalBooking){bookingForm("رزرو آنلاین اجاره خودرو");return}const account=e.target.closest("[data-open-account]");if(account){accountPanel(account.dataset.openAccount);return}const editAccount=e.target.closest("[data-account-edit]");if(editAccount){accountEditPanel();return}const wallet=e.target.closest("[data-account-wallet]");if(wallet){openPanel("کیف پول هماهنگ",`<div class="feature-empty"><strong>کیف پول هماهنگ</strong><p>جایگاه کیف پول در حساب آماده شده است. اتصال پرداخت، موجودی و تراکنش‌ها در مرحله بعدی فعال می‌شود؛ در حال حاضر موجودی یا تراکنش ساختگی نمایش داده نمی‌شود.</p></div>`);return}const partners=e.target.closest("[data-account-partners]");if(partners){partnerPanel();return}const reminders=e.target.closest("[data-account-reminders]");if(reminders){remindersPanel();return}const projects=e.target.closest("[data-account-projects]");if(projects){photoProjectPanel();return}const project=e.target.closest("[data-photo-project]");if(project){photoProjectPanel();return}const action=e.target.closest("[data-feature-action]");if(action){const a=action.dataset.featureAction;if(a==="scan")scanPanel();if(a==="account")accountPanel();if(a==="city")cityPanel();if(a==="services")servicePanel();if(a==="backup")backupPanel();if(a==="photo-project")photoProjectPanel();}});
 $("detailHashButton")?.addEventListener("click",()=>servicePanel(currentCategory));
 
 // Search across every category and service, including categories not shown as image hotspots.
