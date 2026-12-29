@@ -38,6 +38,11 @@ required.update({
     "full-screen Salam Blogger panel": "free-services-fullscreen",
     "full-screen Meeting Rap panel": "meeting-rap-fullscreen",
     "music studio script": '<script src="assets/music-studio.js" defer></script>',
+    "category image fallback": '||c.image||"assets/home-main.jpg"',
+    "dedicated hiking category": 'name:"کوهنوردی و طبیعت‌گردی"',
+    "Android-responsive account panel": "#featurePanel.account-panel",
+    "Meeting Rap previous-page arrow": 'data-rap-page="-1"',
+    "Meeting Rap next-page arrow": 'data-rap-page="1"',
 })
 missing = [label for label, token in required.items() if token not in source]
 if missing:
@@ -56,6 +61,10 @@ if source.count("function meetingRapPanel(){") != 1:
     raise SystemExit("ERROR: Meeting Rap gallery must have exactly one function definition")
 if 'data-open-free-service="blogger"' not in source or 'data-open-free-service="rap"' not in source:
     raise SystemExit("ERROR: free-services page must expose both Meeting Rap and Salam Blogger")
+if re.search(r'name:"[^"]+"[^}]*image:null', source):
+    raise SystemExit("ERROR: a category page still has no assigned artwork")
+if "assets/onboarding-03.jpg" not in source or "assets/rap-meeting.png" not in source or "assets/music-entry-fullscreen.png" not in source:
+    raise SystemExit("ERROR: at least one visual fallback for a featured page is missing")
 
 # Check that scripts and referenced static assets are packaged.
 script_tags = list(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.I))
@@ -77,6 +86,12 @@ asset_refs = set(re.findall(r"assets/[A-Za-z0-9._/-]+", source))
 for asset in sorted(asset_refs):
     if not (ROOT / asset).is_file():
         raise SystemExit(f"ERROR: missing referenced asset: {asset}")
+
+# Check the uploaded Salam Blogger poster is a real WebP, not merely a filename.
+poster = ROOT / "assets" / "salam-blogger.webp"
+poster_bytes = poster.read_bytes()
+if len(poster_bytes) < 12 or poster_bytes[:4] != b"RIFF" or poster_bytes[8:12] != b"WEBP":
+    raise SystemExit("ERROR: Salam Blogger poster is not a valid WebP image")
 
 # Node syntax check on each inline script without changing the shipped HTML.
 with tempfile.TemporaryDirectory() as temp_dir:
