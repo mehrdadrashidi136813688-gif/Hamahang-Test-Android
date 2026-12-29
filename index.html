@@ -1587,7 +1587,14 @@ function enterHome(){showScreen(artwork)}
 function openBrowse(){showScreen(home);renderCategoryCarousel();document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.nav==="categories"))}
 function renderCategoryCarousel(){const item=carouselCategories[carouselIndex];if(!item)return;const img=$("categoryCarouselImage"),placeholder=$("carouselPlaceholder");$("categoryCarouselStage").classList.toggle("has-carousel-image",!!item.image);img.alt=item.name;if(item.image){img.onerror=()=>{img.onerror=null;img.src="assets/home-main.jpg"};img.src=item.image;img.hidden=false;placeholder.hidden=true}else{img.hidden=true;placeholder.hidden=false;$("carouselPlaceholderEmoji").textContent=item.emoji||"✨";$("carouselPlaceholderTitle").textContent=item.name;placeholder.querySelector("small").textContent=item.desc||"برای مشاهده خدمات لمس کن"}$("carouselCounter").textContent=`${carouselIndex+1} از ${carouselCategories.length}`;}
 function moveCarousel(delta){carouselIndex=(carouselIndex+delta+carouselCategories.length)%carouselCategories.length;renderCategoryCarousel()}
-function openCarouselItem(){const item=carouselCategories[carouselIndex],c=categories.find(x=>x.name===item.name);if(c)openCategory(c)}
+function openCarouselItem(){
+ const item=carouselCategories[carouselIndex];
+ if(item&&["آموزش موسیقی","موسیقی، خواننده و دی‌جی"].includes(item.name)){
+   if(typeof window.musicLiveStudioOpen==="function"){window.musicLiveStudioOpen();return;}
+   if(typeof window.hamahangOpenMusicStudio==="function"){window.hamahangOpenMusicStudio();return;}
+ }
+ const c=item&&categories.find(x=>x.name===item.name);if(c)openCategory(c);
+}
 function renderCategoryPicker(query=""){
   const list=$("categoryPickerList");if(!list)return;
   const q=String(query||"").trim();
@@ -2052,6 +2059,13 @@ document.querySelectorAll("[data-nav],[data-photo-nav],[data-mezon-nav],[data-ha
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
  const key=b.dataset.category;
  if(key==="خدمات رایگان"||key==="سایر خدمات و امکانات"){closePanel();freeServicesPanel(categories.find(x=>x.name==="خدمات رایگان"));return;}
+ if(key==="آموزش موسیقی"||key==="موسیقی، خواننده و دی‌جی"){
+   closePanel();
+   if(typeof window.musicLiveStudioOpen==="function")window.musicLiveStudioOpen();
+   else if(typeof window.hamahangOpenMusicStudio==="function")window.hamahangOpenMusicStudio();
+   else {const musicCategory=categories.find(x=>x.name===key);if(musicCategory)openCategory(musicCategory);}
+   return;
+ }
  if(key==="تولد و مناسبت‌ها"){closePanel();openCalendar();return;}
  const homeTargets={
   "آرایشگاه زنانه":1,"آرایشگاه مردانه":1,
