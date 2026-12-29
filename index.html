@@ -818,6 +818,107 @@ button{cursor:pointer}
 .meeting-rap-cta{position:absolute;z-index:3;bottom:calc(42px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(86%,440px);padding:13px;border:1px solid #f3d58c;border-radius:999px;background:linear-gradient(145deg,#5b1682f2,#210a36f2);color:#fff;font-weight:800;box-shadow:0 6px 26px #000b;}
 .meeting-rap-hint{position:absolute;z-index:3;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:99px;background:#100817c9;color:#ffe7a4;font-size:10px;white-space:nowrap;pointer-events:none;}
 
+
+/* تقویم شمسی تولدها و روزهای مهم با پس‌زمینه اختصاصی خیام */
+#calendarScreen{display:none;place-items:center;min-height:100dvh;overflow:hidden;background:#100b20}
+.calendar-stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);aspect-ratio:9/16;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:#17102a;background-image:linear-gradient(180deg,rgba(17,10,35,.30) 0%,rgba(22,13,39,.63) 42%,rgba(15,9,28,.97) 100%),url("assets/khayyam-calendar-bg.svg");background-position:center top;background-repeat:no-repeat;background-size:cover;isolation:isolate}
+.calendar-stage::-webkit-scrollbar{display:none}
+.calendar-content{position:relative;z-index:1;min-height:100%;padding:calc(12px + env(safe-area-inset-top)) 13px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:11px}
+.calendar-topbar{display:flex;align-items:center;gap:10px;min-height:44px}
+.calendar-back{width:42px;height:42px;flex:0 0 42px;border:1px solid #e6c77e88;border-radius:13px;background:#1b112cc9;color:#ffe9b0;font-size:26px;line-height:1}
+.calendar-top-copy{min-width:0;flex:1}
+.calendar-top-copy h1{margin:0;color:#ffedc4;font-size:clamp(16px,4.6vw,20px);font-weight:900}
+.calendar-top-copy p{margin:2px 0 0;color:#d9c8e2;font-size:10px}
+.calendar-today-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px solid #e0bd724d;border-radius:15px;background:linear-gradient(110deg,#201332df,#352144d9);backdrop-filter:blur(8px)}
+.calendar-today-main{display:flex;flex-direction:column;gap:3px}
+.calendar-today-main strong{color:#ffebbe;font-size:13px}
+.calendar-today-main small{color:#d8c8df;font-size:10px}
+.calendar-today-count{display:flex;align-items:center;gap:5px;color:#ffe2a0;font-size:11px;white-space:nowrap}
+.calendar-month-toolbar{display:grid;grid-template-columns:40px 1fr 40px auto;align-items:center;gap:6px;padding:8px;border:1px solid #e0bd7255;border-radius:15px;background:#211531df;backdrop-filter:blur(8px)}
+.calendar-month-toolbar button{min-width:0;height:36px;border:1px solid #d5b66e66;border-radius:10px;background:#382447;color:#ffe8b1;font-weight:800}
+.calendar-month-title{text-align:center;color:#fff0cc;font-size:15px;font-weight:900}
+.calendar-month-title small{display:block;color:#cdbbd6;font-size:9px;font-weight:500;margin-top:2px}
+.calendar-month-toolbar .calendar-today-button{padding:0 9px;font-size:10px;white-space:nowrap}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;direction:rtl}
+.calendar-weekdays{padding:0 2px}
+.calendar-weekdays span{text-align:center;color:#ead6a4;font-size:10px;font-weight:800;padding:3px 0}
+.calendar-days{padding:9px 7px;border:1px solid #d8b97755;border-radius:17px;background:#21172fe0;backdrop-filter:blur(9px)}
+.calendar-day-empty{min-height:37px}
+.calendar-day{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;min-width:0;min-height:37px;padding:3px 0;border:1px solid transparent;border-radius:10px;background:#ffffff09;color:#f4eaf8;font-size:12px;font-weight:700}
+.calendar-day:active{transform:scale(.96)}
+.calendar-day.is-today{border-color:#e4c47d99;color:#ffe6a4;background:#e6c87919}
+.calendar-day.is-selected{border-color:#f1d28c;background:linear-gradient(145deg,#8b663b,#55395f);color:#fff8df;box-shadow:0 2px 12px #0005}
+.calendar-day.has-event::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;transform:translateX(-50%);border-radius:50%;background:#7fe0d0;box-shadow:0 0 7px #7fe0d0aa}
+.calendar-day.is-selected.has-event::after{background:#ffdf91;box-shadow:0 0 7px #ffdf91}
+.calendar-selected-panel,.calendar-upcoming-panel{border:1px solid #dfbd7452;border-radius:16px;background:#1a1228e8;backdrop-filter:blur(9px);padding:10px}
+.calendar-selected-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.calendar-selected-head strong{color:#ffebbd;font-size:12px}
+.calendar-add-button{border:1px solid #f0d48b;border-radius:10px;background:linear-gradient(135deg,#705139,#563760);color:#fff0c8;padding:8px 10px;font-size:10px;font-weight:800;white-space:nowrap}
+.calendar-empty-day{padding:10px 6px;text-align:center;color:#cdbed7;font-size:10px;border:1px dashed #dfbd7444;border-radius:12px}
+.calendar-event-list{display:grid;gap:7px}
+.calendar-event-card{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff12}
+.calendar-event-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;background:#d4ad6d1b;color:#f4d28a;font-size:16px}
+.calendar-event-copy{flex:1;min-width:0}
+.calendar-event-copy strong{display:block;color:#fff0d0;font-size:11px;overflow-wrap:anywhere}
+.calendar-event-copy small{display:block;color:#d4c5dc;font-size:9px;margin-top:3px;line-height:1.6}
+.calendar-event-actions{display:flex;gap:4px;flex:0 0 auto}
+.calendar-event-actions button{border:1px solid #d9bf7955;border-radius:8px;background:#332442;color:#f7e3ad;padding:6px;font-size:9px}
+.calendar-upcoming-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.calendar-upcoming-head strong{color:#ffebbd;font-size:12px}
+.calendar-upcoming-head small{color:#cdbed7;font-size:9px}
+.calendar-upcoming-list{display:grid;gap:6px}
+.calendar-upcoming-item{width:100%;display:flex;align-items:center;gap:9px;text-align:right;padding:8px;border:1px solid #ffffff12;border-radius:11px;background:#ffffff08;color:#fff0cf}
+.calendar-upcoming-date{width:42px;flex:0 0 42px;text-align:center;color:#ffe0a0;font-size:10px;font-weight:900;line-height:1.5}
+.calendar-upcoming-copy{flex:1;min-width:0}
+.calendar-upcoming-copy strong{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendar-upcoming-copy small{display:block;margin-top:3px;color:#d1c1db;font-size:9px}
+.calendar-credit{text-align:center;color:#c7b5d1;font-size:8px;opacity:.85;padding:2px 0}
+.calendar-form-note{color:#c9b8d5;font-size:10px;line-height:1.8}
+.calendar-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calendar-repeat-row{display:flex!important;flex-direction:row!important;align-items:center;gap:9px!important;padding:10px;border:1px solid #dfbd7244;border-radius:12px;background:#ffffff08}
+.calendar-repeat-row input{width:18px!important;height:18px!important;accent-color:#e0bd72}
+.calendar-validation{display:none;color:#ffb6a8;font-size:10px;margin-top:-3px}
+@media(min-height:760px){.calendar-content{gap:13px}.calendar-day{min-height:42px}.calendar-day-empty{min-height:42px}.calendar-days{gap:5px}.calendar-selected-panel,.calendar-upcoming-panel{padding:12px}}
+
+
+/* تیونر کروماتیک ساز؛ پردازش صدای ورودی فقط روی دستگاه */
+.music-tuner-card{display:grid;gap:12px;padding:12px;border:1px solid #dcb96b66;border-radius:17px;background:linear-gradient(145deg,#241632,#191121);color:#fff3d4}
+.music-tuner-intro{margin:0;color:#d9c9e2;font-size:10px;line-height:1.9}
+.music-tuner-entry{display:flex;align-items:center;gap:10px;margin:12px 0;padding:12px;border:1px solid #d9b96c66;border-radius:15px;background:linear-gradient(130deg,#372442,#21152f)}
+.music-tuner-entry-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:#d7ad6220;color:#f5d28e;font-size:22px}
+.music-tuner-entry-copy{flex:1;min-width:0}
+.music-tuner-entry-copy strong{display:block;color:#ffebbe;font-size:12px}
+.music-tuner-entry-copy small{display:block;margin-top:3px;color:#cdbbd6;font-size:9px;line-height:1.6}
+.music-tuner-open{border:1px solid #e6ca82;border-radius:11px;background:linear-gradient(135deg,#795739,#493057);color:#fff0c7;padding:9px 11px;font-size:10px;font-weight:900;white-space:nowrap}
+.music-tuner-status{display:flex;align-items:center;gap:7px;padding:9px 10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff08;color:#d9c9e2;font-size:10px;line-height:1.7}
+.music-tuner-status::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#a88db9}
+.music-tuner-status.is-active::before{background:#70d7b2;box-shadow:0 0 9px #70d7b2}
+.music-tuner-readout{display:grid;justify-items:center;gap:3px;padding:10px 0 2px}
+.music-tuner-note{font-size:clamp(54px,17vw,76px);line-height:1.05;font-weight:900;letter-spacing:-3px;color:#ffedc5;text-shadow:0 4px 24px #d5ad6730}
+.music-tuner-note-info{font-size:11px;color:#d7c6df}
+.music-tuner-result{min-height:20px;font-size:12px;font-weight:900;color:#e8c77d}
+.music-tuner-meter{padding:9px 4px 2px}
+.music-tuner-meter-labels{display:flex;justify-content:space-between;color:#cbbbd5;font-size:9px;margin-bottom:9px}
+.music-tuner-track{height:34px;position:relative;border-radius:9px;border:1px solid #ffffff20;background:linear-gradient(90deg,#7f5050 0%,#a78357 28%,#4e946d 50%,#a78357 72%,#7f5050 100%);overflow:visible}
+.music-tuner-track::before{content:"";position:absolute;inset:0;border-radius:9px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#f8eaca55 calc(10% - 1px),#f8eaca55 10%)}
+.music-tuner-center{position:absolute;left:50%;top:-5px;height:44px;width:2px;transform:translateX(-50%);background:#fff4d1;box-shadow:0 0 7px #fff}
+.music-tuner-needle{position:absolute;left:50%;top:-7px;height:48px;width:4px;transform:translateX(-50%);border-radius:4px;background:#fff2cb;box-shadow:0 0 10px #ffe4a0;transition:left .08s linear}
+.music-tuner-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.music-tuner-value{padding:9px 10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff08}
+.music-tuner-value small{display:block;color:#c9b8d5;font-size:9px}
+.music-tuner-value strong{display:block;margin-top:4px;color:#ffedc5;font-size:15px;font-variant-numeric:tabular-nums}
+.music-tuner-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.music-tuner-options label{display:grid;gap:5px;color:#e5d6e8;font-size:10px}
+.music-tuner-options select{width:100%;min-width:0;border:1px solid #d8b96d66;border-radius:10px;background:#21152f;color:#fff0cc;padding:9px 7px;font:inherit}
+.music-tuner-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.music-tuner-start,.music-tuner-stop{min-height:44px;border:1px solid #e8ca80;border-radius:12px;background:linear-gradient(135deg,#725337,#50345f);color:#fff0c7;font-weight:900;font-size:11px}
+.music-tuner-stop{padding:0 16px;background:#ffffff0b;border-color:#ffffff30;color:#eadcf0}
+.music-tuner-start:disabled,.music-tuner-stop:disabled{opacity:.42;cursor:not-allowed}
+.music-tuner-target{padding:9px 10px;border:1px solid #d8b96d44;border-radius:11px;background:#d6b36d0d;color:#ddcfe5;font-size:10px;line-height:1.7}
+.music-tuner-target strong{color:#ffe8b1}
+.music-tuner-privacy{margin:0;color:#bfaecb;font-size:9px;line-height:1.9}
+@media(min-width:420px){.music-tuner-card{padding:15px}.music-tuner-note{font-size:76px}}
+
 </style>
 </head>
 <body>
@@ -1142,8 +1243,8 @@ const slides=[
  {src:"assets/onboarding-04.jpg",alt:"ساخت موزیک‌ویدئو و هماهنگی گروه‌های هنری و رویدادها"}
 ];
 const $=id=>document.getElementById(id);
-const intro=$("introScreen"),home=$("homeScreen"),artwork=$("homeArtworkScreen"),detail=$("categoryScreen");
-const STORE={profile:"hamahang_profile_v2",requests:"hamahang_requests_v2",favorites:"hamahang_favorites_v2",projects:"hamahang_photo_projects_v2",settings:"hamahang_settings_v2",bloggers:"hamahang_blogger_profiles_v1",bloggerApplications:"hamahang_blogger_applications_v1"};
+const intro=$("introScreen"),home=$("homeScreen"),artwork=$("homeArtworkScreen"),detail=$("categoryScreen"),calendarScreen=$("calendarScreen");
+const STORE={profile:"hamahang_profile_v2",requests:"hamahang_requests_v2",favorites:"hamahang_favorites_v2",projects:"hamahang_photo_projects_v2",settings:"hamahang_settings_v2",bloggers:"hamahang_blogger_profiles_v1",bloggerApplications:"hamahang_blogger_applications_v1",reminders:"hamahang_reminders_v1"};
 // One-time migration from the earlier file:// WebView origin to WebViewAssetLoader.
 window.hamahangImportLegacyStorage=function(serialized){
   try{
@@ -1185,13 +1286,13 @@ const categories=[
  {name:"خدمات رایگان",emoji:"💝",desc:"سلام بلاگر، میتینگ رپ و خدمات رایگان موسیقی و هنر",image:"assets/salam-blogger.webp"}
 ];
 // گالری همه دسته‌ها: تصویر ۷ اولین مورد است؛ خدمات بدون تصویر با کارت اختصاصی نمایش داده می‌شوند.
-const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایش و زیبایی","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایش و زیبایی":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/salam-blogger.webp"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
+const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی"];
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(Boolean),...categories.filter(c=>!carouselOrder.includes(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","خدمات رایگان":"assets/salam-blogger.webp","کلاس رقص":"assets/raqs-services.png","آرایشگاه مردانه":"assets/arayeshgahemardane.png"}[c.name]||null),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
  "مزون و لباس عروس و داماد":["کت‌وشلوار داماد","لباس عروس و مزون","اکسسوری و تکمیل پوشش عروس و داماد","کیف، پاپیون، کروات و سایر لوازم","نیم‌تاج و زیورآلات","دوخت و اصلاح لباس","خرید و سفارش لباس"],
- "آرایش و زیبایی":["آرایش داماد","خدمات مو","خدمات ناخن","خدمات پوست","میکاپ و گریم","خدمات زیبایی","رزرو آنلاین آرایشگاه","کوتاهی و اصلاح","رنگ و مش","گلت مو","فر کردن مو","کراتین و احیا","شینیون و براشینگ","بافت و اکستنشن","میکاپ عروس و مجلسی","ابرو","مژه"],
+ "آرایشگاه زنانه":["آرایش داماد","خدمات مو","خدمات ناخن","خدمات پوست","میکاپ و گریم","خدمات زیبایی","رزرو آنلاین آرایشگاه","کوتاهی و اصلاح","رنگ و مش","گلت مو","فر کردن مو","کراتین و احیا","شینیون و براشینگ","بافت و اکستنشن","میکاپ عروس و مجلسی","ابرو","مژه"],
  "عکاسی و فیلم‌برداری":["فیلم‌برداری حرفه‌ای","عکاسی مجالس و جشن‌ها","عکاسی عروس و داماد","عکاسی پرتره و خانوادگی","تدوین حرفه‌ای و ویرایش","عکاسی هوایی","چاپ عکس و آلبوم","کلیپ فرمالیته"],
  "گل‌آرایی و ماشین عروس":["دسته‌گل عروس و مجالس","گل‌آرایی ماشین عروس","اجاره و تزئین ماشین عروس","گل‌آرایی تالار و باغ","گل‌آرایی جایگاه و ورودی","دیزاین و دکوراسیون مراسم","گل‌آرایی میز مهمان و میز شام","طاق گل و ورودی مراسم","باکس گل و هدیه","سفارش دسته‌گل تولد","سفارش گل سالگرد و مناسبت‌ها","گل‌آرایی هدیه و سورپرایز","گل‌آرایی مراسم و جشن‌ها","رزرو آنلاین و ثبت سفارش"],
  "سفره عقد":["طراحی سفره عقد","اجاره سفره عقد","تزئینات و گل‌آرایی","جایگاه عروس و داماد","سفره عقد سنتی","سفره عقد مدرن"],
@@ -1212,7 +1313,7 @@ services["فیلم‌برداری و موزیک‌ویدئو"]=["ساخت موز
 services["سایر خدمات و امکانات"]=["خدمات حمل‌ونقل و جابه‌جایی","هدیه و گل‌آرایی","خدمات چاپ و طراحی","اجاره تجهیزات مراسم","خدمات ویژه و سفارشی"];
 services["خدمات رایگان"]=["میتینگ رپ","سلام بلاگر"];
 services["تشریفات و پذیرایی"][0]="پذیرایی و غذا";
-function showScreen(which){[intro,home,artwork,detail].forEach(x=>x.style.display="none");$("partnerScreen")?.remove();which.style.display=which===home||which===artwork||which===intro?"grid":"block";window.scrollTo(0,0)}
+function showScreen(which){[intro,home,artwork,detail,calendarScreen].forEach(x=>{if(x)x.style.display="none"});$("partnerScreen")?.remove();which.style.display=which===home||which===artwork||which===intro||which===calendarScreen?"grid":"block";window.scrollTo(0,0)}
 function renderSlide(){const s=slides[slideIndex];$("slideImage").src=s.src;$("slideImage").alt=s.alt;$("nextOnly").hidden=slideIndex!==0;$("previous").hidden=slideIndex===0;$("forward").hidden=slideIndex===0;$("forward").setAttribute("aria-label",slideIndex===3?"شروع":"بعدی")}
 function nextSlide(){if(slideIndex<3){slideIndex++;renderSlide()}else enterHome()}
 function previousSlide(){if(slideIndex>0){slideIndex--;renderSlide()}}
@@ -1228,14 +1329,57 @@ function renderCategoryPicker(query=""){
   list.innerHTML=filtered.length?filtered.map(c=>`<button type="button" class="category-picker-item" data-picker-category="${escapeAttr(c.name)}"><span class="category-picker-emoji">${c.emoji}</span><span class="category-picker-copy"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.desc)}</small></span><span class="category-picker-arrow">‹</span></button>`).join(""):`<div class="category-picker-empty">صنفی با این نام پیدا نشد.</div>`;
 }
 
-$("detailImage")?.addEventListener("click",()=>{if(currentCategory?.name==="خدمات رایگان")servicePanel(currentCategory)});
-function openCategory(c){currentCategory=c;$("detailEmoji").textContent=c.emoji;$("detailTitle").textContent=c.name;$("detailDescription").textContent=c.desc;const img=$("detailImage");if(c.image){img.src=c.image;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}$("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";detail.dataset.category=c.name;for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);detail.classList.toggle("salon-page",c.name==="آرایش و زیبایی"||c.name==="آرایشگاه زنانه");detail.classList.toggle("male-salon-page",c.name==="آرایشگاه مردانه");detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");detail.classList.toggle("raqs-page",c.name==="کلاس رقص");detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");detail.classList.toggle("hall-page",c.name==="تالار و باغ");detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");detailPreviousScreen=artwork.style.display!=="none"?artwork:home;showScreen(detail);detail.scrollTop=0;window.history.pushState({screen:"category",name:c.name},"");}
+$("detailImage")?.addEventListener("click",()=>{if(currentCategory?.name==="خدمات رایگان")servicePanel(currentCategory);else if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-entry-page"))showMaleSalonServices();});
+function openCategory(c){
+  currentCategory=c;
+  $("detailEmoji").textContent=c.emoji;
+  $("detailTitle").textContent=c.name;
+  $("detailDescription").textContent=c.desc;
+  const maleSalon=c.name==="آرایشگاه مردانه";
+  const img=$("detailImage");
+  const imagePath=maleSalon?"assets/arayeshgahemardane.png":c.image;
+  if(imagePath){img.src=imagePath;img.hidden=false;}else{img.removeAttribute("src");img.hidden=true;}
+  $("detailHero").style.background="linear-gradient(145deg,#62466f,#1c1228)";
+  detail.dataset.category=c.name;
+  for(const cls of ["photography-page","mezon-page","hall-page","dj-page","salon-page","male-salon-page","male-salon-entry-page","flower-page","raqs-page","tavalod-page","car-rental-page"])detail.classList.remove(cls);
+  detail.classList.toggle("salon-page",c.name==="آرایشگاه زنانه");
+  detail.classList.toggle("male-salon-entry-page",maleSalon);
+  if(maleSalon)detail.dataset.maleSalonView="entry";else delete detail.dataset.maleSalonView;
+  detail.classList.toggle("flower-page",c.name==="گل‌آرایی و ماشین عروس");
+  detail.classList.toggle("raqs-page",c.name==="کلاس رقص");
+  detail.classList.toggle("tavalod-page",c.name==="تولد و دکوراسیون"||c.name==="تولد و مناسبت‌ها");
+  detail.classList.toggle("car-rental-page",c.name==="اجاره خودرو و خدمات جانبی");
+  detail.classList.toggle("photography-page",c.name==="عکاسی و فیلم‌برداری"||c.name==="فیلم‌برداری و موزیک‌ویدئو");
+  detail.classList.toggle("mezon-page",c.name==="مزون و لباس عروس و داماد");
+  detail.classList.toggle("hall-page",c.name==="تالار و باغ");
+  detail.classList.toggle("dj-page",c.name==="موسیقی، خواننده و دی‌جی"||c.name==="کنسرت و رویدادهای هنری");
+  detailPreviousScreen=artwork.style.display!=="none"?artwork:home;
+  showScreen(detail);detail.scrollTop=0;
+  window.history.pushState({screen:"category",name:c.name},"");
+}
+function showMaleSalonServices(){
+  if(currentCategory?.name!=="آرایشگاه مردانه")return;
+  const img=$("detailImage");img.src="assets/barber-men.png";img.hidden=false;
+  detail.classList.remove("male-salon-entry-page");detail.classList.add("male-salon-page");
+  detail.dataset.maleSalonView="services";
+}
+function showMaleSalonEntry(){
+  if(currentCategory?.name!=="آرایشگاه مردانه")return;
+  const img=$("detailImage");img.src="assets/arayeshgahemardane.png";img.hidden=false;
+  detail.classList.remove("male-salon-page");detail.classList.add("male-salon-entry-page");
+  detail.dataset.maleSalonView="entry";
+}
+$("detailBackButton")?.addEventListener("click",()=>{
+  if(currentCategory?.name==="آرایشگاه مردانه"&&detail.classList.contains("male-salon-page")){showMaleSalonEntry();return;}
+  if(window.history.state?.screen==="category")window.history.back();
+  else{closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();}
+});
 const featurePanelHistory=[];
 function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}panel.classList.toggle("meeting-rap-fullscreen",title==="میتینگ رپ | هماهنگ");$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
-function backPanel(){stopScanner();const previous=featurePanelHistory.pop();if(previous){$("featurePanel").classList.toggle("meeting-rap-fullscreen",previous.title==="میتینگ رپ | هماهنگ");$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").classList.remove("meeting-rap-fullscreen");$("featurePanel").hidden=true}}
+function backPanel(){stopScanner();stopMusicTuner();const previous=featurePanelHistory.pop();if(previous){$("featurePanel").classList.toggle("meeting-rap-fullscreen",previous.title==="میتینگ رپ | هماهنگ");$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").classList.remove("meeting-rap-fullscreen");$("featurePanel").hidden=true}}
 function contactPanel(){openPanel("ارتباط با هماهنگ",`<p>برای پیگیری یا ارسال پیام، اطلاعات زیر را تکمیل کن. پیام فعلاً روی همین دستگاه ذخیره می‌شود و به‌صورت اینترنتی ارسال نخواهد شد.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="پیام به هماهنگ"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>موضوع و پیام<textarea name="note" required placeholder="پیامت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره پیام</button></form>`)}
 function partnerPanel(){openPanel("جذب همکار در هماهنگ",`<p>اگر ارائه‌دهنده خدمات، صاحب کسب‌وکار یا برگزارکننده رویداد هستی، درخواست همکاری خودت را ثبت کن. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="درخواست همکاری"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>نام کسب‌وکار یا تخصص<input name="business" placeholder="نام مجموعه یا تخصص"></label><label>توضیحات<textarea name="note" placeholder="زمینه همکاری و توضیحات..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست همکاری</button></form>`)}
-function closePanel(){stopScanner();featurePanelHistory.length=0;$("featurePanel").classList.remove("meeting-rap-fullscreen");$("featurePanel").hidden=true}
+function closePanel(){stopScanner();stopMusicTuner();featurePanelHistory.length=0;$("featurePanel").classList.remove("meeting-rap-fullscreen");$("featurePanel").hidden=true}
 $("featureClose").addEventListener("click",backPanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
 function meetingRapPanel(){
   const html='<div class="meeting-rap-gallery" aria-label="دو صفحهٔ میتینگ رپ با امکان ورق‌زدن">'+
@@ -1363,12 +1507,219 @@ function bloggerRegistrationPanel(){
 }
 
 
-function servicePanel(category=currentCategory){if(!category)return;if(category.name==="خدمات رایگان"){freeServicesPanel(category);return;}const list=services[category.name]||[],saved=read(STORE.favorites,[]);const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p><div class="feature-list">${cards}</div>`)}
+function servicePanel(category=currentCategory){
+ if(!category)return;
+ if(category.name==="خدمات رایگان"){freeServicesPanel(category);return;}
+ const list=services[category.name]||[],saved=read(STORE.favorites,[]);
+ const tunerShortcut=["موسیقی، خواننده و دی‌جی","آموزش موسیقی"].includes(category.name)
+  ? `<div class="music-tuner-entry"><div class="music-tuner-entry-icon">♩</div><div class="music-tuner-entry-copy"><strong>تیونر دیجیتال ساز</strong><small>کوک دقیق و لحظه‌ای با میکروفون گوشی</small></div><button type="button" class="music-tuner-open" data-open-tuner>باز کردن تیونر</button></div>`
+  :"";
+ const cards=list.map(x=>{const on=saved.includes(x);return `<div class="feature-row"><button class="feature-choice" style="width:100%" type="button" data-pick-service="${escapeAttr(x)}">${escapeHtml(x)}<small>انتخاب خدمت و ثبت درخواست</small></button><button class="feature-secondary" type="button" data-favorite="${escapeAttr(x)}">${on?"★ حذف از علاقه‌مندی‌ها":"☆ افزودن به علاقه‌مندی‌ها"}</button></div>`}).join("");
+ openPanel(category.name,`<p>${escapeHtml(category.desc)}. خدمت موردنظرت را انتخاب کن تا فرم درخواست و زمان‌بندی باز شود.</p>${tunerShortcut}<div class="feature-list">${cards}</div>`);
+}
+/* تیونر کروماتیک: تحلیل فرکانس روی دستگاه، بدون ضبط یا ارسال صدا */
+let musicTunerStream=null,musicTunerContext=null,musicTunerSource=null,musicTunerAnalyser=null,musicTunerBuffer=null,musicTunerFrame=null,musicTunerActive=false,musicTunerLastUpdate=0,musicTunerGeneration=0;
+const musicTunerNotes=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const musicTunerPersianNotes=["دو","دو دیز","ر","ر دیز","می","فا","فا دیز","سل","سل دیز","لا","لا دیز","سی"];
+const musicTunerStrings={
+ guitar:[{midi:40,name:"E2"},{midi:45,name:"A2"},{midi:50,name:"D3"},{midi:55,name:"G3"},{midi:59,name:"B3"},{midi:64,name:"E4"}],
+ bass:[{midi:28,name:"E1"},{midi:33,name:"A1"},{midi:38,name:"D2"},{midi:43,name:"G2"}],
+ violin:[{midi:55,name:"G3"},{midi:62,name:"D4"},{midi:69,name:"A4"},{midi:76,name:"E5"}],
+ ukulele:[{midi:67,name:"G4"},{midi:60,name:"C4"},{midi:64,name:"E4"},{midi:69,name:"A4"}]
+};
+function musicTunerSetStatus(message,active=false){
+ const el=$("musicTunerStatus");
+ if(el){el.textContent=message;el.classList.toggle("is-active",active)}
+ const start=$("musicTunerStart"),stop=$("musicTunerStop");
+ if(start)start.disabled=active;
+ if(stop)stop.disabled=!active;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicTunerActive)stopMusicTuner(false)});
+window.addEventListener("pagehide",()=>stopMusicTuner(false));
+function musicTunerPanel(){
+ stopMusicTuner(false);
+ const markup=
+ '<div class="music-tuner-card">'+
+ '<p class="music-tuner-intro">ساز را نزدیک میکروفون گوشی بنواز. تیونر نت را به‌صورت زنده تشخیص می‌دهد و اختلاف کوک را بر حسب سنت نشان می‌دهد.</p>'+
+ '<div class="music-tuner-status" id="musicTunerStatus" role="status" aria-live="polite">برای شروع، میکروفون را فعال کن.</div>'+
+ '<div class="music-tuner-readout"><div class="music-tuner-note" id="musicTunerNote">--</div><div class="music-tuner-note-info" id="musicTunerNoteInfo">در انتظار دریافت صدا</div><div class="music-tuner-result" id="musicTunerResult">نت هنوز تشخیص داده نشده</div></div>'+
+ '<div class="music-tuner-meter"><div class="music-tuner-meter-labels"><span>بم‌تر −۵۰</span><span>کوک دقیق</span><span>زیرتر +۵۰</span></div><div class="music-tuner-track"><div class="music-tuner-center"></div><div class="music-tuner-needle" id="musicTunerNeedle"></div></div></div>'+
+ '<div class="music-tuner-values"><div class="music-tuner-value"><small>فرکانس دریافتی</small><strong id="musicTunerFrequency">— Hz</strong></div><div class="music-tuner-value"><small>اختلاف از نت هدف</small><strong id="musicTunerCents">— سنت</strong></div></div>'+
+ '<div class="music-tuner-options">'+
+ '<label>نوع ساز<select id="musicTunerInstrument"><option value="chromatic">کروماتیک · همه سازها</option><option value="guitar">گیتار استاندارد</option><option value="bass">گیتار باس</option><option value="violin">ویولن</option><option value="ukulele">یوکللی</option></select></label>'+
+ '<label>فرکانس مرجع لا4<select id="musicTunerReference"><option value="440">۴۴۰ هرتز</option><option value="432">۴۳۲ هرتز</option><option value="442">۴۴۲ هرتز</option></select></label>'+
+ '</div>'+
+ '<div class="music-tuner-target" id="musicTunerTarget">حالت کروماتیک: نزدیک‌ترین نت به صدای ورودی نمایش داده می‌شود.</div>'+
+ '<div class="music-tuner-actions"><button type="button" class="music-tuner-start" id="musicTunerStart">فعال‌کردن میکروفون</button><button type="button" class="music-tuner-stop" id="musicTunerStop" disabled>توقف</button></div>'+
+ '<p class="music-tuner-privacy">حریم خصوصی: صدا فقط در حافظه موقت دستگاه تحلیل می‌شود؛ هیچ صدایی ضبط، ذخیره یا به سرور ارسال نمی‌شود. برای استفاده، اجازه میکروفون لازم است.</p>'+
+ '</div>';
+ openPanel("تیونر دیجیتال ساز",markup);
+ $("musicTunerStart")?.addEventListener("click",startMusicTuner);
+ $("musicTunerStop")?.addEventListener("click",()=>stopMusicTuner());
+ $("musicTunerInstrument")?.addEventListener("change",musicTunerUpdateTarget);
+ $("musicTunerReference")?.addEventListener("change",musicTunerUpdateTarget);
+ musicTunerUpdateTarget();
+}
+function musicTunerUpdateTarget(){
+ const box=$("musicTunerTarget");
+ if(!box)return;
+ const instrument=$("musicTunerInstrument")?.value||"chromatic";
+ const ref=Number($("musicTunerReference")?.value||440);
+ if(instrument==="chromatic"){box.textContent="حالت کروماتیک: نزدیک‌ترین نت به صدای ورودی نمایش داده می‌شود.";return}
+ const names={guitar:"گیتار استاندارد: E2 · A2 · D3 · G3 · B3 · E4",bass:"گیتار باس: E1 · A1 · D2 · G2",violin:"ویولن: G3 · D4 · A4 · E5",ukulele:"یوکللی: G4 · C4 · E4 · A4"};
+ box.innerHTML="<strong>"+escapeHtml(names[instrument]||"")+"</strong> · مرجع A4 = "+ref+" Hz";
+}
+function musicTunerDetectPitch(buffer,sampleRate){
+ const length=buffer.length;
+ let mean=0;
+ for(let i=0;i<length;i++)mean+=buffer[i];
+ mean/=length;
+ let square=0;
+ for(let i=0;i<length;i++){const value=buffer[i]-mean;square+=value*value}
+ const rms=Math.sqrt(square/length);
+ if(rms<0.006)return null;
+ const minLag=Math.max(2,Math.floor(sampleRate/1200));
+ const maxLag=Math.min(Math.floor(sampleRate/50),Math.floor(length/2)-1);
+ const difference=new Float32Array(maxLag+1);
+ let cumulative=0;
+ const windowLength=length-maxLag;
+ for(let lag=1;lag<=maxLag;lag++){
+   let total=0;
+   for(let i=0;i<windowLength;i+=2){
+     const delta=(buffer[i]-mean)-(buffer[i+lag]-mean);
+     total+=delta*delta;
+   }
+   cumulative+=total;
+   difference[lag]=cumulative>0?(total*lag/cumulative):1;
+ }
+ let tau=-1;
+ for(let lag=minLag;lag<maxLag;lag++){
+   if(difference[lag]<0.16){tau=lag;while(tau+1<maxLag&&difference[tau+1]<difference[tau])tau++;break}
+ }
+ if(tau<0){
+   let best=minLag;
+   for(let lag=minLag+1;lag<maxLag;lag++)if(difference[lag]<difference[best])best=lag;
+   tau=best;
+   if(difference[tau]>0.28)return null;
+ }
+ const confidence=1-difference[tau];
+ if(confidence<0.55)return null;
+ const before=difference[Math.max(1,tau-1)],center=difference[tau],after=difference[Math.min(maxLag,tau+1)];
+ const denominator=before-2*center+after;
+ const adjustment=Math.abs(denominator)>0.000001?0.5*(before-after)/denominator:0;
+ const period=tau+Math.max(-1,Math.min(1,adjustment));
+ const frequency=sampleRate/period;
+ if(!Number.isFinite(frequency)||frequency<45||frequency>1200)return null;
+ return {frequency,confidence,rms};
+}
+function musicTunerUpdatePitch(frequency){
+ const reference=Number($("musicTunerReference")?.value||440);
+ const midiValue=69+12*Math.log2(frequency/reference);
+ const nearestMidi=Math.round(midiValue);
+ const cents=(midiValue-nearestMidi)*100;
+ const noteIndex=(nearestMidi%12+12)%12;
+ const octave=Math.floor(nearestMidi/12)-1;
+ const note=musicTunerNotes[noteIndex]+octave;
+ const tuned=Math.abs(cents)<5;
+ const noteEl=$("musicTunerNote"),infoEl=$("musicTunerNoteInfo"),resultEl=$("musicTunerResult"),freqEl=$("musicTunerFrequency"),centsEl=$("musicTunerCents"),needle=$("musicTunerNeedle");
+ if(noteEl)noteEl.textContent=note;
+ if(infoEl)infoEl.textContent=musicTunerPersianNotes[noteIndex]+" · اکتاو "+octave;
+ if(resultEl){resultEl.textContent=tuned?"کوک دقیق ✓":(cents<0?"بم‌تر از کوک":"زیرتر از کوک");resultEl.style.color=tuned?"#8fe0bc":"#f2ce86"}
+ if(freqEl)freqEl.textContent=frequency.toFixed(1)+" Hz";
+ if(centsEl)centsEl.textContent=(cents>0?"+":"")+cents.toFixed(1)+" سنت";
+ if(needle)needle.style.left=(50+Math.max(-50,Math.min(50,cents)))+"%";
+ const instrument=$("musicTunerInstrument")?.value||"chromatic";
+ const target=$("musicTunerTarget");
+ if(target){
+   if(instrument==="chromatic"){target.textContent="نت هدف: "+note+" · "+musicTunerPersianNotes[noteIndex];}
+   else{
+     const refShift=12*Math.log2(reference/440);
+     const strings=musicTunerStrings[instrument]||[];
+     const nearest=strings.map(item=>({...item,cents:(midiValue-(item.midi+refShift))*100})).sort((a,b)=>Math.abs(a.cents)-Math.abs(b.cents))[0];
+     if(nearest){
+       const difference=nearest.cents;
+       target.innerHTML="نزدیک‌ترین سیم: <strong>"+nearest.name+"</strong> · "+(Math.abs(difference)<5?"کوک دقیق":(difference<0?"بم‌تر":"زیرتر"))+" ("+(difference>0?"+":"")+difference.toFixed(1)+" سنت)";
+     }
+   }
+ }
+}
+async function startMusicTuner(){
+ if(musicTunerActive)return;
+ if(!navigator.mediaDevices?.getUserMedia){
+   musicTunerSetStatus("دسترسی میکروفون در این پیش‌نمایش فراهم نیست. برنامه را از HTTPS یا APK اجرا کن.");
+   return;
+ }
+ const generation=++musicTunerGeneration;
+ musicTunerSetStatus("در حال درخواست اجازه میکروفون...");
+ try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+   if(generation!==musicTunerGeneration){stream.getTracks().forEach(track=>track.stop());return}
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass){stream.getTracks().forEach(track=>track.stop());musicTunerSetStatus("پردازش صوت در این مرورگر پشتیبانی نمی‌شود.");return}
+   musicTunerStream=stream;
+   musicTunerContext=new AudioContextClass();
+   await musicTunerContext.resume();
+   musicTunerAnalyser=musicTunerContext.createAnalyser();
+   musicTunerAnalyser.fftSize=4096;
+   musicTunerAnalyser.smoothingTimeConstant=0;
+   musicTunerSource=musicTunerContext.createMediaStreamSource(stream);
+   musicTunerSource.connect(musicTunerAnalyser);
+   musicTunerBuffer=new Float32Array(musicTunerAnalyser.fftSize);
+   musicTunerActive=true;
+   musicTunerLastUpdate=0;
+   musicTunerSetStatus("میکروفون فعال است؛ یک سیم یا نت را واضح و کشیده بنواز.",true);
+   musicTunerFrame=requestAnimationFrame(musicTunerTick);
+ }catch(error){
+   stopMusicTuner(false);
+   const message=error?.name==="NotAllowedError"?"اجازه میکروفون داده نشد. مجوز میکروفون برنامه را بررسی کن.":error?.name==="NotFoundError"?"میکروفونی روی دستگاه پیدا نشد.":"راه‌اندازی میکروفون ناموفق بود.";
+   musicTunerSetStatus(message);
+ }
+}
+function musicTunerTick(timestamp){
+ if(!musicTunerActive||!musicTunerAnalyser||!musicTunerBuffer)return;
+ if(timestamp-musicTunerLastUpdate>70){
+   musicTunerLastUpdate=timestamp;
+   musicTunerAnalyser.getFloatTimeDomainData(musicTunerBuffer);
+   const detected=musicTunerDetectPitch(musicTunerBuffer,musicTunerContext.sampleRate);
+   if(detected)musicTunerUpdatePitch(detected.frequency);
+   else{
+     const note=$("musicTunerNote"),info=$("musicTunerNoteInfo"),result=$("musicTunerResult"),freq=$("musicTunerFrequency"),cents=$("musicTunerCents"),needle=$("musicTunerNeedle");
+     if(note)note.textContent="--";
+     if(info)info.textContent="در انتظار نت واضح";
+     if(result){result.textContent="ساز را واضح‌تر و کشیده‌تر بنواز";result.style.color="#e8c77d"}
+     if(freq)freq.textContent="— Hz";
+     if(cents)cents.textContent="— سنت";
+     if(needle)needle.style.left="50%";
+   }
+ }
+ musicTunerFrame=requestAnimationFrame(musicTunerTick);
+}
+function stopMusicTuner(showStatus=true){
+ musicTunerGeneration++;
+ musicTunerActive=false;
+ if(musicTunerFrame!==null){cancelAnimationFrame(musicTunerFrame);musicTunerFrame=null}
+ try{musicTunerSource?.disconnect()}catch(error){}
+ musicTunerSource=null;
+ if(musicTunerStream){musicTunerStream.getTracks().forEach(track=>track.stop());musicTunerStream=null}
+ if(musicTunerContext){const context=musicTunerContext;musicTunerContext=null;context.close().catch(()=>{})}
+ musicTunerAnalyser=null;musicTunerBuffer=null;
+ if(showStatus&&$("musicTunerStatus"))musicTunerSetStatus("تیونر متوقف شد. برای ادامه دوباره میکروفون را فعال کن.");
+ else{
+   const start=$("musicTunerStart"),stop=$("musicTunerStop");
+   if(start)start.disabled=false;
+   if(stop)stop.disabled=true;
+ }
+}
+$("featureBody").addEventListener("click",event=>{
+ if(event.target.closest("[data-open-tuner]")){musicTunerPanel();return}
+});
+
+
 function toggleFavorite(name){const list=read(STORE.favorites,[]),i=list.indexOf(name);if(i>=0)list.splice(i,1);else list.push(name);write(STORE.favorites,list);return i<0}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(v){return escapeHtml(v)}
 function bookingForm(service,category=currentCategory){currentService=service;const profile=read(STORE.profile,{});const isPlayback=/پلی‌بک|لب‌خوانی|آهنگ رپ/.test(service);const isVenue=/فضای عمومی|مکان عمومی|فضای خصوصی|مکان خصوصی|استودیو/.test(service);const isLyrics=/تکست|ترانه/.test(service);let extraFields="";const playbackDefault=/تمرین/.test(service)?"تمرین لب‌خوانی":/ضبط/.test(service)?"ضبط ویدئوی پلی‌بک":"پیشنهاد آهنگ برای فهرست مجاز";const venueDefault=/خصوصی/.test(service)?"مکان خصوصی":/استودیو/.test(service)?"استودیو یا اتاق تمرین":"فضای عمومی با هماهنگی و مجوزهای لازم";if(isLyrics){extraFields='<label>نوع درخواست<select name="lyricDealType"><option>خرید تکست</option><option>فروش تکست</option><option>سفارش تکست اختصاصی</option><option>ویرایش و بازنویسی</option></select></label><label>نام هنری یا عنوان اثر<input name="artistOrWork" placeholder="نام هنرمند یا عنوان تکست"></label><label>شرایط حق استفاده<textarea name="usageTerms" placeholder="مثلاً استفاده شخصی، اجرای زنده یا انتشار تجاری"></textarea></label>';}if(isPlayback){extraFields='<label>نام رپر یا خواننده<input name="artist" placeholder="نام هنرمند"></label><label>نام آهنگ<input name="track" placeholder="نام قطعه"></label><label>لینک رسمی یا منبع مجاز آهنگ<input name="trackUrl" type="url" placeholder="https://..."></label><label>نوع درخواست<select name="playbackType"><option'+(playbackDefault==="پیشنهاد آهنگ برای فهرست مجاز"?" selected":"")+'>پیشنهاد آهنگ برای فهرست مجاز</option><option'+(playbackDefault==="تمرین لب‌خوانی"?" selected":"")+'>تمرین لب‌خوانی</option><option'+(playbackDefault==="ضبط ویدئوی پلی‌بک"?" selected":"")+'>ضبط ویدئوی پلی‌بک</option></select></label>';}if(isVenue){extraFields='<label>نوع محل موردنظر<select name="venueType"><option'+(venueDefault==="فضای عمومی با هماهنگی و مجوزهای لازم"?" selected":"")+'>فضای عمومی با هماهنگی و مجوزهای لازم</option><option'+(venueDefault==="مکان خصوصی"?" selected":"")+'>مکان خصوصی</option><option'+(venueDefault==="استودیو یا اتاق تمرین"?" selected":"")+'>استودیو یا اتاق تمرین</option></select></label><label>محله یا محدوده پیشنهادی<input name="area" placeholder="محدوده موردنظر در نیشابور"></label>';}openPanel("ثبت درخواست · "+service,'<p>این فرم درخواست شما را روی همین دستگاه ذخیره می‌کند؛ ثبت درخواست به‌معنی تأیید رزرو نیست و برای هماهنگی نهایی باید با ارائه‌دهنده خدمت ارتباط برقرار شود.</p><form id="bookingForm" class="feature-form"><label>نام و نام خانوادگی<input name="name" required value="'+escapeAttr(profile.name||"") +'" placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" value="'+escapeAttr(profile.phone||"") +'" placeholder="شماره تماس"></label><div class="feature-inline"><label>تاریخ پیشنهادی<input name="date" type="date"></label><label>ساعت پیشنهادی<input name="time" type="time"></label></div>'+extraFields+'<label>تعداد افراد (در صورت نیاز)<input name="guests" type="number" min="1" placeholder="مثلاً ۱۰"></label><label>بودجه یا هزینه مدنظر (اختیاری)<input name="budget" placeholder="مبلغ یا توضیح توافق"></label><label>توضیحات و خواسته‌ها<textarea name="note" placeholder="جزئیات موردنظرت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست روی دستگاه</button></form>') }
 $("featureBody").addEventListener("submit",e=>{if(e.target.id==="reminderForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries()),items=read("hamahang_reminders_v1",[]);items.push(d);write("hamahang_reminders_v1",items);remindersPanel();return}if(e.target.id==="bloggerForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const applications=read(STORE.bloggerApplications,[]);const id="BLOG-"+Date.now().toString(36).toUpperCase();applications.unshift({...d,id,city:"نیشابور",status:"در انتظار بررسی",createdAt:new Date().toISOString()});write(STORE.bloggerApplications,applications);openPanel("درخواست معرفی ثبت شد",'<div class="feature-empty"><strong>کد درخواست: '+id+'</strong><p>درخواست معرفی بلاگر به‌صورت محلی روی همین دستگاه ذخیره شد. تا زمان اتصال پنل مدیریت مرکزی، این درخواست هنوز برای مدیریت ارسال نشده و پروفایل عمومی نمی‌شود.</p></div>');return}if(e.target.id==="quickInquiryForm"){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const requests=read(STORE.requests,[]);const id="HAM-"+Date.now().toString(36).toUpperCase();requests.unshift({id,category:"ارتباط و همکاری",service:e.target.dataset.inquiryType,...d,createdAt:new Date().toISOString(),status:"ذخیره‌شده روی دستگاه"});write(STORE.requests,requests);openPanel("درخواست ذخیره شد",`<div class="feature-empty"><strong>کد پیگیری: ${id}</strong><p>اطلاعات روی همین دستگاه ذخیره شد؛ برای ارسال یا پیگیری اینترنتی هنوز زیرساخت مرکزی فعال نیست.</p></div>`);return}if(e.target.id!=="bookingForm")return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const requests=read(STORE.requests,[]);const id="HAM-"+Date.now().toString(36).toUpperCase();requests.unshift({id,category:currentCategory?.name||"",service:currentService,...d,createdAt:new Date().toISOString(),status:"ذخیره‌شده روی دستگاه"});write(STORE.requests,requests);const profile=read(STORE.profile,{});profile.name=d.name;profile.phone=d.phone;write(STORE.profile,profile);openPanel("درخواست ذخیره شد",`<div class="feature-empty"><strong>کد پیگیری: ${id}</strong><p>درخواست روی همین دستگاه ذخیره شد. هنوز رزرو قطعی یا ارسال اینترنتی انجام نشده است.</p><button class="feature-primary" type="button" data-open-account="requests">مشاهده درخواست‌ها</button></div>`)});
-document.addEventListener("click",e=>{const openFree=e.target.closest("[data-open-free-service]");if(openFree){if(openFree.dataset.openFreeService==="rap")meetingRapPanel();else if(openFree.dataset.openFreeService==="blogger")bloggerDirectoryPanel();return}const rapService=e.target.closest("[data-rap-service]");if(rapService){bookingForm(rapService.dataset.rapService);return}const rapPlayback=e.target.closest("[data-open-rap-playback]");if(rapPlayback){rapPlaybackPanel();return}const playbackRequest=e.target.closest("[data-rap-playback-request]");if(playbackRequest){const kind=playbackRequest.dataset.rapPlaybackRequest;bookingForm(kind==="track"?"پیشنهاد آهنگ رپ برای فهرست مجاز":kind==="practice"?"تمرین لب‌خوانی با پلی‌بک رپ":"ضبط ویدئوی پلی‌بک رپ");return}const bloggerFilter=e.target.closest("[data-blogger-filter]");if(bloggerFilter){bloggerDirectoryPanel(bloggerFilter.dataset.bloggerFilter);return}const bloggerAction=e.target.closest("[data-blogger-action]");if(bloggerAction){if(bloggerAction.dataset.bloggerAction==="register")bloggerRegistrationPanel();else bookingForm("درخواست همکاری تبلیغاتی با بلاگرهای نیشابور");return}const openRapServices=e.target.closest("[data-open-rap-services]");if(openRapServices){meetingRapServicesPanel();return}const favorite=e.target.closest("[data-favorite]");if(favorite){toggleFavorite(favorite.dataset.favorite);if(currentCategory)servicePanel(currentCategory);else accountPanel("favorites");return}const removeFavorite=e.target.closest("[data-remove-favorite]");if(removeFavorite){toggleFavorite(removeFavorite.dataset.removeFavorite);accountPanel("favorites");return}const pick=e.target.closest("[data-pick-service]");if(pick){bookingForm(pick.dataset.pickService);return}const salon=e.target.closest("[data-salon-service]");if(salon){bookingForm(salon.dataset.salonService);return}const maleSalon=e.target.closest("[data-male-salon-service]");if(maleSalon){bookingForm(maleSalon.dataset.maleSalonService);return}const maleSalonBooking=e.target.closest("[data-male-salon-booking]");if(maleSalonBooking){servicePanel(currentCategory);return}const salonBooking=e.target.closest("[data-salon-booking]");if(salonBooking){servicePanel(currentCategory);return}const photo=e.target.closest("[data-photo-service]");if(photo){bookingForm(photo.dataset.photoService);return}const mez=e.target.closest("[data-mezon-service]");if(mez){bookingForm(mez.dataset.mezonService);return}const hall=e.target.closest("[data-hall-service]");if(hall){bookingForm(hall.dataset.hallService);return}const dj=e.target.closest("[data-dj-service]");if(dj){bookingForm(dj.dataset.djService);return}const flower=e.target.closest("[data-flower-service]");if(flower){bookingForm(flower.dataset.flowerService);return}const flowerBooking=e.target.closest("[data-flower-booking]");if(flowerBooking){servicePanel(currentCategory);return}const raqs=e.target.closest("[data-raqs-service]");if(raqs){bookingForm(raqs.dataset.raqsService);return}const raqsBooking=e.target.closest("[data-raqs-booking]");if(raqsBooking){bookingForm("رزرو کلاس آنلاین");return}const tavalod=e.target.closest("[data-tavalod-service]");if(tavalod){bookingForm(tavalod.dataset.tavalodService);return}const tavalodBooking=e.target.closest("[data-tavalod-booking]");if(tavalodBooking){bookingForm("رزرو آنلاین تولد و دکوراسیون");return}const carRental=e.target.closest("[data-car-rental-service]");if(carRental){bookingForm(carRental.dataset.carRentalService);return}const carRentalBooking=e.target.closest("[data-car-rental-booking]");if(carRentalBooking){bookingForm("رزرو آنلاین اجاره خودرو");return}const account=e.target.closest("[data-open-account]");if(account){accountPanel(account.dataset.openAccount);return}const editAccount=e.target.closest("[data-account-edit]");if(editAccount){accountEditPanel();return}const wallet=e.target.closest("[data-account-wallet]");if(wallet){openPanel("کیف پول هماهنگ",`<div class="feature-empty"><strong>کیف پول هماهنگ</strong><p>جایگاه کیف پول در حساب آماده شده است. اتصال پرداخت، موجودی و تراکنش‌ها در مرحله بعدی فعال می‌شود؛ در حال حاضر موجودی یا تراکنش ساختگی نمایش داده نمی‌شود.</p></div>`);return}const partners=e.target.closest("[data-account-partners]");if(partners){partnerPanel();return}const reminders=e.target.closest("[data-account-reminders]");if(reminders){remindersPanel();return}const projects=e.target.closest("[data-account-projects]");if(projects){photoProjectPanel();return}const project=e.target.closest("[data-photo-project]");if(project){photoProjectPanel();return}const action=e.target.closest("[data-feature-action]");if(action){const a=action.dataset.featureAction;if(a==="scan")scanPanel();if(a==="account")accountPanel();if(a==="city")cityPanel();if(a==="services")servicePanel();if(a==="backup")backupPanel();if(a==="photo-project")photoProjectPanel();}});
+document.addEventListener("click",e=>{const openFree=e.target.closest("[data-open-free-service]");if(openFree){if(openFree.dataset.openFreeService==="rap")meetingRapPanel();else if(openFree.dataset.openFreeService==="blogger")bloggerDirectoryPanel();return}const rapService=e.target.closest("[data-rap-service]");if(rapService){bookingForm(rapService.dataset.rapService);return}const rapPlayback=e.target.closest("[data-open-rap-playback]");if(rapPlayback){rapPlaybackPanel();return}const playbackRequest=e.target.closest("[data-rap-playback-request]");if(playbackRequest){const kind=playbackRequest.dataset.rapPlaybackRequest;bookingForm(kind==="track"?"پیشنهاد آهنگ رپ برای فهرست مجاز":kind==="practice"?"تمرین لب‌خوانی با پلی‌بک رپ":"ضبط ویدئوی پلی‌بک رپ");return}const bloggerFilter=e.target.closest("[data-blogger-filter]");if(bloggerFilter){bloggerDirectoryPanel(bloggerFilter.dataset.bloggerFilter);return}const bloggerAction=e.target.closest("[data-blogger-action]");if(bloggerAction){if(bloggerAction.dataset.bloggerAction==="register")bloggerRegistrationPanel();else bookingForm("درخواست همکاری تبلیغاتی با بلاگرهای نیشابور");return}const openRapServices=e.target.closest("[data-open-rap-services]");if(openRapServices){meetingRapServicesPanel();return}const maleEntryAction=e.target.closest("[data-male-entry-action]");if(maleEntryAction){const action=maleEntryAction.dataset.maleEntryAction;if(action==="services"||action==="booking")showMaleSalonServices();else if(action==="back")$("detailBackButton").click();return}const favorite=e.target.closest("[data-favorite]");if(favorite){toggleFavorite(favorite.dataset.favorite);if(currentCategory)servicePanel(currentCategory);else accountPanel("favorites");return}const removeFavorite=e.target.closest("[data-remove-favorite]");if(removeFavorite){toggleFavorite(removeFavorite.dataset.removeFavorite);accountPanel("favorites");return}const pick=e.target.closest("[data-pick-service]");if(pick){bookingForm(pick.dataset.pickService);return}const salon=e.target.closest("[data-salon-service]");if(salon){bookingForm(salon.dataset.salonService);return}const maleSalon=e.target.closest("[data-male-salon-service]");if(maleSalon){bookingForm(maleSalon.dataset.maleSalonService);return}const maleSalonBooking=e.target.closest("[data-male-salon-booking]");if(maleSalonBooking){servicePanel(currentCategory);return}const salonBooking=e.target.closest("[data-salon-booking]");if(salonBooking){servicePanel(currentCategory);return}const photo=e.target.closest("[data-photo-service]");if(photo){bookingForm(photo.dataset.photoService);return}const mez=e.target.closest("[data-mezon-service]");if(mez){bookingForm(mez.dataset.mezonService);return}const hall=e.target.closest("[data-hall-service]");if(hall){bookingForm(hall.dataset.hallService);return}const dj=e.target.closest("[data-dj-service]");if(dj){bookingForm(dj.dataset.djService);return}const flower=e.target.closest("[data-flower-service]");if(flower){bookingForm(flower.dataset.flowerService);return}const flowerBooking=e.target.closest("[data-flower-booking]");if(flowerBooking){servicePanel(currentCategory);return}const raqs=e.target.closest("[data-raqs-service]");if(raqs){bookingForm(raqs.dataset.raqsService);return}const raqsBooking=e.target.closest("[data-raqs-booking]");if(raqsBooking){bookingForm("رزرو کلاس آنلاین");return}const tavalod=e.target.closest("[data-tavalod-service]");if(tavalod){bookingForm(tavalod.dataset.tavalodService);return}const tavalodBooking=e.target.closest("[data-tavalod-booking]");if(tavalodBooking){bookingForm("رزرو آنلاین تولد و دکوراسیون");return}const carRental=e.target.closest("[data-car-rental-service]");if(carRental){bookingForm(carRental.dataset.carRentalService);return}const carRentalBooking=e.target.closest("[data-car-rental-booking]");if(carRentalBooking){bookingForm("رزرو آنلاین اجاره خودرو");return}const account=e.target.closest("[data-open-account]");if(account){accountPanel(account.dataset.openAccount);return}const editAccount=e.target.closest("[data-account-edit]");if(editAccount){accountEditPanel();return}const wallet=e.target.closest("[data-account-wallet]");if(wallet){openPanel("کیف پول هماهنگ",`<div class="feature-empty"><strong>کیف پول هماهنگ</strong><p>جایگاه کیف پول در حساب آماده شده است. اتصال پرداخت، موجودی و تراکنش‌ها در مرحله بعدی فعال می‌شود؛ در حال حاضر موجودی یا تراکنش ساختگی نمایش داده نمی‌شود.</p></div>`);return}const partners=e.target.closest("[data-account-partners]");if(partners){partnerPanel();return}const reminders=e.target.closest("[data-account-reminders]");if(reminders){remindersPanel();return}const projects=e.target.closest("[data-account-projects]");if(projects){photoProjectPanel();return}const project=e.target.closest("[data-photo-project]");if(project){photoProjectPanel();return}const action=e.target.closest("[data-feature-action]");if(action){const a=action.dataset.featureAction;if(a==="scan")scanPanel();if(a==="account")accountPanel();if(a==="city")cityPanel();if(a==="services")servicePanel();if(a==="backup")backupPanel();if(a==="photo-project")photoProjectPanel();}});
 $("detailHashButton")?.addEventListener("click",()=>servicePanel(currentCategory));
 $("detailBackButton")?.addEventListener("click",()=>{if(window.history.state?.screen==="category")window.history.back();else{closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();}});
 // Search across every category and service, including categories not shown as image hotspots.
@@ -1409,7 +1760,272 @@ document.querySelectorAll("[data-picker-nav]").forEach(b=>b.addEventListener("cl
 
 // For categories without a dedicated artwork, the same service catalogue remains available.
 
-function remindersPanel(){const p=read(STORE.profile,{});openPanel("رزروها و یادآورهای تاریخ",`<p>این بخش مخصوص ثبت و پیگیری تاریخ تولد، سالگردها و قرارهای مهم است و از خدمات دکوراسیون جدا نگهداری می‌شود.</p><form id="reminderForm" class="feature-form"><label>عنوان یادآور<input name="title" required placeholder="مثلاً تولد، سالگرد ازدواج یا قرار رزرو"></label><label>تاریخ<input name="date" type="date" required></label><label>توضیحات<textarea name="note" placeholder="یادداشت دلخواه"></textarea></label><button class="feature-primary" type="submit">ذخیره یادآور</button></form><div id="reminderList" class="feature-list">${read("hamahang_reminders_v1",[]).map((r,i)=>`<div class="feature-row"><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.date)}</span><small>${escapeHtml(r.note||"")}</small></div>`).join("")||'<div class="feature-empty">هنوز یادآوری ثبت نشده است.</div>'}</div>`)}
+
+
+
+/* تقویم شمسی محلی هماهنگ؛ ذخیره‌سازی روی دستگاه و سازگار با یادآورهای قبلی */
+const calendarMonthNames=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const calendarTypeNames={birthday:"تولد",anniversary:"سالگرد",important:"روز مهم",appointment:"یادآور"};
+const calendarTypeIcons={birthday:"🎂",anniversary:"💍",important:"✦",appointment:"◷"};
+const calendarJalaliFormatter=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"});
+let calendarView=null,calendarSelectedISO="",calendarPreviousScreen=null;
+const calendarDayMs=86400000;
+function calendarFaNumber(value){return new Intl.NumberFormat("fa-IR").format(value)}
+function calendarDigits(value){return String(value).replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c)))}
+function calendarDateParts(date){
+  const found={};
+  for(const part of calendarJalaliFormatter.formatToParts(date)){
+    if(part.type==="year"||part.type==="month"||part.type==="day")found[part.type]=Number(part.value);
+  }
+  return {year:found.year,month:found.month,day:found.day};
+}
+function calendarUtcToday(){
+  const now=new Date();
+  return new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12));
+}
+function calendarIsoFromUtc(date){
+  return [date.getUTCFullYear(),String(date.getUTCMonth()+1).padStart(2,"0"),String(date.getUTCDate()).padStart(2,"0")].join("-");
+}
+function calendarUtcFromIso(iso){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso||"")))return null;
+  const [year,month,day]=iso.split("-").map(Number);
+  const date=new Date(Date.UTC(year,month-1,day,12));
+  return calendarIsoFromUtc(date)===iso?date:null;
+}
+function calendarJalaliMonthStart(year,month){
+  const estimate=new Date(Date.UTC(year+621,month+1,20,12));
+  for(let offset=-5;offset<=5;offset++){
+    const date=new Date(estimate.getTime()+offset*calendarDayMs);
+    const parts=calendarDateParts(date);
+    if(parts.year===year&&parts.month===month&&parts.day===1)return date;
+  }
+  return null;
+}
+function calendarJalaliToIso(year,month,day){
+  if(!Number.isInteger(year)||year<1200||year>1600||!Number.isInteger(month)||month<1||month>12||!Number.isInteger(day)||day<1||day>31)return null;
+  const start=calendarJalaliMonthStart(year,month);
+  if(!start)return null;
+  const date=new Date(start.getTime()+(day-1)*calendarDayMs);
+  const parts=calendarDateParts(date);
+  return parts.year===year&&parts.month===month&&parts.day===day?calendarIsoFromUtc(date):null;
+}
+function calendarParseJalaliDate(value){
+  const normalized=calendarDigits(value).trim().replace(/[.\-]/g,"/");
+  const match=normalized.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if(!match)return null;
+  return calendarJalaliToIso(Number(match[1]),Number(match[2]),Number(match[3]));
+}
+function calendarFormatJalali(iso){
+  const date=calendarUtcFromIso(iso);
+  if(!date)return "تاریخ نامعتبر";
+  const p=calendarDateParts(date);
+  return calendarFaNumber(p.day)+" "+calendarMonthNames[p.month-1]+" "+calendarFaNumber(p.year);
+}
+function calendarJalaliInputValue(iso){
+  const date=calendarUtcFromIso(iso);
+  if(!date)return "";
+  const p=calendarDateParts(date);
+  return calendarFaNumber(p.year)+"/"+calendarFaNumber(p.month).padStart(2,"۰")+"/"+calendarFaNumber(p.day).padStart(2,"۰");
+}
+function calendarMonthLength(year,month){
+  const start=calendarJalaliMonthStart(year,month);
+  const next=month===12?calendarJalaliMonthStart(year+1,1):calendarJalaliMonthStart(year,month+1);
+  return start&&next?Math.round((next-start)/calendarDayMs):0;
+}
+function calendarTodayIso(){return calendarIsoFromUtc(calendarUtcToday())}
+function calendarReadItems(){
+  const raw=read(STORE.reminders,[]);
+  let changed=false;
+  const items=[];
+  for(let i=0;i<raw.length;i++){
+    const item={...(raw[i]||{})};
+    if(!calendarUtcFromIso(item.date))continue;
+    if(!item.id){item.id="old-"+i+"-"+String(item.date).replace(/-/g,"");changed=true}
+    if(!item.type||!calendarTypeNames[item.type]){item.type="important";changed=true}
+    item.repeat=item.repeat===true||item.repeat==="yes"||item.repeat==="on";
+    items.push(item);
+  }
+  if(changed||items.length!==raw.length)write(STORE.reminders,items);
+  return items;
+}
+function calendarEventsForDay(year,month,day){
+  return calendarReadItems().filter(item=>{
+    const original=calendarDateParts(calendarUtcFromIso(item.date));
+    return item.repeat?(original.month===month&&original.day===day):(original.year===year&&original.month===month&&original.day===day);
+  });
+}
+function calendarNextDate(item,todayParts,todayIso){
+  if(!item.repeat)return item.date>=todayIso?item.date:null;
+  const original=calendarDateParts(calendarUtcFromIso(item.date));
+  let year=todayParts.year;
+  let next=calendarJalaliToIso(year,original.month,original.day);
+  if(!next&&original.month===12)next=calendarJalaliToIso(year,12,29);
+  if(!next)return null;
+  if(next<todayIso){
+    year++;
+    next=calendarJalaliToIso(year,original.month,original.day);
+    if(!next&&original.month===12)next=calendarJalaliToIso(year,12,29);
+  }
+  return next;
+}
+function calendarRenderEvent(item,actions=true){
+  const icon=calendarTypeIcons[item.type]||"✦";
+  const type=calendarTypeNames[item.type]||"مناسبت";
+  return `<article class="calendar-event-card">
+    <div class="calendar-event-icon" aria-hidden="true">${icon}</div>
+    <div class="calendar-event-copy"><strong>${escapeHtml(item.title||type)}</strong><small>${type}${item.repeat?" · تکرار سالانه":""}${item.note?" · "+escapeHtml(item.note):""}</small></div>
+    ${actions?`<div class="calendar-event-actions"><button type="button" data-calendar-edit="${escapeAttr(item.id)}" aria-label="ویرایش ${escapeAttr(item.title||type)}">ویرایش</button><button type="button" data-calendar-delete="${escapeAttr(item.id)}" aria-label="حذف ${escapeAttr(item.title||type)}">حذف</button></div>`:""}
+  </article>`;
+}
+function calendarRenderUpcoming(todayParts,todayIso){
+  const upcoming=calendarReadItems().map(item=>({...item,nextDate:calendarNextDate(item,todayParts,todayIso)})).filter(item=>item.nextDate).sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,5);
+  const box=$("calendarUpcoming");
+  if(!upcoming.length){box.innerHTML='<div class="calendar-empty-day">هنوز مناسبتی ثبت نشده است. اولین مناسبتت را اضافه کن.</div>';return}
+  box.innerHTML=upcoming.map(item=>{
+    const p=calendarDateParts(calendarUtcFromIso(item.nextDate));
+    return `<button type="button" class="calendar-upcoming-item" data-calendar-date="${item.nextDate}">
+      <span class="calendar-upcoming-date">${calendarFaNumber(p.day)}<br>${calendarMonthNames[p.month-1]}</span>
+      <span class="calendar-upcoming-copy"><strong>${escapeHtml(item.title||calendarTypeNames[item.type]||"مناسبت")}</strong><small>${calendarTypeNames[item.type]||"مناسبت"}${item.repeat?" · سالانه":""}</small></span>
+      <span aria-hidden="true">‹</span>
+    </button>`;
+  }).join("");
+}
+function calendarRender(){
+  if(!calendarView)return;
+  const todayIso=calendarTodayIso();
+  const todayParts=calendarDateParts(calendarUtcFromIso(todayIso));
+  const monthStart=calendarJalaliMonthStart(calendarView.year,calendarView.month);
+  const daysInMonth=calendarMonthLength(calendarView.year,calendarView.month);
+  if(!monthStart||!daysInMonth)return;
+  const startOffset=(monthStart.getUTCDay()+1)%7;
+  const cells=Math.ceil((startOffset+daysInMonth)/7)*7;
+  const eventDaySet=new Set();
+  for(let day=1;day<=daysInMonth;day++){
+    if(calendarEventsForDay(calendarView.year,calendarView.month,day).length)eventDaySet.add(day);
+  }
+  const monthTitle=calendarMonthNames[calendarView.month-1]+" "+calendarFaNumber(calendarView.year);
+  $("calendarMonthTitle").innerHTML=monthTitle+'<small>تقویم خورشیدی</small>';
+  $("calendarTodayLabel").textContent="امروز · "+calendarFormatJalali(todayIso);
+  $("calendarTodaySub").textContent="تاریخ‌ها بر پایه تقویم شمسی";
+  $("calendarMonthCount").textContent=calendarFaNumber(eventDaySet.size)+" روز دارای مناسبت";
+  let daysHtml="";
+  for(let index=0;index<cells;index++){
+    const day=index-startOffset+1;
+    if(day<1||day>daysInMonth){daysHtml+='<span class="calendar-day-empty" aria-hidden="true"></span>';continue}
+    const iso=calendarJalaliToIso(calendarView.year,calendarView.month,day);
+    const classes=["calendar-day"];
+    if(iso===todayIso)classes.push("is-today");
+    if(iso===calendarSelectedISO)classes.push("is-selected");
+    if(eventDaySet.has(day))classes.push("has-event");
+    const count=calendarEventsForDay(calendarView.year,calendarView.month,day).length;
+    daysHtml+=`<button type="button" class="${classes.join(" ")}" data-calendar-date="${iso}" aria-label="${calendarFaNumber(day)} ${calendarMonthNames[calendarView.month-1]}${count?"، "+calendarFaNumber(count)+" مناسبت":""}"><span>${calendarFaNumber(day)}</span></button>`;
+  }
+  $("calendarDays").innerHTML=daysHtml;
+  const selectedDate=calendarUtcFromIso(calendarSelectedISO)||monthStart;
+  const selectedParts=calendarDateParts(selectedDate);
+  $("calendarSelectedTitle").textContent="مناسبت‌های "+calendarFormatJalali(calendarSelectedISO);
+  const selectedEvents=calendarEventsForDay(selectedParts.year,selectedParts.month,selectedParts.day);
+  $("calendarSelectedEvents").innerHTML=selectedEvents.length?selectedEvents.map(x=>calendarRenderEvent(x,true)).join(""):'<div class="calendar-empty-day">برای این روز هنوز مناسبتی ثبت نشده است.</div>';
+  calendarRenderUpcoming(todayParts,todayIso);
+}
+function calendarShiftMonth(delta){
+  const total=calendarView.year*12+(calendarView.month-1)+delta;
+  calendarView={year:Math.floor(total/12),month:(total%12+12)%12+1};
+  calendarSelectedISO=calendarJalaliToIso(calendarView.year,calendarView.month,1);
+  calendarRender();
+}
+function openCalendar(){
+  const now=calendarDateParts(calendarUtcToday());
+  calendarView={year:now.year,month:now.month};
+  calendarSelectedISO=calendarTodayIso();
+  calendarPreviousScreen=artwork.style.display!=="none"?artwork:(home.style.display!=="none"?home:artwork);
+  showScreen(calendarScreen);
+  calendarRender();
+  $("calendarStage").scrollTop=0;
+  if(window.history.state?.screen!=="calendar")window.history.pushState({screen:"calendar"},"");
+}
+function closeCalendar(){
+  if(window.history.state?.screen==="calendar")window.history.back();
+  else showScreen(calendarPreviousScreen||artwork);
+}
+function openCalendarEventForm(existingId=null){
+  const existing=existingId?calendarReadItems().find(item=>item.id===existingId):null;
+  const initialDate=existing?calendarJalaliInputValue(existing.date):calendarJalaliInputValue(calendarSelectedISO||calendarTodayIso());
+  const defaultType=existing?.type||"important";
+  const repeat=existing?existing.repeat:(defaultType==="birthday"||defaultType==="anniversary");
+  openPanel(existing?"ویرایش مناسبت":"ثبت مناسبت جدید",`
+    <p class="calendar-form-note">تاریخ را به شمسی وارد کن. تولدها و سالگردها می‌توانند هر سال تکرار شوند.</p>
+    <form id="calendarEventForm" class="feature-form">
+      <input type="hidden" name="id" value="${escapeAttr(existing?.id||"")}">
+      <label>عنوان مناسبت<input name="title" required maxlength="70" value="${escapeAttr(existing?.title||"")}" placeholder="مثلاً تولد مادر"></label>
+      <div class="calendar-form-row">
+        <label>نوع مناسبت<select name="type">
+          <option value="birthday" ${defaultType==="birthday"?"selected":""}>تولد</option>
+          <option value="anniversary" ${defaultType==="anniversary"?"selected":""}>سالگرد</option>
+          <option value="important" ${defaultType==="important"?"selected":""}>روز مهم</option>
+          <option value="appointment" ${defaultType==="appointment"?"selected":""}>یادآور یا قرار</option>
+        </select></label>
+        <label>تاریخ شمسی<input name="date" required inputmode="numeric" value="${escapeAttr(initialDate)}" placeholder="۱۴۰۵/۰۹/۳۰"></label>
+      </div>
+      <div id="calendarDateValidation" class="calendar-validation">تاریخ شمسی معتبر وارد کن؛ نمونه: ۱۴۰۵/۰۹/۳۰</div>
+      <label class="calendar-repeat-row"><input type="checkbox" name="repeat" ${repeat?"checked":""}><span>تکرار سالانه (برای تولد و سالگرد)</span></label>
+      <label>یادداشت اختیاری<textarea name="note" rows="3" placeholder="توضیحات یا یادآوری دلخواه">${escapeHtml(existing?.note||"")}</textarea></label>
+      <button class="feature-primary" type="submit">${existing?"ذخیره ویرایش":"ثبت در تقویم"}</button>
+    </form>`);
+  const typeSelect=$("featureBody").querySelector('[name="type"]');
+  const repeatCheck=$("featureBody").querySelector('[name="repeat"]');
+  typeSelect?.addEventListener("change",()=>{repeatCheck.checked=typeSelect.value==="birthday"||typeSelect.value==="anniversary"});
+}
+function calendarHandleFormSubmit(event){
+  const form=event.target;
+  if(form.id!=="calendarEventForm")return;
+  event.preventDefault();
+  const data=Object.fromEntries(new FormData(form).entries());
+  const date=calendarParseJalaliDate(data.date);
+  if(!date){$("calendarDateValidation").style.display="block";form.elements.date.focus();return}
+  const items=calendarReadItems();
+  const record={
+    id:data.id||"event-"+Date.now().toString(36),
+    title:String(data.title||"").trim(),
+    type:calendarTypeNames[data.type]?data.type:"important",
+    date,
+    note:String(data.note||"").trim(),
+    repeat:form.elements.repeat.checked&&(data.type==="birthday"||data.type==="anniversary"),
+    updatedAt:new Date().toISOString()
+  };
+  if(!record.title)return;
+  const index=items.findIndex(item=>item.id===record.id);
+  if(index>=0)items[index]=record;else items.unshift({...record,createdAt:new Date().toISOString()});
+  write(STORE.reminders,items);
+  calendarSelectedISO=date;
+  const savedParts=calendarDateParts(calendarUtcFromIso(date));
+  calendarView={year:savedParts.year,month:savedParts.month};
+  closePanel();
+  calendarRender();
+}
+function calendarDeleteEvent(id){
+  const items=calendarReadItems();
+  const event=items.find(item=>item.id===id);
+  if(!event)return;
+  if(!window.confirm("این مناسبت از تقویم حذف شود؟"))return;
+  write(STORE.reminders,items.filter(item=>item.id!==id));
+  calendarRender();
+}
+calendarScreen.addEventListener("click",event=>{
+  const dateButton=event.target.closest("[data-calendar-date]");
+  if(dateButton){const iso=dateButton.dataset.calendarDate;if(calendarUtcFromIso(iso)){calendarSelectedISO=iso;const p=calendarDateParts(calendarUtcFromIso(iso));calendarView={year:p.year,month:p.month};calendarRender()}return}
+  if(event.target.closest("[data-calendar-prev]")){calendarShiftMonth(-1);return}
+  if(event.target.closest("[data-calendar-next]")){calendarShiftMonth(1);return}
+  if(event.target.closest("[data-calendar-today]")){const today=calendarDateParts(calendarUtcToday());calendarView={year:today.year,month:today.month};calendarSelectedISO=calendarTodayIso();calendarRender();return}
+  if(event.target.closest("[data-calendar-back]")){closeCalendar();return}
+  if(event.target.closest("[data-calendar-add]")){openCalendarEventForm();return}
+  const edit=event.target.closest("[data-calendar-edit]");
+  if(edit){openCalendarEventForm(edit.dataset.calendarEdit);return}
+  const remove=event.target.closest("[data-calendar-delete]");
+  if(remove){calendarDeleteEvent(remove.dataset.calendarDelete);return}
+});
+$("featureBody").addEventListener("submit",calendarHandleFormSubmit);
+function remindersPanel(){openCalendar()}
 
 function accountPanel(tab="profile"){
  const p=read(STORE.profile,{}),req=read(STORE.requests,[]),fav=read(STORE.favorites,[]);
