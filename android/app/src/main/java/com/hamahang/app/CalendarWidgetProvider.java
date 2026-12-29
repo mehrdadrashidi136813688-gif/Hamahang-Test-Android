@@ -1,0 +1,5 @@
+package com.hamahang.app;
+import android.appwidget.*;import android.app.*;import android.content.*;import android.widget.*;import java.util.*;
+public class CalendarWidgetProvider extends AppWidgetProvider{
+ public void onUpdate(Context c,AppWidgetManager m,int[] ids){int[] d=CalendarActivity.todayJalali();String[] n={"فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"};for(int id:ids){RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.calendar_widget);v.setTextViewText(R.id.widget_date,String.valueOf(d[2]));v.setTextViewText(R.id.widget_month,n[d[1]-1]+" "+d[0]);Intent i=new Intent(c,CalendarActivity.class);PendingIntent p=PendingIntent.getActivity(c,id,i,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);v.setOnClickPendingIntent(R.id.widget_date,p);v.setOnClickPendingIntent(R.id.widget_month,p);m.updateAppWidget(id,v);}}
+}
