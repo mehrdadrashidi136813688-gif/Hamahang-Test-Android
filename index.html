@@ -1396,21 +1396,6 @@ function meetingRapPanel(){
   '</div>';
   openPanel("میتینگ رپ | هماهنگ",html);
 }
-function meetingRapPanel(){
-  const html='<div class="meeting-rap-gallery" aria-label="دو صفحهٔ میتینگ رپ با امکان ورق‌زدن">'+
-    '<section class="meeting-rap-page" style="--poster-bg:url(\\'assets/meeting-rap-entry.webp\\')">'+
-      '<img src="assets/meeting-rap-entry.webp" alt="ورودی میتینگ رپ هماهنگ">'+
-      '<button type="button" class="meeting-rap-cta" data-open-rap-services>مشاهده خدمات و گزینه‌های میتینگ رپ</button>'+
-      '<span class="meeting-rap-hint">برای دیدن طرح دوم، صفحه را به چپ بکش</span>'+
-    '</section>'+
-    '<section class="meeting-rap-page" style="--poster-bg:url(\\'assets/meeting-rap-studio.webp\\')">'+
-      '<img src="assets/meeting-rap-studio.webp" alt="صفحهٔ استودیویی میتینگ رپ">'+
-      '<button type="button" class="meeting-rap-cta" data-open-rap-playback="1">ورود به پلی‌بک و ابزارهای اجرا</button>'+
-      '<span class="meeting-rap-hint">صفحهٔ دوم · استودیو و انتخاب بیت</span>'+
-    '</section>'+
-  '</div>';
-  openPanel("میتینگ رپ | هماهنگ",html);
-}
 function freeServicesPanel(category=currentCategory){
   if(!category)return;
   openPanel("خدمات رایگان",
