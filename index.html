@@ -145,8 +145,22 @@ button{cursor:pointer}
 .raqs-page .raqs-services-hotspots button:nth-child(6){left:67.2%;top:75.3%;width:31%;height:13.5%;}
 /* رزرو آنلاین در سمت راست، بالای کارت‌ها */
 .raqs-page .raqs-services-hotspots button:nth-child(7){left:68%;top:44.2%;width:30%;height:15.2%;}
-.raqs-page .raqs-bottom-nav{position:absolute;z-index:10;left:0;right:0;bottom:0;height:9.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;}
-.raqs-page .raqs-bottom-nav button{border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;}
+.raqs-page .raqs-bottom-nav{
+  position:absolute;z-index:25;left:0;right:0;bottom:0;height:10.4%;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));direction:rtl;
+  padding:0 2px env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,#123b88f5 0%,#08245ffb 100%);
+  border-top:1px solid #78b7ff;box-shadow:0 -5px 18px #041332aa;
+}
+.raqs-page .raqs-bottom-nav button{
+  min-width:0;border:0;padding:3px 1px;margin:0;background:transparent;
+  color:#ffe4a0;opacity:1;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;touch-action:manipulation;
+}
+.raqs-page .raqs-bottom-nav button span{font-size:clamp(18px,5vw,25px);line-height:1;color:inherit;}
+.raqs-page .raqs-bottom-nav button small{font-size:clamp(8px,2.2vw,10px);line-height:1.3;color:inherit;white-space:nowrap;}
+.raqs-page .raqs-bottom-nav button:active{background:#ffffff18;}
+.raqs-page .raqs-bottom-nav button:focus-visible{outline:2px solid #fff1be;background:#ffffff20;}
 
 /* صفحه اجاره خودرو و خدمات؛ شش کارت تصویری و رزرو */
 .car-rental-services-hotspots{display:none;}
@@ -1114,7 +1128,7 @@ button{cursor:pointer}
     <section class="browse-stage category-picker-stage" id="categoryCarouselStage" aria-label="گالری دسته‌بندی خدمات">
       <div class="carousel-top"><button type="button" id="carouselBack" aria-label="بازگشت به خانه">‹</button><span>دسته‌بندی خدمات هماهنگ</span><small id="carouselCounter">۱ از ۲۰</small></div>
       <div class="category-carousel" id="categoryCarousel" role="group" aria-label="برای دیدن تصاویر بعدی به چپ یا راست بکشید">
-        <img id="categoryCarouselImage" src="assets/7.webp" alt="تالار و باغ" draggable="false">
+        <img id="categoryCarouselImage" src="assets/1.jpg" alt="مزون و لباس عروس و داماد" draggable="false">
         <div id="carouselPlaceholder" class="carousel-placeholder" hidden><span id="carouselPlaceholderEmoji">✨</span><strong id="carouselPlaceholderTitle"></strong><small>برای مشاهده خدمات لمس کن</small></div>
         <button type="button" id="openCarouselCategory" class="carousel-image-hit" aria-label="ورود به خدمات این تصویر"></button>
         <div class="category-carousel-nav" aria-label="منوی پایین دسته‌بندی">
@@ -1308,11 +1322,11 @@ button{cursor:pointer}
   <button type="button" data-raqs-booking="1" aria-label="رزرو کلاس آنلاین"></button>
 </div>
 <div class="raqs-bottom-nav" aria-label="منوی پایین صفحه کلاس رقص">
-  <button type="button" data-nav="home" aria-label="خانه"></button>
-  <button type="button" data-nav="categories" aria-label="دسته‌بندی"></button>
-  <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"></button>
-  <button type="button" data-nav="requests" aria-label="رزروها"></button>
-  <button type="button" data-nav="profile" aria-label="پروفایل"></button>
+  <button type="button" data-nav="home" aria-label="خانه"><span>⌂</span><small>خانه</small></button>
+  <button type="button" data-nav="categories" aria-label="دسته‌بندی"><span>▦</span><small>دسته‌بندی</small></button>
+  <button type="button" data-nav="favorites" aria-label="علاقه‌مندی‌ها"><span>♡</span><small>علاقه‌مندی‌ها</small></button>
+  <button type="button" data-nav="requests" aria-label="رزروها"><span>▣</span><small>رزروها</small></button>
+  <button type="button" data-nav="profile" aria-label="حساب من"><span>♙</span><small>حساب من</small></button>
 </div>
 
 <div class="car-rental-services-hotspots" aria-label="انتخاب خدمات اجاره خودرو">
@@ -1439,10 +1453,10 @@ const categories=[
  {name:"خدمات رایگان",emoji:"💝",desc:"سلام بلاگر، میتینگ رپ و خدمات رایگان موسیقی و هنر",image:"assets/salam-blogger.webp"}
 ];
 // این سه صفحه فعلاً از مرور دسته‌بندی کنار گذاشته شده‌اند؛ داده‌های خدمات برای استفاده‌های دیگر باقی می‌ماند.
-const temporarilyHiddenCategoryNames=new Set(["کوهنوردی و طبیعت‌گردی","سایر خدمات و امکانات","خدمات رایگان"]);
+const temporarilyHiddenCategoryNames=new Set(["تالار و باغ","کوهنوردی و طبیعت‌گردی","سایر خدمات و امکانات","خدمات رایگان"]);
 // صفحه آموزش موسیقی را کنار دسته موسیقی نگه می‌داریم تا دفتر آهنگ، تیونر و استودیو دوباره در دسترس باشند.
-const carouselOrder=["تالار و باغ","مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی","آموزش موسیقی"];
-carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(c=>c&&!temporarilyHiddenCategoryNames.has(c.name)),...categories.filter(c=>!carouselOrder.includes(c.name)&&!temporarilyHiddenCategoryNames.has(c.name))].map(c=>({name:c.name,image:c.name==="تالار و باغ"?"assets/7.webp":({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","آموزش موسیقی":"assets/music-entry-fullscreen.png","کلاس رقص":"assets/raqs-services.png","آرایشگاه مردانه":"assets/arayeshgahemardane.png"}[c.name]||c.image||"assets/home-main.jpg"),emoji:c.emoji,desc:c.desc}));
+const carouselOrder=["مزون و لباس عروس و داماد","آرایشگاه زنانه","عکاسی و فیلم‌برداری","گل‌آرایی و ماشین عروس","موسیقی، خواننده و دی‌جی","کلاس رقص","آموزش موسیقی"];
+carouselCategories=[...carouselOrder.map(n=>categories.find(c=>c.name===n)).filter(c=>c&&!temporarilyHiddenCategoryNames.has(c.name)),...categories.filter(c=>!carouselOrder.includes(c.name)&&!temporarilyHiddenCategoryNames.has(c.name))].map(c=>({name:c.name,image:({"مزون و لباس عروس و داماد":"assets/1.jpg","آرایشگاه زنانه":"assets/2.jpg","عکاسی و فیلم‌برداری":"assets/3.jpg","گل‌آرایی و ماشین عروس":"assets/4.jpg","سفره عقد":"assets/5.jpg","موسیقی، خواننده و دی‌جی":"assets/6.jpg","آموزش موسیقی":"assets/music-entry-fullscreen.png","کلاس رقص":"assets/raqs-services.png","آرایشگاه مردانه":"assets/arayeshgahemardane.png"}[c.name]||c.image||"assets/home-main.jpg"),emoji:c.emoji,desc:c.desc}));
 
 const services={
  "تالار و باغ":["اجاره باغ و تالار","رزرو و هماهنگی مراسم","چیدمان سفره عقد","گل‌آرایی و بادکنک‌آرایی","میز و صندلی و تشریفات","سالن عقد و محضر","پارکینگ و امکانات رفاهی"],
