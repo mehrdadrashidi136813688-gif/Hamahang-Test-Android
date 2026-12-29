@@ -5,6 +5,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -40,6 +41,7 @@ public class MainActivity extends Activity {
     private static final String LOCAL_ASSET_URL = "https://" + APP_ASSET_HOST + "/assets/index.html";
 
     private WebView webView;
+    private int initialRequestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
     private volatile boolean legacyMigrationMode = true;
     private String legacyStorageJson;
     private PermissionRequest pendingMediaRequest;
@@ -50,6 +52,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        initialRequestedOrientation = getRequestedOrientation();
         applyImmersiveMode();
 
         webView = new WebView(this);
@@ -418,6 +421,20 @@ public class MainActivity extends Activity {
     }
 
     public final class HamahangNativeBridge {
+        @android.webkit.JavascriptInterface
+        public void setStudioOrientation(boolean landscape) {
+            runOnUiThread(() -> {
+                WebView current = webView;
+                if (current == null) return;
+                String currentUrl = current.getUrl();
+                if (currentUrl == null || !isLocalAssetUrl(Uri.parse(currentUrl))) return;
+                int requested = landscape
+                        ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                        : initialRequestedOrientation;
+                setRequestedOrientation(requested);
+            });
+        }
+
         @android.webkit.JavascriptInterface
         public void saveBackup(String fileName, String mimeType, String base64Content) {
             runOnUiThread(() -> {
