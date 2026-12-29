@@ -919,6 +919,26 @@ button{cursor:pointer}
 .music-tuner-privacy{margin:0;color:#bfaecb;font-size:9px;line-height:1.9}
 @media(min-width:420px){.music-tuner-card{padding:15px}.music-tuner-note{font-size:76px}}
 
+
+/* Full-screen Salam Blogger entry: poster stays full-height, service choices remain tappable. */
+#featurePanel.free-services-fullscreen{padding:0;place-items:stretch;backdrop-filter:none;background:#08040df2;}
+#featurePanel.free-services-fullscreen .feature-card{position:relative;width:100vw;height:100dvh;max-height:100dvh;max-width:none;overflow:hidden;border:0;border-radius:0;padding:0;box-shadow:none;}
+#featurePanel.free-services-fullscreen .feature-head{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;z-index:5;display:flex;border:0;margin:0;padding:0;align-items:center;}
+#featurePanel.free-services-fullscreen .feature-head>div{padding:8px 12px;border-radius:14px;background:#130a1bc9;backdrop-filter:blur(8px);}
+#featurePanel.free-services-fullscreen .feature-head small{display:none;}
+#featurePanel.free-services-fullscreen .feature-head h2{margin:0;color:#ffe6a0;font-size:15px;text-shadow:0 2px 8px #000;}
+#featurePanel.free-services-fullscreen .feature-close{min-width:82px;background:#1a1025e8;border-color:#e0bd72;color:#ffe6a0;}
+#featurePanel.free-services-fullscreen .feature-body{position:absolute;inset:0;height:100%;overflow:hidden;padding:0;}
+.free-services-hero{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;background:#12091e;}
+.free-services-hero::before{content:"";position:absolute;inset:-18px;background:url("assets/salam-blogger.webp") center/cover no-repeat;filter:blur(20px);opacity:.68;transform:scale(1.05);z-index:-1;}
+.free-services-hero .free-service-poster{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;display:block;margin:0;border:0;border-radius:0;background:transparent;}
+.free-services-choices{position:absolute;z-index:3;left:0;right:0;bottom:calc(15px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr;gap:9px;padding:12px clamp(14px,4vw,26px);background:linear-gradient(180deg,transparent,#100719aa 18%,#100719dd 100%);}
+.free-services-choices .free-service-card{min-height:62px;padding:9px 13px;border-radius:16px;background:linear-gradient(145deg,#4a1468ef,#1a0d2bef);box-shadow:0 7px 20px #0008;}
+.free-services-choices .free-service-card .free-icon{width:42px;height:42px;font-size:22px;border-radius:13px;}
+.free-services-choices .free-service-card strong{font-size:13px;}
+.free-services-choices .free-service-card small{font-size:9px;line-height:1.55;}
+@media(min-height:760px){.free-services-choices{gap:12px}.free-services-choices .free-service-card{min-height:72px;padding:12px 16px;}}
+
 </style>
 </head>
 <body>
@@ -1375,11 +1395,11 @@ $("detailBackButton")?.addEventListener("click",()=>{
   else{closePanel();showScreen(detailPreviousScreen||home);if((detailPreviousScreen||home)===home)renderCategoryCarousel();}
 });
 const featurePanelHistory=[];
-function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}panel.classList.toggle("meeting-rap-fullscreen",title==="میتینگ رپ | هماهنگ");$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
-function backPanel(){stopScanner();stopMusicTuner();const previous=featurePanelHistory.pop();if(previous){$("featurePanel").classList.toggle("meeting-rap-fullscreen",previous.title==="میتینگ رپ | هماهنگ");$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").classList.remove("meeting-rap-fullscreen");$("featurePanel").hidden=true}}
+function openPanel(title,html){const panel=$("featurePanel");if(!panel.hidden){featurePanelHistory.push({title:$("featureTitle").textContent,html:$("featureBody").innerHTML,scroll:$("featurePanel").scrollTop})}else{featurePanelHistory.length=0}panel.classList.toggle("meeting-rap-fullscreen",title==="میتینگ رپ | هماهنگ");panel.classList.toggle("free-services-fullscreen",title==="خدمات رایگان | هماهنگ");$("featureTitle").textContent=title;$("featureBody").innerHTML=html;panel.hidden=false;panel.scrollTop=0}
+function backPanel(){stopScanner();stopMusicTuner();const previous=featurePanelHistory.pop();if(previous){$("featurePanel").classList.toggle("meeting-rap-fullscreen",previous.title==="میتینگ رپ | هماهنگ");$("featurePanel").classList.toggle("free-services-fullscreen",previous.title==="خدمات رایگان | هماهنگ");$("featureTitle").textContent=previous.title;$("featureBody").innerHTML=previous.html;$("featurePanel").hidden=false;$("featurePanel").scrollTop=previous.scroll||0}else{$("featurePanel").classList.remove("meeting-rap-fullscreen","free-services-fullscreen");$("featurePanel").hidden=true}}
 function contactPanel(){openPanel("ارتباط با هماهنگ",`<p>برای پیگیری یا ارسال پیام، اطلاعات زیر را تکمیل کن. پیام فعلاً روی همین دستگاه ذخیره می‌شود و به‌صورت اینترنتی ارسال نخواهد شد.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="پیام به هماهنگ"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>موضوع و پیام<textarea name="note" required placeholder="پیامت را بنویس..."></textarea></label><button class="feature-primary" type="submit">ذخیره پیام</button></form>`)}
 function partnerPanel(){openPanel("جذب همکار در هماهنگ",`<p>اگر ارائه‌دهنده خدمات، صاحب کسب‌وکار یا برگزارکننده رویداد هستی، درخواست همکاری خودت را ثبت کن. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p><form class="feature-form" id="quickInquiryForm" data-inquiry-type="درخواست همکاری"><label>نام و نام خانوادگی<input name="name" required placeholder="نام شما"></label><label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره تماس"></label><label>نام کسب‌وکار یا تخصص<input name="business" placeholder="نام مجموعه یا تخصص"></label><label>توضیحات<textarea name="note" placeholder="زمینه همکاری و توضیحات..."></textarea></label><button class="feature-primary" type="submit">ذخیره درخواست همکاری</button></form>`)}
-function closePanel(){stopScanner();stopMusicTuner();featurePanelHistory.length=0;$("featurePanel").classList.remove("meeting-rap-fullscreen");$("featurePanel").hidden=true}
+function closePanel(){stopScanner();stopMusicTuner();featurePanelHistory.length=0;$("featurePanel").classList.remove("meeting-rap-fullscreen","free-services-fullscreen");$("featurePanel").hidden=true}
 $("featureClose").addEventListener("click",backPanel);$("featurePanel").addEventListener("click",e=>{if(e.target.id==="featurePanel")closePanel()});
 function meetingRapPanel(){
   const html='<div class="meeting-rap-gallery" aria-label="دو صفحهٔ میتینگ رپ با امکان ورق‌زدن">'+
@@ -1398,12 +1418,13 @@ function meetingRapPanel(){
 }
 function freeServicesPanel(category=currentCategory){
   if(!category)return;
-  openPanel("خدمات رایگان",
-    '<img class="free-service-poster" src="assets/salam-blogger.webp" alt="سلام بلاگر هماهنگ نیشابور">'+
-    "<p>دو مسیر اصلی خدمات رایگان هماهنگ؛ یکی برای جامعه موسیقی و رپ، و دیگری برای دیده‌شدن و همکاری بلاگرهای نیشابور.</p>"+
-    '<div class="free-service-grid">'+
-      '<button type="button" class="free-service-card" data-open-free-service="rap"><span class="free-icon">🎙️</span><span><strong>میتینگ رپ</strong><small>خرید و فروش تکست، همکاری و فیت، تمرین، ضبط، فضای عمومی و خصوصی، پلی‌بک و لب‌خوانی</small></span><span class="free-arrow">‹</span></button>'+
-      '<button type="button" class="free-service-card" data-open-free-service="blogger"><span class="free-icon">📱</span><span><strong>سلام بلاگر</strong><small>معرفی بلاگرهای نیشابور، دسته‌بندی موضوعی و ثبت درخواست اضافه‌شدن به فهرست</small></span><span class="free-arrow">‹</span></button>'+
+  openPanel("خدمات رایگان | هماهنگ",
+    '<div class="free-services-hero">'+
+      '<img class="free-service-poster" src="assets/salam-blogger.webp" alt="پوستر تمام‌صفحه سلام بلاگر هماهنگ">'+
+      '<div class="free-services-choices" aria-label="انتخاب خدمات رایگان">'+
+        '<button type="button" class="free-service-card" data-open-free-service="rap"><span class="free-icon">🎙️</span><span><strong>میتینگ رپ</strong><small>خرید و فروش تکست، همکاری و فیت، تمرین، ضبط، پلی‌بک و لب‌خوانی</small></span><span class="free-arrow">‹</span></button>'+
+        '<button type="button" class="free-service-card" data-open-free-service="blogger"><span class="free-icon">📱</span><span><strong>سلام بلاگر</strong><small>معرفی بلاگرهای نیشابور، دسته‌بندی موضوعی و ثبت درخواست همکاری</small></span><span class="free-arrow">‹</span></button>'+
+      '</div>'+
     '</div>');
 }
 function meetingRapServicesPanel(){
