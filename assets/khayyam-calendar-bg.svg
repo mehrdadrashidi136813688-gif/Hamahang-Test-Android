@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="854" viewBox="0 0 480 854">
+<title>تصویرسازی آرامگاه خیام برای تقویم هماهنگ</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#110b28"/><stop offset=".48" stop-color="#38245a"/><stop offset=".78" stop-color="#8a526c"/><stop offset="1" stop-color="#21142f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f8cb83" stop-opacity=".62"/><stop offset="1" stop-color="#f8cb83" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#fff0ca"/><stop offset=".48" stop-color="#bca987"/><stop offset="1" stop-color="#55455d"/></linearGradient>
+ <linearGradient id="tile" x2="1" y2="1"><stop stop-color="#4cc5bd"/><stop offset=".5" stop-color="#164b64"/><stop offset="1" stop-color="#123348"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#38264c"/><stop offset="1" stop-color="#120c22"/></linearGradient>
+ <pattern id="ornament" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 1 32 17 17 33 2 17Z M17 8 25 17 17 26 9 17Z" fill="none" stroke="#d7bb79" stroke-width="1.1" opacity=".8"/><circle cx="17" cy="17" r="2" fill="#f3d9a1"/></pattern>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#130d24" stop-opacity=".02"/><stop offset=".55" stop-color="#160d2b" stop-opacity=".18"/><stop offset="1" stop-color="#100a20" stop-opacity=".94"/></linearGradient>
+</defs>
+<rect width="480" height="854" fill="url(#sky)"/>
+<circle cx="238" cy="250" r="220" fill="url(#glow)"/>
+<g fill="#f5d89c" opacity=".7"><circle cx="57" cy="88" r="2"/><circle cx="115" cy="145" r="1.5"/><circle cx="386" cy="92" r="2"/><circle cx="432" cy="185" r="1.4"/><circle cx="312" cy="55" r="1.2"/><circle cx="196" cy="71" r="1.4"/><circle cx="28" cy="229" r="1.2"/></g>
+<path d="M0 400Q90 340 165 390T330 378T480 390V650H0Z" fill="#231a3a" opacity=".76"/>
+<path d="M0 465Q78 420 150 458T300 447T480 455V680H0Z" fill="#19263c" opacity=".65"/>
+<g opacity=".82" fill="#101729"><path d="M34 510 54 335 67 510Z"/><path d="M24 430 55 360 85 430Z"/><path d="M404 520 428 310 444 520Z"/><path d="M390 422 429 340 462 422Z"/></g>
+<!-- garden lamps and cypress silhouettes -->
+<g fill="#11172b"><path d="M18 685Q38 570 59 685Z"/><path d="M9 630Q37 530 68 630Z"/><path d="M410 700Q438 560 462 700Z"/><path d="M398 640Q436 525 472 640Z"/></g>
+<!-- distant garden lights -->
+<g fill="#f7cf8b"><circle cx="72" cy="642" r="4"/><circle cx="409" cy="638" r="4"/><circle cx="112" cy="682" r="3"/><circle cx="370" cy="680" r="3"/></g>
+<!-- Khayyam-inspired interlaced mausoleum -->
+<ellipse cx="240" cy="705" rx="190" ry="28" fill="#0c1020" opacity=".65"/>
+<path d="M118 690 240 118 362 690Z" fill="#122d43" opacity=".38"/>
+<path d="M142 682 240 190 338 682Z" fill="url(#tile)" opacity=".8"/>
+<path d="M142 682 240 190 338 682Z" fill="url(#ornament)" opacity=".56"/>
+<g fill="none" stroke="url(#stone)" stroke-width="19" stroke-linecap="square" stroke-linejoin="round">
+ <path d="M91 697 240 116 389 697"/>
+ <path d="M389 697 240 116 91 697"/>
+ <path d="M132 697 240 208 348 697"/>
+ <path d="M348 697 240 208 132 697"/>
+</g>
+<g fill="none" stroke="#edd8ae" stroke-width="4" opacity=".9">
+ <path d="M91 697 240 116 389 697"/>
+ <path d="M389 697 240 116 91 697"/>
+ <path d="M132 697 240 208 348 697"/>
+ <path d="M348 697 240 208 132 697"/>
+</g>
+<!-- turquoise inscription panels -->
+<g fill="url(#tile)" stroke="#d4b77a" stroke-width="2">
+ <path d="M147 657 207 303 228 253 190 653Z"/>
+ <path d="M252 253 273 303 333 657 290 653Z"/>
+ <path d="M216 260 240 169 264 260 240 301Z"/>
+</g>
+<g fill="url(#ornament)" opacity=".9"><path d="M147 657 207 303 228 253 190 653Z"/><path d="M252 253 273 303 333 657 290 653Z"/></g>
+<path d="M180 691H300" stroke="#f1d7a3" stroke-width="6" stroke-linecap="round"/>
+<path d="M205 708H275" stroke="#d4b77a" stroke-width="3" opacity=".7"/>
+<!-- low garden flowers -->
+<g fill="#d58caa" opacity=".88"><circle cx="39" cy="714" r="7"/><circle cx="55" cy="705" r="6"/><circle cx="73" cy="718" r="8"/><circle cx="395" cy="715" r="7"/><circle cx="418" cy="703" r="7"/><circle cx="440" cy="718" r="8"/></g>
+<g fill="#eacb85"><circle cx="39" cy="714" r="2"/><circle cx="55" cy="705" r="2"/><circle cx="73" cy="718" r="2"/><circle cx="395" cy="715" r="2"/><circle cx="418" cy="703" r="2"/><circle cx="440" cy="718" r="2"/></g>
+<path d="M0 716Q120 690 240 725T480 716V854H0Z" fill="url(#ground)"/>
+<path d="M0 744Q120 728 240 751T480 744" fill="none" stroke="#c69a66" stroke-opacity=".27" stroke-width="2"/>
+<path d="M0 789Q130 775 240 795T480 788" fill="none" stroke="#c69a66" stroke-opacity=".15" stroke-width="2"/>
+<rect width="480" height="854" fill="url(#shade)"/>
+</svg>
